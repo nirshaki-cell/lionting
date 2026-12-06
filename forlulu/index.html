@@ -136,10 +136,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #mouse{cursor:pointer}
 #clouds{position:fixed;inset:0;padding:0;cursor:pointer;background:#efe8d6}
 #clouds img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 650 / 499));width:auto;cursor:pointer;-webkit-user-drag:none;user-select:none}
-.waybtn{position:absolute;bottom:clamp(14px,3vmin,28px);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #8a6a2c;background:radial-gradient(circle at 35% 30%,#f3dc9c,#c8a55a 60%,#8a6a2c);color:#2b2414;font:700 34px/1 Georgia,serif;padding:0 0 4px;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0004;opacity:.9}
-.waybtn:hover{opacity:1;filter:brightness(1.06)}
-.waybtn:focus-visible{outline:2px solid #6d5a24;outline-offset:3px}
-.waybtn.prev{left:clamp(14px,3vmin,28px)}.waybtn.next{right:clamp(14px,3vmin,28px)}
 #couple{position:fixed;inset:0;padding:0;background:#2b2a28}
 #couple .cbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(94svh,calc(94vw * 666 / 460));aspect-ratio:460/666}
 #couple .cbox img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
@@ -470,13 +466,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 <main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"></div><div class="starplaces" id="starplaces"></div></main>
 
 <main class="stage" id="clouds" hidden>
-  <button class="waybtn prev" type="button" data-go="view" aria-label="Back to the hills">&lsaquo;</button>
-  <button class="waybtn next" type="button" data-go="etching" aria-label="On to the etching">&rsaquo;</button>
   <img id="cloudsimg" src="clouds.jpg" draggable="false" alt="An etching of billowing clouds drawn in fine brown lines across a stormy sky, signed and numbered 21/80 in pencil below" width="499" height="650">
 </main>
 
 <main class="stage" id="couple" hidden>
-  <button class="waybtn prev" type="button" data-go="etching" aria-label="Back to the etching">&lsaquo;</button>
   <div class="cbox">
     <img src="couple.jpg" draggable="false" alt="A black and white photograph of a man in a tweed jacket and tie and a young woman in a dark blouse and long skirt, standing together and smiling at each other" width="460" height="666">
     <svg viewBox="0 0 460 666" preserveAspectRatio="none">
@@ -487,8 +480,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="etching" hidden>
-  <button class="waybtn prev" type="button" data-go="clouds" aria-label="Back to the clouds">&lsaquo;</button>
-  <button class="waybtn next" type="button" data-go="couple" aria-label="On to the photograph">&rsaquo;</button>
   <img src="etching.jpg" draggable="false" alt="An abstract etching of tangled, broken black lines gathering into rough shapes on pale paper, signed and numbered 185/300 in pencil below" width="1000" height="1181">
 </main>
 
@@ -855,8 +846,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     pl.addEventListener('click', () => { location.hash = 'cottage'; });
     pl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
   });
-  document.querySelectorAll('.waybtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); location.hash = b.dataset.go; }));
-  document.getElementById('etching').addEventListener('click', () => { location.hash = 'clouds'; });
+  document.getElementById('etching').addEventListener('click', () => { location.hash = 'couple'; });
   document.getElementById('stars').addEventListener('click', () => { location.hash = 'view'; });
   // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
   const starsky = document.getElementById('starsky');
