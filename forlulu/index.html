@@ -250,6 +250,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <div class="frame bbframe">
     <div class="pic">
       <img src="bluebells.jpg" alt="A beech wood in spring, a narrow earth path winding between tall trunks through a carpet of bluebells under bright green leaves" width="612" height="388">
+      <button class="door" id="bbtrees" type="button" aria-label="Back to the cottage" style="left:0;top:0;width:100%;height:62%;border-radius:0"></button>
     </div>
   </div>
 </main>
@@ -548,6 +549,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   win2Obs.observe(pic);
   winObs.observe(pic);
   // The forest in the view leads into the bluebell wood
+  document.getElementById('bbtrees').addEventListener('click', () => { location.hash = 'cottage'; });
   const woods = document.getElementById('woods');
   woods.addEventListener('click', () => { location.hash = 'bluebells'; });
   woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
