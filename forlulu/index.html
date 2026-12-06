@@ -195,9 +195,13 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:1px solid #7a5f24;background:#fdf7ec;color:#3a4540;font-size:15px;line-height:1;cursor:pointer}
 .status{margin:0;min-height:1.5em;font-style:italic;color:var(--gold2);text-align:center}
 .status.err{color:#f0b3a6}
-#hall{position:relative;isolation:isolate}
-#hall .frame{z-index:1}
-.hallbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#hall{position:fixed;inset:0;overflow:auto;padding:0;display:grid;grid-template-rows:auto 1fr auto;align-content:stretch;place-items:stretch;background:#b8bba8 url(vn_beetles.jpg) center / 150px auto repeat}
+.vnfrieze{height:clamp(56px,9vh,88px);background:#5f6b3a url(vn_rabbits.jpg) left center / auto 100% repeat-x;border-block:4px solid #6d5a24;box-shadow:0 4px 10px -4px #0006}
+.vnrow{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,48px);padding:2vh 2vw;min-height:0}
+.vncol{height:min(78vh,760px);aspect-ratio:180/586;flex:none;background:url(vn_birds.jpg) center / 100% 100% no-repeat;border:4px solid #6d5a24;box-shadow:0 10px 24px -10px #000a}
+.vncol.r{transform:scaleX(-1)}
+#hall .frame.tall{height:min(78vh,760px);width:auto;aspect-ratio:400/533}
+@media(max-width:760px){.vncol{display:none}#hall .frame.tall{height:auto;width:min(92vw,calc(78vh * 400 / 533))}}
 #music{background:#c6dff0;position:fixed;inset:0;overflow:auto;cursor:pointer}
 .ttwrap{position:relative;width:95vw;height:95svh;display:grid;place-items:center}
 .stylus{position:absolute;z-index:3;cursor:pointer;border-radius:4px}
@@ -425,17 +429,22 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="hall" hidden>
-  <svg class="hallbg" id="hallbg" aria-hidden="true"></svg>
-  <div class="frame tall">
-    <div class="pic" id="hpic">
-      <img src="hall.jpg" alt="An arched hallway with a green ceiling and chandelier, a brass horn on the wall, a wooden bench, a patterned rug and a glazed door at the end" width="400" height="533">
-      <button class="hallbtn" id="halldoor" type="button" aria-label="Go through the glass door"></button>
-      <button class="hallbtn" id="rug" type="button" aria-label="The rug: back to the cottage" style="border-radius:2px"></button>
-      <button class="hallbtn" id="books" type="button" aria-label="The books: what I'm reading" style="border-radius:2px"></button>
-      <button class="hallbtn" id="painting" type="button" aria-label="The painting: a bird of paradise" style="border-radius:2px"></button>
-      <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
+  <div class="vnfrieze top" aria-hidden="true"></div>
+  <div class="vnrow">
+    <div class="vncol" aria-hidden="true"></div>
+    <div class="frame tall">
+      <div class="pic" id="hpic">
+        <img src="hall.jpg" alt="An arched hallway with a green ceiling and chandelier, a brass horn on the wall, a wooden bench, a patterned rug and a glazed door at the end" width="400" height="533">
+        <button class="hallbtn" id="halldoor" type="button" aria-label="Go through the glass door"></button>
+        <button class="hallbtn" id="rug" type="button" aria-label="The rug: back to the cottage" style="border-radius:2px"></button>
+        <button class="hallbtn" id="books" type="button" aria-label="The books: what I'm reading" style="border-radius:2px"></button>
+        <button class="hallbtn" id="painting" type="button" aria-label="The painting: a bird of paradise" style="border-radius:2px"></button>
+        <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
+      </div>
     </div>
+    <div class="vncol r" aria-hidden="true"></div>
   </div>
+  <div class="vnfrieze bottom" aria-hidden="true"></div>
 </main>
 
 <main class="stage" id="music" hidden>
@@ -881,69 +890,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   booksObs.observe(hpic);
   rugObs.observe(hpic);
   hornObs.observe(hpic);
-  // Hall background: beetles and toadstools, in the manner of a Verneuil border
-  const hallSec = document.getElementById('hall'), hbg = document.getElementById('hallbg');
-  const hframe = hallSec.querySelector('.frame');
-  const OL = 'stroke="#7a5f24" stroke-linejoin="round"';
-  const toad = (x, y, k, tall) => {
-    const h = tall ? 120 : 84;
-    let crosses = '';
-    [[-26, -h - 14], [0, -h - 24], [26, -h - 14], [-12, -h - 6], [14, -h - 6]].forEach(([cx, cy]) => crosses += `<path d="M${cx - 4} ${cy} H ${cx + 4} M${cx} ${cy - 4} V ${cy + 4}" stroke="#f9d77a" stroke-width="3" stroke-linecap="round"/>`);
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">
-      <path d="M-12 0 C -16 -30, -8 -${h * .7}, -9 -${h} H 9 C 8 -${h * .7}, 16 -30, 12 0 C 8 6, -8 6, -12 0 Z" fill="#f1d9b6" ${OL} stroke-width="1.4"/>
-      <path d="M-4 -10 V -${h - 10} M4 -10 V -${h - 10}" stroke="#d9b98c" stroke-width="1"/>
-      <path d="M-22 -${h - 18} C -14 -${h - 6}, 14 -${h - 6}, 22 -${h - 18} L 14 -${h - 26} H -14 Z" fill="#c7c3d0" ${OL} stroke-width="1.2"/>
-      <path d="M-44 -${h - 2} C -44 -${h + 40}, 44 -${h + 40}, 44 -${h - 2} C 34 -${h + 4}, 26 -${h - 4}, 16 -${h}  C 6 -${h - 6}, -6 -${h - 6}, -16 -${h} C -26 -${h - 4}, -34 -${h + 4}, -44 -${h - 2} Z" fill="#ef9f22" ${OL} stroke-width="1.5"/>
-      ${crosses}
-    </g>`;
-  };
-  const greyCap = (x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">
-    <path d="M-5 0 C -6 -40, -3 -90, -3 -130 H 3 C 3 -90, 6 -40, 5 0 Z" fill="#e9dcc3" ${OL} stroke-width="1.2"/>
-    <path d="M-40 -122 C -30 -150, 30 -150, 40 -122 C 20 -128, -20 -128, -40 -122 Z" fill="#b9bccb" ${OL} stroke-width="1.3"/>
-    <path d="M-20 -126 L -3 -132 M20 -126 L 3 -132 M0 -127 V -138" stroke="#8f93a8" stroke-width="1"/>
-  </g>`;
-  const beetle = (x, y, k, r) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${k.toFixed(2)})">
-    <path d="M-22 10 L -40 0 L -46 -14 M-22 24 L -42 26 L -50 40 M-20 38 L -34 54 L -32 68 M22 10 L 40 0 L 46 -14 M22 24 L 42 26 L 50 40 M20 38 L 34 54 L 32 68" fill="none" stroke="#5e5a2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M0 2 C -28 2, -30 40, -24 60 C -18 80, 18 80, 24 60 C 30 40, 28 2, 0 2 Z" fill="#8c8a4a" ${OL} stroke-width="1.5"/>
-    <path d="M0 4 V 76" stroke="#5e5a2c" stroke-width="1.6"/>
-    <path d="M-14 16 C -18 34, -16 52, -10 66 M14 16 C 18 34, 16 52, 10 66" fill="none" stroke="#b3b06a" stroke-width="1.2"/>
-    <path d="M-20 4 C -20 -14, 20 -14, 20 4 Z" fill="#76733c" ${OL} stroke-width="1.4"/>
-    <path d="M-10 -10 C -10 -22, 10 -22, 10 -10 Z" fill="#6a6734" ${OL} stroke-width="1.2"/>
-    <path d="M-6 -18 C -24 -30, -30 -52, -20 -70 C -16 -58, -22 -46, -12 -40 C -14 -50, -8 -58, -2 -60 C -6 -48, -4 -34, -2 -22 Z" fill="#6a6734" ${OL} stroke-width="1.2"/>
-    <path d="M6 -18 C 24 -30, 30 -52, 20 -70 C 16 -58, 22 -46, 12 -40 C 14 -50, 8 -58, 2 -60 C 6 -48, 4 -34, 2 -22 Z" fill="#6a6734" ${OL} stroke-width="1.2"/>
-    <path d="M-16 -46 C -18 -52, -14 -56, -12 -52 M16 -46 C 18 -52, 14 -56, 12 -52" fill="none" stroke="#e9dca8" stroke-width="2" stroke-linecap="round"/>
-  </g>`;
-  const spores = (x, y, k) => {
-    let g = '';
-    [[0, 0], [14, -8], [26, 4], [8, 14], [-12, 10], [-6, -14]].forEach(([dx, dy], i) => g += `<circle cx="${(x + dx * k).toFixed(1)}" cy="${(y + dy * k).toFixed(1)}" r="${((i % 2 ? 2.5 : 3.5) * k).toFixed(1)}" fill="${i % 2 ? '#b9bccb' : '#ef9f22'}" stroke="#7a5f24" stroke-width=".8"/>`);
-    return g;
-  };
-  const drawHallBg = () => {
-    const W = hallSec.clientWidth, H = hallSec.clientHeight;
-    const fw = hframe.getBoundingClientRect().width;
-    const m = Math.max(70, (W - fw) / 2);
-    const k = Math.min(1.5, Math.max(.5, m / 300));
-    let g = `<rect width="${W}" height="${H}" fill="#f7eec8"/>`;
-    g += `<rect width="${W}" height="16" fill="#a49556"/><rect y="16" width="${W}" height="3" fill="#7a5f24"/>`;
-    g += `<rect y="${H - 16}" width="${W}" height="16" fill="#a49556"/><rect y="${H - 19}" width="${W}" height="3" fill="#7a5f24"/>`;
-    const gy = H - 19;
-    const side = () => {
-      let t = '';
-      t += toad(m * .26, gy, k * 1.25, true);
-      t += greyCap(m * .6, gy, k * 1.1);
-      t += toad(m * .82, gy, k * .8, false);
-      t += beetle(m * .5, H * .44, k * 1.05, 0);
-      t += toad(m * .3, H * .2, k * .55, false);
-      t += greyCap(m * .72, H * .24, k * .45);
-      t += spores(m * .22, H * .06 + 20, k);
-      t += spores(m * .7, H * .08 + 14, k * .8);
-      return t;
-    };
-    const one = side();
-    hbg.innerHTML = g + `<g>${one}</g><g transform="translate(${W} 0) scale(-1 1)">${one}</g>`;
-  };
-  const hallBgObs = new ResizeObserver(drawHallBg);
-  hallBgObs.observe(hallSec);
 
   const hallObs = new ResizeObserver(placeHallDoor);
   hallObs.observe(hpic);
