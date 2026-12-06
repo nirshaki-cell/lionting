@@ -136,8 +136,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #mouse{cursor:pointer}
 #meadow{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat}
 #meadow .fullpic{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(75vw,calc(75svh * 4 / 3));height:auto;aspect-ratio:4/3;box-sizing:content-box;padding:10px;border-radius:4px;background:linear-gradient(160deg,var(--gold2),var(--gold) 40%,#8a6a2c 70%,var(--gold2));box-shadow:0 0 0 1px #000a,0 24px 60px -20px #000c}
-#finch{position:fixed;inset:0;padding:0;cursor:pointer;background:#3d5a2a}
-#finch .fullpic{object-position:50% 45%}
+#finch{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 300px repeat}
+#finch .fullpic{object-position:50% 45%;inset:clamp(28px,4.5vmin,44px);width:auto;height:auto;width:calc(100% - 2 * clamp(28px,4.5vmin,44px));height:calc(100% - 2 * clamp(28px,4.5vmin,44px));box-sizing:border-box;border:3px solid var(--gold);outline:1px solid #000a;box-shadow:0 0 0 4px #6d5a24,0 0 18px 6px #0008}
 #finch .fullpic,#meadow .fullpic{pointer-events:none;-webkit-user-drag:none;user-select:none}
 .frame.mouseframe{height:min(92svh,790px,calc(95vw * 507 / 385));width:auto;aspect-ratio:385/507}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
