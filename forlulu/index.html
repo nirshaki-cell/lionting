@@ -135,9 +135,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
 #meadow{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat}
-#meadow .fullpic{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(75vw,calc(75svh * 4 / 3));height:auto;aspect-ratio:4/3;box-sizing:content-box;padding:10px;border-radius:4px;background:linear-gradient(160deg,var(--gold2),var(--gold) 40%,#8a6a2c 70%,var(--gold2));box-shadow:0 0 0 1px #000a,0 24px 60px -20px #000c}
+#meadow .meadowbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(75vw,calc(75svh * 4 / 3));height:auto;aspect-ratio:4/3;box-sizing:content-box;padding:10px;border-radius:4px;background:linear-gradient(160deg,var(--gold2),var(--gold) 40%,#8a6a2c 70%,var(--gold2));box-shadow:0 0 0 1px #000a,0 24px 60px -20px #000c}
 #finch{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 300px repeat}
 #finch .fullpic{object-position:50% 45%;inset:clamp(28px,4.5vmin,44px);width:auto;height:auto;width:calc(100% - 2 * clamp(28px,4.5vmin,44px));height:calc(100% - 2 * clamp(28px,4.5vmin,44px));box-sizing:border-box;border:3px solid var(--gold);outline:1px solid #000a;box-shadow:0 0 0 4px #6d5a24,0 0 18px 6px #0008}
+#meadow .meadowbox .fullpic{inset:auto;top:10px;left:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+.mplaces{position:absolute;inset:10px}
+.mborder{position:absolute;inset:0;pointer-events:none}.mborder .place{pointer-events:auto}
 #finch .fullpic,#meadow .fullpic{pointer-events:none;-webkit-user-drag:none;user-select:none}
 .frame.mouseframe{height:min(92svh,790px,calc(95vw * 507 / 385));width:auto;aspect-ratio:385/507}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
@@ -435,7 +438,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="meadow" hidden>
-  <img class="fullpic" draggable="false" src="meadow.jpg" alt="A bright green meadow running down to a river lined with sunlit willows, under a dark stormy sky" width="640" height="480">
+  <div class="meadowbox">
+    <img class="fullpic" draggable="false" src="meadow.jpg" alt="A bright green meadow running down to a river lined with sunlit willows, under a dark stormy sky" width="640" height="480">
+    <div class="mplaces" id="mplaces"></div>
+  </div>
+  <div class="mborder" id="mborder"></div>
 </main>
 
 <main class="stage" id="mouse" hidden>
@@ -1668,6 +1675,16 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     { id: 'leftwin',   x1: 200,  y1: 270, x2: 350,  y2: 560, title: 'The left window', hint: 'Leave something in the window: a picture or drawing, a link, or a note.', kinds: ['text', 'pic', 'link'] },
     { id: 'rightwin',  x1: 900,  y1: 270, x2: 1050, y2: 560, title: 'The right window', hint: 'Leave something in the window: a picture or drawing, a link, or a note.', kinds: ['text', 'pic', 'link'] },
     { id: 'sideboard', x1: 1062, y1: 640, x2: 1222, y2: 900, title: 'The sideboard',   hint: 'Leave a keepsake: a picture or drawing, a note, a link, or all three.', kinds: ['text', 'link', 'pic'] },
+    // The garden at the back (the meadow): spots in the picture, as percentages of it
+    { id: 'g_willow', stage: 'meadow', box: 'mplaces', l: 22, t: 30, w: 26, h: 24, title: 'Under the willow', hint: 'Leave something under the big willow: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'g_river',  stage: 'meadow', box: 'mplaces', l: 50, t: 44, w: 14, h: 9,  title: 'By the river',     hint: 'Leave something by the water: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'g_trees',  stage: 'meadow', box: 'mplaces', l: 70, t: 22, w: 24, h: 26, title: 'The far trees',    hint: 'Leave something among the far trees: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'g_grass',  stage: 'meadow', box: 'mplaces', l: 25, t: 70, w: 50, h: 22, title: 'In the long grass', hint: 'Leave something in the grass: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    // Among the decorative birds in the border (centred in the margins either side)
+    { id: 'b_lefttop',  stage: 'meadow', box: 'mborder', cx: '6.25vw',  cy: '30%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'b_leftlow',  stage: 'meadow', box: 'mborder', cx: '6.25vw',  cy: '70%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'b_righttop', stage: 'meadow', box: 'mborder', cx: '93.75vw', cy: '30%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'b_rightlow', stage: 'meadow', box: 'mborder', cx: '93.75vw', cy: '70%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
   ];
   const IW = 1250, IH = 1000;
   const wrap = document.getElementById('places'), rpic = wrap.parentElement;
@@ -1684,12 +1701,18 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     b.setAttribute('aria-label', p.title + ': open');
     b.innerHTML = (p.art ? '<span class="artframe"><span class="artmat"><img alt="" hidden></span></span>' : '') + '<span class="count"></span>';
     b.addEventListener('click', e => { e.stopPropagation(); open(p, b); });
-    wrap.append(b); btns[p.id] = b;
+    if (p.box) {
+      const s3 = b.style;
+      if (p.cx) { s3.left = 'calc(' + p.cx + ' - 32px)'; s3.top = 'calc(' + p.cy + ' - 32px)'; s3.width = '64px'; s3.height = '64px'; s3.borderRadius = '50%'; }
+      else { s3.left = p.l + '%'; s3.top = p.t + '%'; s3.width = p.w + '%'; s3.height = p.h + '%'; }
+      document.getElementById(p.box).append(b);
+    } else wrap.append(b);
+    btns[p.id] = b;
   });
   const place = () => {
     const W = rpic.clientWidth, H = rpic.clientHeight, k = Math.max(W / IW, H / IH);
     const ox = (W - IW * k) * .5, oy = (H - IH * k) * .55;
-    PLACES.forEach(p => {
+    PLACES.filter(p => !p.box).forEach(p => {
       const st2 = btns[p.id].style;
       st2.left = (ox + p.x1 * k) + 'px'; st2.top = (oy + p.y1 * k) + 'px';
       st2.width = ((p.x2 - p.x1) * k) + 'px'; st2.height = ((p.y2 - p.y1) * k) + 'px';
@@ -1755,12 +1778,14 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     tIn.placeholder = p.kinds.length > 1 ? 'Write a note… (optional)' : 'Write a note…';
     tIn.value = ''; uIn.value = ''; lIn.value = ''; pic = null; pv.hidden = true; st.textContent = ''; st.classList.remove('err');
     renderList();
+    const host = document.getElementById(p.stage || 'herroom');
+    if (panel.parentElement !== host) host.prepend(panel);
     panel.hidden = false;
     document.getElementById('ppclose').focus({ preventScroll: true });
   };
   const close = () => { panel.hidden = true; current = null; if (opener) opener.focus({ preventScroll: true }); };
   document.getElementById('ppclose').addEventListener('click', close);
-  panel.addEventListener('click', e => { if (e.target === panel) close(); });
+  panel.addEventListener('click', e => { e.stopPropagation(); if (e.target === panel) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
   window.addEventListener('hashchange', () => { if (!panel.hidden) close(); });
 
@@ -1825,7 +1850,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       counts(); renderList();
     }, () => {});
   };
-  const check = () => { if (location.hash === '#herroom') start(); };
+  const check = () => { if (location.hash === '#herroom' || location.hash === '#meadow') start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
