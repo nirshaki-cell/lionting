@@ -78,6 +78,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.birdframe{width:min(95vw,calc(95svh * 3 / 4));height:auto;aspect-ratio:3/4}
 .frame.bbframe{width:min(95vw,918px,calc(95svh * 612 / 388));height:auto;aspect-ratio:612/388}
 .readpanel{display:block;height:min(95svh,calc(95vw * 860 / 900));width:auto;max-width:95vw;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.frame.roomframe{height:min(95svh,900px,calc(95vw * 690 / 444));width:auto;aspect-ratio:444/690}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -223,7 +224,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <div class="frame small">
     <div class="pic">
       <img src="dog.jpg" alt="A brown and white Cavalier King Charles spaniel asleep on a sofa, curled on a blanket printed with paw prints" width="480" height="270">
-      <button class="door" id="dogbtn" type="button" aria-label="Back to the cottage" style="left:13.5%;top:24%;width:78%;height:63%;border-radius:50%"></button>
+      <button class="door" id="dogaround" type="button" aria-label="Back out to the cottage" style="inset:0;width:100%;height:100%;border-radius:0"></button>
+      <button class="door" id="dogbtn" type="button" aria-label="Go through to her rooms" style="left:13.5%;top:24%;width:78%;height:63%;border-radius:50%"></button>
     </div>
   </div>
 </main>
@@ -290,6 +292,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     <rect x="148" y="792" width="604" height="10" rx="3" fill="#a8873f"/>
     <g id="rdstems"></g>
   </svg>
+</main>
+
+<main class="stage" id="herroom" hidden>
+  <div class="frame roomframe">
+    <div class="pic">
+      <img src="herroom.jpg" alt="A small Art Nouveau dining room: a horseshoe-shaped white archway with stained-glass panels around double doors, a crystal chandelier, and a round table laid for one beside a gilded chair" width="444" height="690">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="hall" hidden>
@@ -603,8 +613,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('herroom').hidden = v !== '#herroom';
     document.getElementById('reading').hidden = v !== '#reading';
     document.getElementById('bluebells').hidden = v !== '#bluebells';
     document.getElementById('bird').hidden = v !== '#bird';
@@ -1292,7 +1303,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     }
     bg.innerHTML = g;
   };
-  document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'cottage'; });
+  document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'herroom'; });
+  document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
   const dogObs = new ResizeObserver(draw);
   dogObs.observe(sec);
 }
