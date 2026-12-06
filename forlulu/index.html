@@ -132,6 +132,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #hero{cursor:pointer}
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
+#mouse{cursor:pointer}
+.frame.mouseframe{height:min(95svh,700px,calc(95vw * 507 / 385));width:auto;aspect-ratio:385/507}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -245,6 +247,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
           <button class="door" id="door" type="button" aria-label="Open the cottage door"></button>
           <button class="door" id="bench" type="button" aria-label="Sit on the bench"></button>
           <button class="door" id="trunk" type="button" aria-label="The birch tree"></button>
+          <button class="door" id="roof" type="button" aria-label="The thatched roof"></button>
           <button class="door" id="canopy" type="button" aria-label="The birch tree's branches" tabindex="-1"></button>
           <button class="door" id="window" type="button" aria-label="Look through the window"></button>
           <button class="door" id="window2" type="button" aria-label="Look through the small window"></button>
@@ -418,6 +421,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="iris" hidden role="img" aria-label="A wallpaper of cream irises and brown bulrushes with tall green leaves on deep indigo, above a band of coral and black arches, repeating across the whole page"></main>
+
+<main class="stage" id="mouse" hidden>
+  <div class="frame mouseframe">
+    <div class="pic">
+      <img src="mouse.jpg" alt="A carved church mouse holding a knotted bell rope in front of a small arched wooden door" width="385" height="507">
+    </div>
+  </div>
+</main>
 
 <main class="stage" id="hall" hidden>
   <svg class="hallbg" id="hallbg" aria-hidden="true"></svg>
@@ -693,6 +704,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   // The birch tree (trunk or branches) leads to the robin
   const trunk = document.getElementById('trunk'), canopy = document.getElementById('canopy');
   [trunk, canopy].forEach(b => b.addEventListener('click', () => { location.hash = 'robin'; }));
+  document.getElementById('roof').addEventListener('click', () => { location.hash = 'mouse'; });
   const rbranch = document.getElementById('robinbranch');
   rbranch.addEventListener('click', () => { location.hash = 'cottage'; });
   rbranch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
@@ -701,6 +713,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
     const put = (b, x1, y1, x2, y2) => { b.style.left = (ox + x1 * k) + 'px'; b.style.top = (oy + y1 * k) + 'px'; b.style.width = ((x2 - x1) * k) + 'px'; b.style.height = ((y2 - y1) * k) + 'px'; };
     put(trunk, 92, 150, 165, 468); put(canopy, 0, 0, 620, 175);
+    put(document.getElementById('roof'), 205, 196, 488, 240);
   };
   const treeObs = new ResizeObserver(placeTree);
   treeObs.observe(pic);
@@ -734,6 +747,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   document.getElementById('bbtrees').addEventListener('click', () => { location.hash = 'cottage'; });
   document.getElementById('bbflowers').addEventListener('click', () => { location.hash = 'iris'; });
   document.getElementById('iris').addEventListener('click', () => { location.hash = 'bluebells'; });
+  document.getElementById('mouse').addEventListener('click', () => { location.hash = 'cottage'; });
   const woods = document.getElementById('woods');
   woods.addEventListener('click', () => { location.hash = 'bluebells'; });
   woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
@@ -749,8 +763,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('iris').hidden = v !== '#iris';
     document.getElementById('hero').hidden = v !== '#hero';
     document.getElementById('robin').hidden = v !== '#robin';
