@@ -131,6 +131,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #robinbranch:focus-visible path{stroke:#fff6}
 #hero{cursor:pointer}
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
+.frame.irisframe{width:min(95vw,calc(95svh * 400 / 414),620px);height:auto;aspect-ratio:400/414}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -309,6 +310,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     <div class="pic">
       <img src="bluebells.jpg" alt="A beech wood in spring, a narrow earth path winding between tall trunks through a carpet of bluebells under bright green leaves" width="612" height="388">
       <button class="door" id="bbtrees" type="button" aria-label="Back to the cottage" style="left:0;top:0;width:100%;height:62%;border-radius:0"></button>
+      <button class="door" id="bbflowers" type="button" aria-label="The bluebells" style="left:0;top:62%;width:100%;height:38%;border-radius:0"></button>
     </div>
   </div>
 </main>
@@ -411,6 +413,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <div class="frame heroframe">
     <div class="pic">
       <img src="herodog.jpg" alt="A painted white dog in a red cape, raising a sword with a blue and gold hilt" width="256" height="256">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="iris" hidden>
+  <div class="frame irisframe">
+    <div class="pic">
+      <img src="iris.jpg" alt="A frieze of cream irises and brown bulrushes with tall green leaves on deep indigo, above a band of coral and black arches" width="400" height="414">
     </div>
   </div>
 </main>
@@ -728,6 +738,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   winObs.observe(pic);
   // The forest in the view leads into the bluebell wood
   document.getElementById('bbtrees').addEventListener('click', () => { location.hash = 'cottage'; });
+  document.getElementById('bbflowers').addEventListener('click', () => { location.hash = 'iris'; });
   const woods = document.getElementById('woods');
   woods.addEventListener('click', () => { location.hash = 'bluebells'; });
   woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
@@ -743,8 +754,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('iris').hidden = v !== '#iris';
     document.getElementById('hero').hidden = v !== '#hero';
     document.getElementById('robin').hidden = v !== '#robin';
     document.getElementById('lady').hidden = v !== '#lady';
