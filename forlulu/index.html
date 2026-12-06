@@ -73,6 +73,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .deskbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .frame.bureau{height:95svh;width:min(95vw,calc((95vw + 95svh * 1282 / 1296) / 2))}
 @media(orientation:portrait){.frame.bureau{width:95vw;height:min(95svh,calc((95svh + 95vw * 1296 / 1282) / 2))}}
+.frame.birdframe{width:min(95vw,calc(95svh * 3 / 4));height:auto;aspect-ratio:3/4}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -231,6 +232,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   </div>
 </main>
 
+<main class="stage" id="bird" hidden>
+  <div class="frame birdframe">
+    <div class="pic">
+      <img src="bird.jpg" alt="A hand-coloured plate of a red bird of paradise perched on a branch, its long crimson plumes and two black tail wires curling below" width="1200" height="1600">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="hall" hidden>
   <svg class="hallbg" id="hallbg" aria-hidden="true"></svg>
   <div class="frame tall">
@@ -238,6 +247,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <img src="hall.jpg" alt="An arched hallway with a green ceiling and chandelier, a brass horn on the wall, a wooden bench, a patterned rug and a glazed door at the end" width="400" height="533">
       <button class="hallbtn" id="halldoor" type="button" aria-label="Go through the glass door"></button>
       <button class="hallbtn" id="rug" type="button" aria-label="The rug: back to the cottage" style="border-radius:2px"></button>
+      <button class="hallbtn" id="painting" type="button" aria-label="The painting: a bird of paradise" style="border-radius:2px"></button>
       <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
     </div>
   </div>
@@ -535,8 +545,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('bird').hidden = v !== '#bird';
     document.getElementById('pattern').hidden = v !== '#pattern';
     document.getElementById('dog').hidden = v !== '#dog';
     document.getElementById('notes').hidden = v !== '#notes';
@@ -591,6 +602,17 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   music.addEventListener('click', e => { if (!onPlayer(e)) location.hash = 'hall'; });
   music.addEventListener('mousemove', e => { music.style.cursor = onPlayer(e) ? 'default' : 'pointer'; });
   const hornObs = new ResizeObserver(placeHorn);
+  // The painting on the hall wall opens the bird of paradise
+  const painting = document.getElementById('painting');
+  painting.addEventListener('click', () => { location.hash = 'bird'; });
+  const placePainting = () => {
+    const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
+    const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
+    painting.style.left = (ox + 267 * k) + 'px'; painting.style.top = (oy + 218 * k) + 'px';
+    painting.style.width = (40 * k) + 'px'; painting.style.height = (124 * k) + 'px';
+  };
+  const paintingObs = new ResizeObserver(placePainting);
+  paintingObs.observe(hpic);
   // The rug leads back out to the cottage
   const rug = document.getElementById('rug');
   rug.addEventListener('click', () => { location.hash = 'cottage'; });
