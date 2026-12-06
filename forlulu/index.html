@@ -346,6 +346,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     <div class="pic">
       <img src="bird.jpg" alt="A hand-coloured plate of a red bird of paradise perched on a branch, its long crimson plumes and two black tail wires curling below" width="1200" height="1600">
       <img class="bird2" id="bird2" src="bird2.jpg" alt="A hand-coloured plate of two birds of paradise on a branch, one with a long cascade of golden plumes, titled Paradisea apoda" width="1200" height="1600">
+      <img class="bird2" src="bird3.jpg" alt="A hand-coloured plate of two dark birds of paradise on a rock among ferns and palms, each with six long wire plumes tipped with small black flags" width="1200" height="1600">
+      <img class="bird2" src="bird4.jpg" alt="A hand-coloured plate of a dark bird of paradise with a long curved bill and a long russet tail, perched on a crooked branch" width="1200" height="1600">
       <button class="door" id="birdbtn" type="button" aria-label="Back to the hall" style="inset:0;width:100%;height:100%"></button>
     </div>
   </div>
@@ -1026,15 +1028,18 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   // Each visit shows the other bird from last time
   let birdTurn = 0;
   try { birdTurn = Number(localStorage.getItem('birdTurn')) || 0; } catch (e) {}
-  painting.addEventListener('click', () => {
-    const b2 = document.getElementById('bird2');
-    birdTurn = 1 - birdTurn;
+  // The birds take turns: the first plate sits underneath, the others fade in over it
+  const birdLayers = [...document.querySelectorAll('#bird .bird2')];
+  const showBird = (n, fade) => {
+    birdTurn = ((n % (birdLayers.length + 1)) + birdLayers.length + 1) % (birdLayers.length + 1);
     try { localStorage.setItem('birdTurn', String(birdTurn)); } catch (e) {}
-    b2.style.transition = 'none';
-    b2.classList.toggle('on', birdTurn === 1);
-    void b2.offsetWidth; b2.style.transition = '';
-    location.hash = 'bird';
-  });
+    birdLayers.forEach((im, i) => {
+      if (!fade) im.style.transition = 'none';
+      im.classList.toggle('on', birdTurn === i + 1);
+      if (!fade) { void im.offsetWidth; im.style.transition = ''; }
+    });
+  };
+  painting.addEventListener('click', () => { showBird(birdTurn + 1, false); location.hash = 'bird'; });
   const placePainting = () => {
     const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
     const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
@@ -1042,9 +1047,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     painting.style.width = (40 * k) + 'px'; painting.style.height = (124 * k) + 'px';
   };
   document.getElementById('birdbtn').addEventListener('click', () => { location.hash = 'hall'; });
-  // The two birds of paradise take turns, fading from one to the other every two minutes
-  const bird2 = document.getElementById('bird2');
-  setInterval(() => bird2.classList.toggle('on'), 120000);
+  // Every two minutes the next bird fades in
+  setInterval(() => showBird(birdTurn + 1, true), 120000);
   const paintingObs = new ResizeObserver(placePainting);
   paintingObs.observe(hpic);
   // The rug leads back out to the cottage
