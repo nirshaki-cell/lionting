@@ -1622,12 +1622,10 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   // Her room: places where either of them can leave notes, links, pictures and keepsakes.
   // Needs Claude's storage, so on a copy without it (GitHub) the places simply don't appear.
   const PLACES = [
-    { id: 'table',     x1: 470,  y1: 600, x2: 750,  y2: 720, title: 'The table',      hint: 'Leave a note on the table.', kinds: ['text'] },
-    { id: 'leftwin',   x1: 200,  y1: 270, x2: 350,  y2: 560, title: 'The left window', hint: 'Leave a link to somewhere worth looking out at.', kinds: ['link'] },
-    { id: 'rightwin',  x1: 900,  y1: 270, x2: 1050, y2: 560, title: 'The right window', hint: 'Leave a picture in the window.', kinds: ['pic'] },
-    { id: 'sideboard', x1: 1062, y1: 640, x2: 1222, y2: 900, title: 'The sideboard',   hint: 'Leave a keepsake: a note, a link, a picture, or all three.', kinds: ['text', 'link', 'pic'] },
-    { id: 'artL', x1: 395, y1: 195, x2: 525, y2: 365, title: 'The left frame', hint: 'Hang a picture here: a drawing, a painting, a photo. The newest one hangs on the wall.', kinds: ['pic', 'text'], art: true },
-    { id: 'artR', x1: 725, y1: 195, x2: 855, y2: 365, title: 'The right frame', hint: 'Hang a picture here: a drawing, a painting, a photo. The newest one hangs on the wall.', kinds: ['pic', 'text'], art: true },
+    { id: 'table',     x1: 470,  y1: 600, x2: 750,  y2: 720, title: 'The table',      hint: 'Leave something on the table: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'leftwin',   x1: 200,  y1: 270, x2: 350,  y2: 560, title: 'The left window', hint: 'Leave something in the window: a picture or drawing, a link, or a note.', kinds: ['text', 'pic', 'link'] },
+    { id: 'rightwin',  x1: 900,  y1: 270, x2: 1050, y2: 560, title: 'The right window', hint: 'Leave something in the window: a picture or drawing, a link, or a note.', kinds: ['text', 'pic', 'link'] },
+    { id: 'sideboard', x1: 1062, y1: 640, x2: 1222, y2: 900, title: 'The sideboard',   hint: 'Leave a keepsake: a picture or drawing, a note, a link, or all three.', kinds: ['text', 'link', 'pic'] },
   ];
   const IW = 1250, IH = 1000;
   const wrap = document.getElementById('places'), rpic = wrap.parentElement;
