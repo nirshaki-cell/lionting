@@ -134,6 +134,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
+#clouds{position:fixed;inset:0;padding:0;cursor:pointer;background:#efe8d6}
+#clouds img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 650 / 499));width:auto;cursor:pointer;-webkit-user-drag:none;user-select:none}
 #etching{position:fixed;inset:0;padding:0;cursor:pointer;background:#d6d3cc}
 #etching img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 1181 / 1000));width:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #stars{position:fixed;inset:0;padding:0;cursor:pointer;background:#0e1636}
@@ -456,6 +458,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"></div><div class="starplaces" id="starplaces"></div></main>
+
+<main class="stage" id="clouds" hidden>
+  <img id="cloudsimg" src="clouds.jpg" draggable="false" alt="An etching of billowing clouds drawn in fine brown lines across a stormy sky, signed and numbered 21/80 in pencil below" width="499" height="650">
+</main>
 
 <main class="stage" id="etching" hidden>
   <img src="etching.jpg" draggable="false" alt="An abstract etching of tangled, broken black lines gathering into rough shapes on pale paper, signed and numbered 185/300 in pencil below" width="1000" height="1181">
@@ -815,9 +821,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   sky.addEventListener('click', () => { location.hash = 'stars'; });
   sky.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'stars'; } });
   const hills = document.getElementById('hills');
-  hills.addEventListener('click', () => { location.hash = 'etching'; });
-  hills.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'etching'; } });
-  document.getElementById('etching').addEventListener('click', () => { location.hash = 'view'; });
+  hills.addEventListener('click', () => { location.hash = 'clouds'; });
+  hills.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'clouds'; } });
+  // The clouds are the way through: the picture leads on to the etching, the space around it back to the hills
+  document.getElementById('cloudsimg').addEventListener('click', e => { e.stopPropagation(); location.hash = 'etching'; });
+  document.getElementById('clouds').addEventListener('click', () => { location.hash = 'view'; });
+  document.getElementById('etching').addEventListener('click', () => { location.hash = 'clouds'; });
   document.getElementById('stars').addEventListener('click', () => { location.hash = 'view'; });
   // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
   const starsky = document.getElementById('starsky');
@@ -857,7 +866,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -876,6 +885,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('view').hidden = v !== '#view';
     document.getElementById('stars').hidden = v !== '#stars';
     document.getElementById('etching').hidden = v !== '#etching';
+    document.getElementById('clouds').hidden = v !== '#clouds';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
