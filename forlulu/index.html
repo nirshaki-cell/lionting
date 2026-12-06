@@ -1203,6 +1203,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // The letter in the envelope: the owner types onto as many sheets as needed; she reads them.
+  // On GitHub there is no storage, so the latest letter is written into the page itself
+  const BAKED_LETTER = ["\nHey lets see if this message gets through...."];
   const first = document.getElementById('mytext'), st = document.getElementById('mystatus');
   const more = document.getElementById('moresheets'), ctl = document.getElementById('pagectl');
   let db = null, doc = null, owner = false, started = false, timer = null, lastSaved = '[""]';
@@ -1272,7 +1274,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     db = await useCap('db');
     const user = await useCap('user');
     owner = user ? ((await user.isOwner()) ?? false) : false;
-    if (!db) return;
+    if (!db) { render(BAKED_LETTER); return; }
     doc = db.doc('myletter/current');
     if (owner) {
       first.readOnly = false; first.placeholder = 'Dear Lulu…'; ctl.hidden = false;
