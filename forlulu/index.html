@@ -132,12 +132,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #hero{cursor:pointer}
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
-#mouse{cursor:pointer;position:fixed;inset:0;overflow:auto;isolation:isolate;align-content:center;gap:10px;padding:2svh 16px}
-#mouse .frame{z-index:1}
-.harvest{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.mousetitle{position:relative;z-index:1;margin:0;text-align:center;font:400 clamp(30px,4.4vw,48px)/1.05 "Pinyon Script",cursive;color:var(--gold2)}
-.mousecredit{position:relative;z-index:1;margin:0;text-align:center;font:italic 17px "Cormorant",Georgia,serif;letter-spacing:.04em;color:var(--cream)}
-.frame.mouseframe{height:min(76svh,680px,calc(95vw * 507 / 385));width:auto;aspect-ratio:385/507}
+#mouse{cursor:pointer}
+.frame.mouseframe{height:min(95svh,700px,calc(95vw * 507 / 385));width:auto;aspect-ratio:385/507}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -427,14 +423,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 <main class="stage" id="iris" hidden role="img" aria-label="A wallpaper of cream irises and brown bulrushes with tall green leaves on deep indigo, above a band of coral and black arches, repeating across the whole page"></main>
 
 <main class="stage" id="mouse" hidden>
-  <svg class="harvest" id="harvest" aria-hidden="true"></svg>
-  <p class="mousetitle">Diary of a Church Mouse</p>
   <div class="frame mouseframe">
     <div class="pic">
       <img src="mouse.jpg" alt="A carved church mouse holding a knotted bell rope in front of a small arched wooden door" width="385" height="507">
     </div>
   </div>
-  <p class="mousecredit">after Sir John Betjeman</p>
 </main>
 
 <main class="stage" id="hall" hidden>
@@ -1858,58 +1851,6 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   };
   const check = () => { if (location.hash === '#herroom') start(); };
   window.addEventListener('hashchange', check); check();
-}
-</script>
-
-<script>
-{
-  // Church mouse page: a harvest festival around the picture (wheat sheaves, ears of corn, loaves, marrows)
-  const sec = document.getElementById('mouse'), svg = document.getElementById('harvest'), fr = sec.querySelector('.frame');
-  const GOLD = '#c8a55a', LIGHT = '#e6cf8f', DARK = '#8a6a2c';
-  const ear = (x, y, r, k) => {
-    let g = `<path d="M0 0 C 2 -30, 1 -60, 0 -90" fill="none" stroke="${DARK}" stroke-width="1.6"/>`;
-    for (let i = 0; i < 7; i++) {
-      const yy = -40 - i * 8;
-      g += `<path d="M0 ${yy} c -7 -3, -9 -11, -6 -16 c 4 3, 6 9, 6 16 z" fill="${i % 2 ? LIGHT : GOLD}" stroke="${DARK}" stroke-width=".6"/>`;
-      g += `<path d="M0 ${yy} c 7 -3, 9 -11, 6 -16 c -4 3, -6 9, -6 16 z" fill="${i % 2 ? GOLD : LIGHT}" stroke="${DARK}" stroke-width=".6"/>`;
-      g += `<path d="M-5 ${yy - 14} l -6 -14 M5 ${yy - 14} l 6 -14" stroke="${LIGHT}" stroke-width=".6"/>`;
-    }
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${k.toFixed(2)})">${g}</g>`;
-  };
-  const sheaf = (x, y, k) => {
-    let g = '';
-    [-26, -16, -8, 0, 8, 16, 26].forEach((r, i) => g += ear(0, 0, r, .9 + (i % 2) * .12));
-    g += `<rect x="-14" y="-18" width="28" height="9" rx="3" fill="${DARK}"/><path d="M-12 -14 C -4 -10, 4 -10, 12 -14" stroke="${LIGHT}" stroke-width="1" fill="none"/>`;
-    [-10, -5, 0, 5, 10].forEach(dx => g += `<path d="M${dx} -10 L ${dx * 2.2} 60" stroke="${GOLD}" stroke-width="2"/>`);
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">${g}</g>`;
-  };
-  const loaf = (x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">
-    <path d="M-40 10 C -42 -22, 42 -22, 40 10 Z" fill="#b98546" stroke="${DARK}" stroke-width="1.5"/>
-    <path d="M-22 -8 l 8 8 M-6 -12 l 8 9 M10 -10 l 8 8" stroke="${LIGHT}" stroke-width="2" stroke-linecap="round"/>
-  </g>`;
-  const marrow = (x, y, r, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${k.toFixed(2)})">
-    <path d="M-46 0 C -46 -16, 40 -18, 48 -2 C 50 10, -40 16, -46 0 Z" fill="#7d8c3a" stroke="#4f5a26" stroke-width="1.5"/>
-    <path d="M-36 -3 C -10 -8, 20 -8, 40 -4 M-36 4 C -10 2, 20 2, 40 2" stroke="#b9c48a" stroke-width="1.2" fill="none"/>
-    <path d="M48 -2 l 8 -4" stroke="#4f5a26" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-  const draw = () => {
-    const W = sec.clientWidth, H = sec.clientHeight;
-    const fb = fr.getBoundingClientRect(), sb = sec.getBoundingClientRect();
-    const m = Math.max(0, fb.left - sb.left);
-    let g = '';
-    if (m > 110) {
-      const k = Math.min(1.3, Math.max(.6, m / 300));
-      let t = '';
-      t += sheaf(m * .45, H * .62, k * 1.05);
-      t += loaf(m * .32, H * .9, k * .9) + marrow(m * .68, H * .93, -6, k * .8);
-      t += ear(m * .14, H * .3, -18, k * .8) + ear(m * .8, H * .22, 14, k * .7) + ear(m * .5, H * .14, -4, k * .65);
-      [[.2, .5], [.85, .55], [.3, .08], [.7, .4]].forEach(([fx, fy]) => t += `<path d="M${(m * fx).toFixed(1)} ${(H * fy).toFixed(1)} c -4 -2, -5 -7, -3 -10 c 3 2, 4 6, 3 10 z" fill="${GOLD}" opacity=".7"/>`);
-      g += `<g>${t}</g><g transform="translate(${W} 0) scale(-1 1)">${t}</g>`;
-    }
-    svg.innerHTML = g;
-  };
-  const harvestObs = new ResizeObserver(draw);
-  harvestObs.observe(sec);
 }
 </script>
 </body>
