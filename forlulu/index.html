@@ -64,17 +64,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .drawer{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:2px}
 .drawer:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #dog{position:fixed;inset:0;overflow:auto;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#b9cfe3 0%,#9bb8d4 55%,#7f9fc0 100%)}
-.dream{position:absolute;inset:0;z-index:5;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:none}
-.dream[hidden]{display:none}
-.dream .dot,.dream .dreampic{position:absolute;pointer-events:auto;border-radius:50%;background:#fffaf0;border:3px solid #2a211b;box-shadow:0 4px 10px -4px #0006;transform:scale(0);animation:dreampop .5s cubic-bezier(.3,1.6,.5,1) forwards}
-.dream .d1{left:63%;top:40%;width:3.2%;aspect-ratio:1}
-.dream .d2{left:59%;top:32%;width:4.4%;aspect-ratio:1;animation-delay:.12s}
-.dream .d3{left:54%;top:23%;width:5.6%;aspect-ratio:1;animation-delay:.24s}
-.dream .dreampic{left:31%;top:2%;height:38%;aspect-ratio:1;overflow:hidden;border:4px solid #c8a55a;background:#000;animation-delay:.36s}
-.dream .dreampic img{display:block;width:100%;height:100%;object-fit:cover;animation:dreambob 2.8s ease-in-out .9s infinite}
-@keyframes dreampop{to{transform:scale(1)}}
-@keyframes dreambob{0%,100%{transform:translateY(0) rotate(-3deg) scale(1.05)}50%{transform:translateY(-4%) rotate(3deg) scale(1.05)}}
-.dream:focus-visible .dreampic{outline:2px solid var(--gold2);outline-offset:3px}
 #dog .frame{z-index:1;cursor:default}
 #dog{cursor:pointer}
 .dogbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -140,6 +129,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #robineye circle{pointer-events:all;cursor:pointer}
 #robineye:focus-visible circle{stroke:#fff;stroke-width:4}
 #robinbranch:focus-visible path{stroke:#fff6}
+.frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -289,11 +279,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <img src="dog.jpg" alt="A brown and white Cavalier King Charles spaniel asleep on a sofa, curled on a blanket printed with paw prints" width="480" height="270">
       <button class="door" id="dogaround" type="button" aria-label="Back out to the cottage" style="inset:0;width:100%;height:100%;border-radius:0"></button>
       <button class="door" id="dogbtn" type="button" aria-label="Go through to her rooms" style="left:13.5%;top:24%;width:78%;height:63%;border-radius:50%"></button>
-      <button class="door" id="doghead" type="button" aria-label="What is he dreaming about?" aria-expanded="false" style="left:60%;top:42%;width:32%;height:46%;border-radius:50%"></button>
-      <button class="dream" id="dream" type="button" aria-label="His dream: he is a caped hero with a sword. Press to let him sleep" hidden>
-        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
-        <span class="dreampic"><img src="herodog.jpg" alt="" width="256" height="256"></span>
-      </button>
+      <button class="door" id="doghead" type="button" aria-label="His head: see what he dreams of" style="left:60%;top:42%;width:32%;height:46%;border-radius:50%"></button>
     </div>
   </div>
 </main>
@@ -418,6 +404,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <circle cx="861" cy="281" r="42" fill="transparent"/>
     </a>
   </svg>
+</main>
+
+<main class="stage" id="hero" hidden>
+  <div class="frame heroframe">
+    <div class="pic">
+      <img src="herodog.jpg" alt="A painted white dog in a red cape, raising a sword with a blue and gold hilt" width="256" height="256">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="hall" hidden>
@@ -748,8 +742,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('hero').hidden = v !== '#hero';
     document.getElementById('robin').hidden = v !== '#robin';
     document.getElementById('lady').hidden = v !== '#lady';
     document.getElementById('herroom').hidden = v !== '#herroom';
@@ -1441,15 +1436,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     bg.innerHTML = g;
   };
   document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'herroom'; });
-  // Pressing his head shows his dream above it; pressing the dream lets him sleep again
-  const dogHead = document.getElementById('doghead'), dream = document.getElementById('dream');
-  const setDream = on => {
-    dream.hidden = !on; dogHead.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (on) { dream.querySelectorAll('.dot,.dreampic').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); }
-  };
-  dogHead.addEventListener('click', e => { e.stopPropagation(); setDream(dream.hidden); });
-  dream.addEventListener('click', e => { e.stopPropagation(); setDream(false); });
-  window.addEventListener('hashchange', () => setDream(false));
+  // Pressing his head takes her to his dream
+  document.getElementById('doghead').addEventListener('click', e => { e.stopPropagation(); location.hash = 'hero'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
   // The blue around the picture also leads back out to the cottage
   document.getElementById('dog').addEventListener('click', e => { if (!e.target.closest('.frame')) location.hash = 'cottage'; });
