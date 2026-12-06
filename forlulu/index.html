@@ -76,6 +76,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .bird2{position:absolute;inset:0;opacity:0;transition:opacity 2.5s ease;animation:none!important}
 .bird2.on{opacity:1}
 .frame.birdframe{width:min(95vw,calc(95svh * 3 / 4));height:auto;aspect-ratio:3/4}
+.frame.bbframe{width:min(95vw,918px,calc(95svh * 612 / 388));height:auto;aspect-ratio:612/388}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -103,7 +104,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .compose .pv{max-width:180px;max-height:140px;border:1px solid #d6c7ab}
 .compose .pv[hidden]{display:none}
 .treehit{position:absolute;inset:0;width:100%;height:100%;z-index:3}
-#tree{cursor:pointer;pointer-events:all}
+#tree,#woods{cursor:pointer;pointer-events:all}
 .treehit{pointer-events:none}
 .sendlink{position:absolute;z-index:3;display:grid;place-items:center;padding:0;border:0;background:transparent;cursor:pointer;font:italic 500 16px/1 "Cormorant",Georgia,serif;letter-spacing:.04em;color:#3a4540;white-space:nowrap}
 .deskenv{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 70%;transform:perspective(420px) rotateX(52deg) rotateZ(-7deg);filter:drop-shadow(0 1.5px 1.5px rgba(70,45,35,.28))}
@@ -209,6 +210,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     <div class="pic">
       <img src="forest.jpg" alt="A view across a green meadow to a dark forest and soft blue-green mountains under a cloudy sky, a bare branch reaching in from the left" width="2067" height="1384">
       <svg class="treehit" viewBox="0 0 2067 1384" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <polygon id="woods" points="0,740 170,750 300,880 1300,880 2067,860 2067,1100 1200,1110 600,1140 0,1150" fill="transparent" role="button" tabindex="0" aria-label="Walk into the forest"/>
         <polygon id="tree" points="0,0 2000,0 2000,210 1600,230 1100,250 900,330 700,380 660,540 560,560 420,480 200,380 0,320" fill="transparent" role="button" tabindex="0" aria-label="Back to the bench"/>
       </svg>
     </div>
@@ -240,6 +242,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <img src="bird.jpg" alt="A hand-coloured plate of a red bird of paradise perched on a branch, its long crimson plumes and two black tail wires curling below" width="1200" height="1600">
       <img class="bird2" id="bird2" src="bird2.jpg" alt="A hand-coloured plate of two birds of paradise on a branch, one with a long cascade of golden plumes, titled Paradisea apoda" width="1200" height="1600">
       <button class="door" id="birdbtn" type="button" aria-label="Back to the hall" style="inset:0;width:100%;height:100%"></button>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="bluebells" hidden>
+  <div class="frame bbframe">
+    <div class="pic">
+      <img src="bluebells.jpg" alt="A beech wood in spring, a narrow earth path winding between tall trunks through a carpet of bluebells under bright green leaves" width="612" height="388">
     </div>
   </div>
 </main>
@@ -537,6 +547,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const win2Obs = new ResizeObserver(placeWin2);
   win2Obs.observe(pic);
   winObs.observe(pic);
+  // The forest in the view leads into the bluebell wood
+  const woods = document.getElementById('woods');
+  woods.addEventListener('click', () => { location.hash = 'bluebells'; });
+  woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
   const tree = document.getElementById('tree');
   tree.addEventListener('click', () => { location.hash = 'cottage'; });
   tree.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
@@ -549,8 +563,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('bluebells').hidden = v !== '#bluebells';
     document.getElementById('bird').hidden = v !== '#bird';
     document.getElementById('pattern').hidden = v !== '#pattern';
     document.getElementById('dog').hidden = v !== '#dog';
@@ -893,7 +908,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   // Garden birdsong, made in the browser. Clear outside (the cottage and the view), soft and distant indoors.
   // Browsers only allow sound after the visitor presses something, so it starts on her first press.
   let ctx = null, master = null, bus = null, timer = null;
-  const outside = () => ['', '#cottage', '#view'].includes(location.hash);
+  const outside = () => ['', '#cottage', '#view', '#bluebells'].includes(location.hash);
   const R = (a, b) => a + Math.random() * (b - a);
 
   const init = () => {
