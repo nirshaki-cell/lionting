@@ -236,6 +236,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <div class="frame birdframe">
     <div class="pic">
       <img src="bird.jpg" alt="A hand-coloured plate of a red bird of paradise perched on a branch, its long crimson plumes and two black tail wires curling below" width="1200" height="1600">
+      <button class="door" id="birdbtn" type="button" aria-label="Back to the hall" style="inset:0;width:100%;height:100%"></button>
     </div>
   </div>
 </main>
@@ -611,6 +612,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     painting.style.left = (ox + 267 * k) + 'px'; painting.style.top = (oy + 218 * k) + 'px';
     painting.style.width = (40 * k) + 'px'; painting.style.height = (124 * k) + 'px';
   };
+  document.getElementById('birdbtn').addEventListener('click', () => { location.hash = 'hall'; });
   const paintingObs = new ResizeObserver(placePainting);
   paintingObs.observe(hpic);
   // The rug leads back out to the cottage
