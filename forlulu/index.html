@@ -134,6 +134,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
+#etching{position:fixed;inset:0;padding:0;cursor:pointer;background:#d6d3cc}
+#etching img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 1181 / 1000));width:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #stars{position:fixed;inset:0;padding:0;cursor:pointer;background:#0e1636}
 #stars .sky{position:absolute;overflow:hidden;inset:clamp(28px,4.5vmin,44px);background:#212127 url(stars.jpg) center / 330px auto repeat;border:3px solid var(--gold);outline:1px solid #000a;box-shadow:0 0 0 4px #6d5a24,0 0 18px 6px #0008}
 #stars .glint{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fffbea 0 8%,#ffe6a8cc 17%,#f3c46a55 40%,transparent 68%);opacity:0;transform:scale(.6);animation:twinkle var(--d) ease-in-out var(--w) infinite}
@@ -294,7 +296,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     <div class="pic">
       <img src="forest.jpg" alt="A view across a green meadow to a dark forest and soft blue-green mountains under a cloudy sky, a bare branch reaching in from the left" width="2067" height="1384">
       <svg class="treehit" viewBox="0 0 2067 1384" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <polygon id="sky" points="0,735 160,760 220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,220 1600,240 1100,260 900,340 700,390 660,550 560,570 420,490 200,390 0,330" fill="transparent" role="button" tabindex="0" aria-label="The sky: to the stars"/>
+        <polygon id="sky" points="0,735 160,760 220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,220 1600,240 1100,260 900,340 700,390 660,550 560,570 420,490 200,390 0,330" fill="transparent" role="button" tabindex="0" aria-label="The sky above the hills"/>
         <polygon id="woods" points="0,740 170,750 300,880 1300,880 2067,860 2067,1100 1200,1110 600,1140 0,1150" fill="transparent" role="button" tabindex="0" aria-label="Walk into the forest"/>
         <polygon id="tree" points="0,0 2000,0 2000,210 1600,230 1100,250 900,330 700,380 660,540 560,560 420,480 200,380 0,320" fill="transparent" role="button" tabindex="0" aria-label="Back to the bench"/>
       </svg>
@@ -453,6 +455,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"></div><div class="starplaces" id="starplaces"></div></main>
+
+<main class="stage" id="etching" hidden>
+  <img src="etching.jpg" draggable="false" alt="An abstract etching of tangled, broken black lines gathering into rough shapes on pale paper, signed and numbered 185/300 in pencil below" width="1000" height="1181">
+</main>
 
 <main class="stage" id="mouse" hidden>
   <div class="frame mouseframe">
@@ -805,8 +811,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   woods.addEventListener('click', () => { location.hash = 'bluebells'; });
   woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
   const sky = document.getElementById('sky');
-  sky.addEventListener('click', () => { location.hash = 'stars'; });
-  sky.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'stars'; } });
+  sky.addEventListener('click', () => { location.hash = 'etching'; });
+  sky.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'etching'; } });
+  document.getElementById('etching').addEventListener('click', () => { location.hash = 'view'; });
   document.getElementById('stars').addEventListener('click', () => { location.hash = 'view'; });
   // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
   const starsky = document.getElementById('starsky');
@@ -846,7 +853,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -864,6 +871,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('notes').hidden = v !== '#notes';
     document.getElementById('view').hidden = v !== '#view';
     document.getElementById('stars').hidden = v !== '#stars';
+    document.getElementById('etching').hidden = v !== '#etching';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
