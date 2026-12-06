@@ -299,6 +299,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <div class="frame roomframe">
     <div class="pic">
       <img src="herroom.jpg" alt="A bright dining room papered with a large Art Nouveau mural of peach flowers and olive whiplash stems, two tall arched windows, a wooden table with four chairs and a woven pendant lamp" width="1250" height="1000">
+      <button class="door" id="lamp" type="button" aria-label="The lamp: back to the dog" style="border-radius:50%"></button>
     </div>
   </div>
 </main>
@@ -1306,6 +1307,17 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   };
   document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'herroom'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
+  // In her room, the hanging lamp leads back to the dog
+  const lamp = document.getElementById('lamp'), rpic = lamp.parentElement;
+  lamp.addEventListener('click', () => { location.hash = 'dog'; });
+  const placeLamp = () => {
+    const W = rpic.clientWidth, H = rpic.clientHeight, k = Math.max(W / 1250, H / 1000);
+    const ox = (W - 1250 * k) * .5, oy = (H - 1000 * k) * .55;
+    lamp.style.left = (ox + 548 * k) + 'px'; lamp.style.top = (oy + 295 * k) + 'px';
+    lamp.style.width = (152 * k) + 'px'; lamp.style.height = (83 * k) + 'px';
+  };
+  const lampObs = new ResizeObserver(placeLamp);
+  lampObs.observe(rpic);
   const dogObs = new ResizeObserver(draw);
   dogObs.observe(sec);
 }
