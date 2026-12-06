@@ -56,6 +56,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .dogbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .frame.small{width:min(95vw,853px);height:auto;aspect-ratio:480/270}
 .frame.square{width:min(826px,95vw,95svh);height:auto;aspect-ratio:1}
+.frame.bureau{width:min(95vw,calc(95svh * 1282 / 1296));height:auto;aspect-ratio:1282/1296}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -279,7 +280,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="inside" hidden>
-  <div class="frame">
+  <div class="frame bureau">
     <div class="pic" id="bpic">
       <img src="bureau.webp" alt="A hand-painted writing bureau with its lid open, pink pigeonholes inside, and dark green drawers painted with leaves, flowers and red hearts" width="1282" height="1296">
       <span id="flowers"></span>
