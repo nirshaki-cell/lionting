@@ -137,6 +137,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #stars{position:fixed;inset:0;padding:0;cursor:pointer;background:#0e1636}
 #stars .sky{position:absolute;overflow:hidden;inset:clamp(28px,4.5vmin,44px);background:#212127 url(stars.jpg) center / 330px auto repeat;border:3px solid var(--gold);outline:1px solid #000a;box-shadow:0 0 0 4px #6d5a24,0 0 18px 6px #0008}
 #stars .glint{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fffbea 0 8%,#ffe6a8cc 17%,#f3c46a55 40%,transparent 68%);opacity:0;transform:scale(.6);animation:twinkle var(--d) ease-in-out var(--w) infinite}
+.starplaces{position:absolute;inset:calc(clamp(28px,4.5vmin,44px) + 3px);pointer-events:none}.starplaces .place{pointer-events:auto}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--o);transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){#stars .glint{animation:none}}
 #meadow{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat}
@@ -451,7 +452,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <div class="mborder" id="mborder"></div>
 </main>
 
-<main class="stage" id="stars" hidden role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"><div class="sky" id="starsky" aria-hidden="true"></div></main>
+<main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"></div><div class="starplaces" id="starplaces"></div></main>
 
 <main class="stage" id="mouse" hidden>
   <div class="frame mouseframe">
@@ -826,6 +827,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       g.style.setProperty('--o', (.6 + Math.random() * .35).toFixed(2));
       starsky.append(g);
     }
+    document.querySelectorAll('#starplaces .place').forEach(b => {
+      const fx = +b.dataset.fx, fy = +b.dataset.fy;
+      const i = Math.round((fx * W - (x0 + 41.25)) / 82.5), j = Math.round((fy * H - (y0 + 39)) / 78.5);
+      b.style.left = (x0 + 41.25 + i * 82.5) + 'px'; b.style.top = (y0 + 39 + j * 78.5) + 'px';
+    });
   };
   new ResizeObserver(sparkle).observe(starsky);
   const tree = document.getElementById('tree');
@@ -1718,6 +1724,10 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     { id: 'b_lefttop',  stage: 'meadow', box: 'mborder', cx: '6.25vw',  cy: '30%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'b_leftlow',  stage: 'meadow', box: 'mborder', cx: '6.25vw',  cy: '70%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'b_righttop', stage: 'meadow', box: 'mborder', cx: '93.75vw', cy: '30%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    // Among the stars: three spots, each settled onto a star once the page is laid out
+    { id: 's_one',   stage: 'stars', box: 'starplaces', fx: .22, fy: .3,  title: 'Among the stars', hint: 'Leave something among the stars: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 's_two',   stage: 'stars', box: 'starplaces', fx: .55, fy: .62, title: 'Among the stars', hint: 'Leave something among the stars: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 's_three', stage: 'stars', box: 'starplaces', fx: .8,  fy: .28, title: 'Among the stars', hint: 'Leave something among the stars: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'b_rightlow', stage: 'meadow', box: 'mborder', cx: '93.75vw', cy: '70%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
   ];
   const IW = 1250, IH = 1000;
@@ -1737,7 +1747,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     b.addEventListener('click', e => { e.stopPropagation(); open(p, b); });
     if (p.box) {
       const s3 = b.style;
-      if (p.cx) { s3.left = 'calc(' + p.cx + ' - 32px)'; s3.top = 'calc(' + p.cy + ' - 32px)'; s3.width = '64px'; s3.height = '64px'; s3.borderRadius = '50%'; }
+      if (p.fx != null) { b.dataset.fx = p.fx; b.dataset.fy = p.fy; s3.left = (p.fx * 100) + '%'; s3.top = (p.fy * 100) + '%'; s3.width = '64px'; s3.height = '64px'; s3.margin = '-32px 0 0 -32px'; s3.borderRadius = '50%'; }
+      else if (p.cx) { s3.left = 'calc(' + p.cx + ' - 32px)'; s3.top = 'calc(' + p.cy + ' - 32px)'; s3.width = '64px'; s3.height = '64px'; s3.borderRadius = '50%'; }
       else { s3.left = p.l + '%'; s3.top = p.t + '%'; s3.width = p.w + '%'; s3.height = p.h + '%'; }
       document.getElementById(p.box).append(b);
     } else wrap.append(b);
@@ -1884,7 +1895,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       counts(); renderList();
     }, () => {});
   };
-  const check = () => { if (location.hash === '#herroom' || location.hash === '#meadow') start(); };
+  const check = () => { if (['#herroom', '#meadow', '#stars'].includes(location.hash)) start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
