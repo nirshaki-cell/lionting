@@ -137,6 +137,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .fullpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .fullhit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #robinbranch{pointer-events:stroke;cursor:pointer}
+#robineye circle{pointer-events:all;cursor:pointer}
+#robineye:focus-visible circle{stroke:#fff;stroke-width:4}
 #robinbranch:focus-visible path{stroke:#fff6}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
@@ -412,6 +414,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <path d="M0 595 C 300 650, 600 720, 880 800 C 1100 870, 1300 960, 1460 1080"/>
       <path d="M880 735 C 1100 715, 1300 705, 1500 690 C 1560 640, 1600 610, 1650 585 M1500 690 C 1650 720, 1780 755, 1880 765"/>
     </g>
+    <a id="robineye" href="https://www.youtube.com/watch?v=uWMg20rP7OE&amp;list=RDuWMg20rP7OE&amp;start_radio=1" target="_blank" rel="noopener noreferrer" aria-label="The robin's eye: play a song on YouTube (opens in a new tab)">
+      <circle cx="861" cy="281" r="42" fill="transparent"/>
+    </a>
   </svg>
 </main>
 
