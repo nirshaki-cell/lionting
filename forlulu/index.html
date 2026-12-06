@@ -134,6 +134,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
+#beetles{position:fixed;inset:0;padding:0;cursor:pointer;background:#6e9c5a url(beetles.jpg) center / 600px auto repeat}
+.mgrass{position:absolute;left:10px;right:10px;bottom:10px;height:calc((100% - 20px) * .47);padding:0;border:0;background:transparent;cursor:pointer;z-index:1}
 .mousebtn{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:40%}
 .mousebtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #bagpuss{position:fixed;inset:0;padding:0;cursor:pointer;background:#fff}
@@ -194,7 +196,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .compose .pv{max-width:180px;max-height:140px;border:1px solid #d6c7ab}
 .compose .pv[hidden]{display:none}
 .treehit{position:absolute;inset:0;width:100%;height:100%;z-index:3}
-#tree,#woods,#sky,#hills{cursor:pointer;pointer-events:all}
+#tree,#woods,#sky,#hills,#vgrass{cursor:pointer;pointer-events:all}
 .treehit{pointer-events:none}
 .sendlink{position:absolute;z-index:3;display:grid;place-items:center;padding:0;border:0;background:transparent;cursor:pointer;font:italic 500 16px/1 "Cormorant",Georgia,serif;letter-spacing:.04em;color:#3a4540;white-space:nowrap}
 .deskenv{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 70%;transform:perspective(420px) rotateX(52deg) rotateZ(-7deg);filter:drop-shadow(0 1.5px 1.5px rgba(70,45,35,.28))}
@@ -284,6 +286,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <div class="frame">
         <div class="pic">
           <img src="cottage.jpg" alt="A thatched stone cottage under a silver birch, with a bench beside a cobbled path and green lawn all around" width="728" height="546">
+          <button class="door lawn" type="button" aria-label="The grass"></button>
+          <button class="door lawn" type="button" aria-label="The grass"></button>
+          <button class="door lawn" type="button" aria-label="The grass"></button>
           <button class="door" id="door" type="button" aria-label="Open the cottage door"></button>
           <button class="door" id="bench" type="button" aria-label="Sit on the bench"></button>
           <button class="door" id="behind" type="button" aria-label="Behind the house, under the tree"></button>
@@ -314,6 +319,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <svg class="treehit" viewBox="0 0 2067 1384" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <polygon id="sky" points="0,735 160,760 220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,220 1600,240 1100,260 900,340 700,390 660,550 560,570 420,490 200,390 0,330" fill="transparent" role="button" tabindex="0" aria-label="The sky: to the stars"/>
         <polygon id="hills" points="220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,860 1300,880 300,880" fill="transparent" role="button" tabindex="0" aria-label="The hills"/>
+        <polygon id="vgrass" points="0,1150 600,1140 1200,1110 2067,1100 2067,1384 0,1384" fill="transparent" role="button" tabindex="0" aria-label="The grass"/>
         <polygon id="woods" points="0,740 170,750 300,880 1300,880 2067,860 2067,1100 1200,1110 600,1140 0,1150" fill="transparent" role="button" tabindex="0" aria-label="Walk into the forest"/>
         <polygon id="tree" points="0,0 2000,0 2000,210 1600,230 1100,250 900,330 700,380 660,540 560,560 420,480 200,380 0,320" fill="transparent" role="button" tabindex="0" aria-label="Back to the bench"/>
       </svg>
@@ -466,6 +472,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 <main class="stage" id="meadow" hidden>
   <div class="meadowbox">
     <img class="fullpic" draggable="false" src="meadow.jpg" alt="A bright green meadow running down to a river lined with sunlit willows, under a dark stormy sky" width="640" height="480">
+    <button class="mgrass" type="button" aria-label="The grass"></button>
     <div class="mplaces" id="mplaces"></div>
   </div>
   <div class="mborder" id="mborder"></div>
@@ -499,6 +506,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 <main class="stage" id="bagpuss" hidden>
   <img src="bagpuss.jpg" draggable="false" alt="A large saggy cloth cat with pink and cream stripes lying on a dark cushion beside a toy train, in an old faded photograph" width="1200" height="800">
 </main>
+
+<main class="stage" id="beetles" hidden role="img" aria-label="Cream Art Nouveau beetles with leafy flourishes, repeated in rows across a soft green page"></main>
 
 <main class="stage" id="mouse" hidden>
   <div class="frame mouseframe">
@@ -793,6 +802,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   document.getElementById('roof').addEventListener('click', () => { location.hash = 'mouse'; });
   document.getElementById('behind').addEventListener('click', () => { location.hash = 'meadow'; });
   document.getElementById('righttrees').addEventListener('click', () => { location.hash = 'finch'; });
+  // Every patch of grass (cottage lawn, the meadow below the hills, the garden) leads to the beetles;
+  // pressing the beetles goes back to wherever she came from
+  let beetlesFrom = '#cottage';
+  window.addEventListener('hashchange', e => { if (location.hash === '#beetles') { const h = new URL(e.oldURL).hash; if (h && h !== '#beetles') beetlesFrom = h; } });
+  const toBeetles = e => { e.stopPropagation(); location.hash = 'beetles'; };
+  document.querySelectorAll('.lawn, .mgrass').forEach(b => b.addEventListener('click', toBeetles));
+  const vgrass = document.getElementById('vgrass');
+  vgrass.addEventListener('click', toBeetles);
+  vgrass.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'beetles'; } });
+  document.getElementById('beetles').addEventListener('click', () => { location.hash = beetlesFrom; });
   const rbranch = document.getElementById('robinbranch');
   rbranch.addEventListener('click', () => { location.hash = 'cottage'; });
   rbranch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
@@ -804,6 +823,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     put(document.getElementById('roof'), 205, 196, 488, 240);
     put(document.getElementById('behind'), 0, 175, 172, 345);
     put(document.getElementById('righttrees'), 548, 140, 728, 352);
+    const lawns = document.querySelectorAll('.lawn');
+    put(lawns[0], 0, 468, 728, 546); put(lawns[1], 165, 415, 728, 468); put(lawns[2], 548, 352, 728, 415);
   };
   const treeObs = new ResizeObserver(placeTree);
   treeObs.observe(pic);
@@ -909,7 +930,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -932,6 +953,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('couple').hidden = v !== '#couple';
     document.getElementById('irish').hidden = v !== '#irish';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
+    document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
