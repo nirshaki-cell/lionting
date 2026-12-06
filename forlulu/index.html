@@ -134,7 +134,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
-#irish{position:fixed;inset:0;padding:0;cursor:pointer;background:#3a3530}
+#irish{position:fixed;inset:0;padding:0;background:#3a3530}
+#irishstool{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:8px}
+#irishstool:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #irish .fullpic{pointer-events:none;-webkit-user-drag:none;user-select:none}
 #clouds{position:fixed;inset:0;padding:0;cursor:pointer;background:#efe8d6}
 #clouds img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 650 / 499));width:auto;cursor:pointer;-webkit-user-drag:none;user-select:none}
@@ -487,6 +489,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 
 <main class="stage" id="irish" hidden>
   <img class="fullpic" draggable="false" src="irish.jpg" alt="A whitewashed cottage room with a small wood-burning stove glowing in an old open hearth, an iron crane arm above it, a white stool, and a flowered armchair with a cushion that says Home" width="1200" height="800">
+  <button id="irishstool" type="button" aria-label="The white stool: back to the hall"></button>
 </main>
 
 <main class="stage" id="mouse" hidden>
@@ -938,7 +941,18 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   horn.addEventListener('click', () => { location.hash = 'music'; });
   // The door on the far right leads to the room with the stove; pressing that room goes back to the hall
   document.getElementById('sidedoor').addEventListener('click', () => { location.hash = 'irish'; });
-  document.getElementById('irish').addEventListener('click', () => { location.hash = 'hall'; });
+  // In the stove room only the white stool leads back to the hall
+  const irish = document.getElementById('irish'), istool = document.getElementById('irishstool');
+  istool.addEventListener('click', () => { location.hash = 'hall'; });
+  const placeStool = () => {
+    const W = irish.clientWidth, H = irish.clientHeight, k = Math.max(W / 1200, H / 800);
+    const px = W / H < 1 ? .18 : .5;                // on an upright phone, keep the stool in view
+    irish.querySelector('.fullpic').style.objectPosition = (px * 100) + '% 50%';
+    const ox = (W - 1200 * k) * px, oy = (H - 800 * k) / 2;
+    istool.style.left = (ox + 168 * k) + 'px'; istool.style.top = (oy + 444 * k) + 'px';
+    istool.style.width = (244 * k) + 'px'; istool.style.height = (350 * k) + 'px';
+  };
+  new ResizeObserver(placeStool).observe(irish);
   const placeHorn = () => {
     const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
     const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
