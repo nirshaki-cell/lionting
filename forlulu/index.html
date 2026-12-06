@@ -17,7 +17,7 @@
 :root{color-scheme:dark;--bg:#16261d;--deep:#0f1b14;--gold:#c8a55a;--gold2:#e6cf8f;--cream:#efe6cf;--rose:#c98f86;--leaf:#5f7f4e}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg) 55%,var(--deep) 100%);color:var(--cream);font:17px/1.55 "Cormorant",Georgia,serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg) 55%,var(--deep) 100%) fixed;color:var(--cream);font:17px/1.55 "Cormorant",Georgia,serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -47,7 +47,19 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .leafbtn,#sealbtn{cursor:pointer}
 #envsvg{cursor:pointer}
 .leafbtn:focus-visible,#sealbtn:focus-visible{outline:2px solid var(--gold2)}
-.pagewrap{position:relative;width:95vw;height:95svh;display:grid;place-items:center}
+.readletter{display:grid;justify-items:center;gap:8px;width:100%}
+#page .paperwrap{height:min(88svh,calc(95vw * 2210 / 1554))}
+.moresheets{display:grid;justify-items:center;gap:24px}
+.moresheets:empty{display:none}
+.readletter{gap:24px}
+#pagectl[hidden]{display:none}
+.sheetdel{position:absolute;right:3%;bottom:1.2%;z-index:3;background:none;border:0;cursor:pointer;font:italic 14px "Cormorant",Georgia,serif;color:#9c3b2e;text-decoration:underline;padding:4px}
+#page.big{align-content:start;padding-top:2.5svh;padding-bottom:6svh}
+#page.big .paperwrap{height:auto;width:min(95vw,1100px)}
+.zoombtn{position:fixed;right:max(16px,2vw);bottom:max(16px,2vh);z-index:20;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#26302b;background:#74b95e;border:1px solid #3a4540;box-shadow:0 6px 16px -6px #000a}
+.zoombtn:hover{filter:brightness(1.06)}
+.zoombtn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+#page[hidden] .zoombtn{display:none}
 .pagewrap img{width:100%;height:100%;object-fit:contain}
 .drawer{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:2px}
 .drawer:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -410,10 +422,22 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="page" hidden>
-  <div class="pagewrap">
-    <img src="paper.jpg" alt="A sheet of lined letter paper with grey hand-drawn flowers and a small oval floral crest at the top" width="1554" height="2210">
-    <button class="flower" id="topflowers" type="button" aria-label="Back to the envelope"></button>
+  <div class="readletter">
+    <div class="paperwrap">
+      <img src="paper.jpg" alt="" width="1554" height="2210">
+      <button class="flower" id="topflowers" type="button" aria-label="Back to the envelope" style="left:19.3%;top:1.4%;width:59.8%;height:14.5%"></button>
+      <label class="vh" for="mytext">Your letter, page 1</label>
+      <textarea id="mytext" class="sheettext" readonly spellcheck="true"></textarea>
+    </div>
+    <div id="moresheets" class="moresheets"></div>
+    <div class="under" id="pagectl" hidden>
+      <button class="photolink" type="button" id="addpage">add another page</button>
+    </div>
+    <p class="status" id="mystatus" role="status" aria-live="polite"></p>
   </div>
+  <button class="zoombtn" id="zoombtn" type="button" aria-label="Enlarge the paper" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path id="zoomplus" d="M10.5 7.5 V13.5 M7.5 10.5 H13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
 </main>
 
 <script>
@@ -724,16 +748,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   document.getElementById('seal').innerHTML = sp + '<circle r="5" fill="#8f4c4c"/>';
 
   // Flowers at the top of the letter paper go back to the envelope
-  const pwrap = document.querySelector('.pagewrap'), tf = document.getElementById('topflowers');
+  const tf = document.getElementById('topflowers');
   tf.addEventListener('click', () => { location.hash = 'letter'; });
-  const placeTop = () => {
-    const W = pwrap.clientWidth, H = pwrap.clientHeight, k = Math.min(W / 1554, H / 2210);
-    const ox = (W - 1554 * k) / 2, oy = (H - 2210 * k) / 2;
-    tf.style.left = (ox + 300 * k) + 'px'; tf.style.top = (oy + 30 * k) + 'px';
-    tf.style.width = (930 * k) + 'px'; tf.style.height = (320 * k) + 'px';
-  };
-  const topObs = new ResizeObserver(placeTop);
-  topObs.observe(pwrap);
 
   const flowerObs = new ResizeObserver(placeFlowers);
   flowerObs.observe(bpic);
@@ -1181,6 +1197,108 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'cottage'; });
   const dogObs = new ResizeObserver(draw);
   dogObs.observe(sec);
+}
+</script>
+
+<script>
+{
+  // The letter in the envelope: the owner types onto as many sheets as needed; she reads them.
+  const first = document.getElementById('mytext'), st = document.getElementById('mystatus');
+  const more = document.getElementById('moresheets'), ctl = document.getElementById('pagectl');
+  let db = null, doc = null, owner = false, started = false, timer = null, lastSaved = '[""]';
+  const sheets = () => [first, ...more.querySelectorAll('textarea')];
+  const pagesNow = () => sheets().map(t => t.value);
+
+  const addSheet = (text = '') => {
+    const n = more.children.length + 2;
+    const wrap = document.createElement('div'); wrap.className = 'paperwrap';
+    const img = document.createElement('img'); img.src = 'paper.jpg'; img.alt = ''; img.width = 1554; img.height = 2210;
+    const lab = document.createElement('label'); lab.className = 'vh'; lab.textContent = 'Your letter, page ' + n;
+    const ta = document.createElement('textarea'); ta.className = 'sheettext'; ta.readOnly = !owner; ta.spellcheck = true; ta.value = text;
+    ta.id = 'mytext' + n; lab.htmlFor = ta.id;
+    wrap.append(img, lab, ta);
+    if (owner) {
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'sheetdel'; del.textContent = 'remove this page';
+      let armed = false;
+      del.addEventListener('click', () => {
+        if (ta.value.trim() && !armed) { armed = true; del.textContent = 'press again to remove it'; setTimeout(() => { armed = false; del.textContent = 'remove this page'; }, 4000); return; }
+        wrap.remove(); renumber(); queueSave(0);
+      });
+      wrap.append(del);
+    }
+    hook(ta);
+    more.append(wrap);
+    return ta;
+  };
+  const renumber = () => sheets().forEach((t, i) => { const l = t.previousElementSibling; if (l && l.tagName === 'LABEL') l.textContent = 'Your letter, page ' + (i + 1); });
+
+  const render = pages => {
+    if (!pages.length) pages = [''];
+    const active = document.activeElement;
+    if (owner && sheets().includes(active)) return; // don't disturb typing
+    first.value = pages[0];
+    more.innerHTML = '';
+    pages.slice(1).forEach(t => addSheet(t));
+    // a reader sees only the pages with writing on (always at least the first)
+    if (!owner) [...more.children].forEach(w => { if (!w.querySelector('textarea').value.trim()) w.remove(); });
+  };
+
+  const save = async () => {
+    const pages = pagesNow(), key = JSON.stringify(pages);
+    if (key === lastSaved || !doc) { st.textContent = owner ? 'Saved.' : ''; return; }
+    try { await doc.set({ pages, text: pages.join('\n\n'), updatedAt: new Date().toISOString() }); lastSaved = key; st.textContent = 'Saved.'; }
+    catch (e) { st.textContent = 'Couldn’t save just now. Keep this page open and try again.'; }
+  };
+  const queueSave = (ms = 1200) => { if (!owner) return; st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, ms); };
+  const hook = ta => {
+    ta.addEventListener('input', () => {
+      queueSave();
+      // when a page fills up, offer the next one
+      if (owner && ta.scrollHeight > ta.clientHeight + 2 && ta === sheets().at(-1)) st.textContent = 'This page is full. Add another page below to keep writing.';
+    });
+    ta.addEventListener('blur', () => { if (owner) { clearTimeout(timer); save(); } });
+  };
+  hook(first);
+
+  document.getElementById('addpage').addEventListener('click', () => {
+    const ta = addSheet('');
+    ta.focus({ preventScroll: true });
+    ta.closest('.paperwrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    queueSave(0);
+  });
+
+  const start = async () => {
+    if (started) return; started = true;
+    db = await useCap('db');
+    const user = await useCap('user');
+    owner = user ? ((await user.isOwner()) ?? false) : false;
+    if (!db) return;
+    doc = db.doc('myletter/current');
+    if (owner) {
+      first.readOnly = false; first.placeholder = 'Dear Lulu…'; ctl.hidden = false;
+      st.textContent = 'Only you can type here. It saves as you write.';
+    }
+    doc.onSnapshot(snap => {
+      const d = snap.exists ? (snap.data() || {}) : {};
+      const pages = Array.isArray(d.pages) ? d.pages.map(String) : (d.text ? [String(d.text)] : ['']);
+      lastSaved = JSON.stringify(pages);
+      render(pages);
+    }, () => {});
+  };
+  const check = () => { if (location.hash === '#page') start(); };
+  // Enlarge the paper to read it closely; press again (or Esc) to shrink it back
+  const pageSec = document.getElementById('page'), zb = document.getElementById('zoombtn');
+  const setBig = big => {
+    pageSec.classList.toggle('big', big);
+    zb.setAttribute('aria-pressed', big ? 'true' : 'false');
+    zb.setAttribute('aria-label', big ? 'Shrink the paper' : 'Enlarge the paper');
+    document.getElementById('zoomplus').setAttribute('d', big ? 'M7.5 10.5 H13.5' : 'M10.5 7.5 V13.5 M7.5 10.5 H13.5');
+    if (!big) window.scrollTo(0, 0);
+  };
+  zb.addEventListener('click', () => setBig(!pageSec.classList.contains('big')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pageSec.classList.contains('big')) setBig(false); });
+  window.addEventListener('hashchange', () => { if (location.hash !== '#page') setBig(false); });
+  window.addEventListener('hashchange', check); check();
 }
 </script>
 
