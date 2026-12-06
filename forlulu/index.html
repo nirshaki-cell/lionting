@@ -57,6 +57,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.small{width:min(95vw,853px);height:auto;aspect-ratio:480/270}
 .frame.square{width:min(826px,95vw,95svh);height:auto;aspect-ratio:1}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
+.hallrow{--rh:min(90svh,calc((86vw - 24px) / 2.056));position:relative;z-index:1;display:flex;gap:24px;align-items:center;justify-content:center}
+.hallrow .frame.tall{width:calc(var(--rh) * 400 / 533)}
+.frame.wide{height:auto;aspect-ratio:1980/1516;width:calc(var(--rh) * 1980 / 1516)}
+@media(max-width:700px){.hallrow{flex-direction:column;gap:16px}.hallrow .frame.tall{width:min(95vw,calc(95svh * 400 / 533))}.hallrow .frame.wide{width:95vw}}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #notes{align-content:start;padding-top:2.5svh}
@@ -216,12 +220,19 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 
 <main class="stage" id="hall" hidden>
   <svg class="hallbg" id="hallbg" aria-hidden="true"></svg>
-  <div class="frame tall">
-    <div class="pic" id="hpic">
-      <img src="hall.jpg" alt="An arched hallway with a green ceiling and chandelier, a brass horn on the wall, a wooden bench, a patterned rug and a glazed door at the end" width="400" height="533">
-      <button class="hallbtn" id="halldoor" type="button" aria-label="Go through the glass door"></button>
-      <button class="hallbtn" id="rug" type="button" aria-label="The rug: back to the cottage" style="border-radius:2px"></button>
-      <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
+  <div class="hallrow">
+    <div class="frame tall">
+      <div class="pic" id="hpic">
+        <img src="hall.jpg" alt="An arched hallway with a green ceiling and chandelier, a brass horn on the wall, a wooden bench, a patterned rug and a glazed door at the end" width="400" height="533">
+        <button class="hallbtn" id="halldoor" type="button" aria-label="Go through the glass door"></button>
+        <button class="hallbtn" id="rug" type="button" aria-label="The rug: back to the cottage" style="border-radius:2px"></button>
+        <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
+      </div>
+    </div>
+    <div class="frame wide">
+      <div class="pic">
+        <img src="room2.jpg" alt="A sitting room papered with a faded golden mural of irises, wisteria and birds, with a buttoned velvet sofa, a tall palm and a window onto the street" width="1980" height="1516">
+      </div>
     </div>
   </div>
 </main>
@@ -585,7 +596,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   hornObs.observe(hpic);
   // Hall background: beetles and toadstools, in the manner of a Verneuil border
   const hallSec = document.getElementById('hall'), hbg = document.getElementById('hallbg');
-  const hframe = hallSec.querySelector('.frame');
+  const hframe = hallSec.querySelector('.hallrow');
   const OL = 'stroke="#7a5f24" stroke-linejoin="round"';
   const toad = (x, y, k, tall) => {
     const h = tall ? 120 : 84;
