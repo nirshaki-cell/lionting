@@ -134,6 +134,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
+#irish{position:fixed;inset:0;padding:0;cursor:pointer;background:#3a3530}
+#irish .fullpic{pointer-events:none;-webkit-user-drag:none;user-select:none}
 #clouds{position:fixed;inset:0;padding:0;cursor:pointer;background:#efe8d6}
 #clouds img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 650 / 499));width:auto;cursor:pointer;-webkit-user-drag:none;user-select:none}
 #couple{position:fixed;inset:0;padding:0;background:#2b2a28}
@@ -483,6 +485,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <img src="etching.jpg" draggable="false" alt="An abstract etching of tangled, broken black lines gathering into rough shapes on pale paper, signed and numbered 185/300 in pencil below" width="1000" height="1181">
 </main>
 
+<main class="stage" id="irish" hidden>
+  <img class="fullpic" draggable="false" src="irish.jpg" alt="A whitewashed cottage room with a small wood-burning stove glowing in an old open hearth, an iron crane arm above it, a white stool, and a flowered armchair with a cushion that says Home" width="1200" height="800">
+</main>
+
 <main class="stage" id="mouse" hidden>
   <div class="frame mouseframe">
     <div class="pic">
@@ -503,6 +509,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
         <button class="hallbtn" id="books" type="button" aria-label="The books: what I'm reading" style="border-radius:2px"></button>
         <button class="hallbtn" id="painting" type="button" aria-label="The painting: a bird of paradise" style="border-radius:2px"></button>
         <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
+        <button class="hallbtn" id="sidedoor" type="button" aria-label="The door on the right"></button>
       </div>
     </div>
     <div class="vncol r" aria-hidden="true"></div>
@@ -886,7 +893,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -907,6 +914,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('etching').hidden = v !== '#etching';
     document.getElementById('clouds').hidden = v !== '#clouds';
     document.getElementById('couple').hidden = v !== '#couple';
+    document.getElementById('irish').hidden = v !== '#irish';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
@@ -928,11 +936,17 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   };
   const horn = document.getElementById('horn');
   horn.addEventListener('click', () => { location.hash = 'music'; });
+  // The door on the far right leads to the room with the stove; pressing that room goes back to the hall
+  document.getElementById('sidedoor').addEventListener('click', () => { location.hash = 'irish'; });
+  document.getElementById('irish').addEventListener('click', () => { location.hash = 'hall'; });
   const placeHorn = () => {
     const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
     const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
     horn.style.left = (ox + 78 * k) + 'px'; horn.style.top = (oy + 216 * k) + 'px';
     horn.style.width = (48 * k) + 'px'; horn.style.height = (66 * k) + 'px';
+    const sd = document.getElementById('sidedoor');
+    sd.style.left = (ox + 309 * k) + 'px'; sd.style.top = (oy + 175 * k) + 'px';
+    sd.style.width = (26 * k) + 'px'; sd.style.height = (272 * k) + 'px';
   };
   // On the turntable page, pressing the blue (anywhere but the record player) goes back to the hall
   const ttImg = document.querySelector('.ttwrap img');
