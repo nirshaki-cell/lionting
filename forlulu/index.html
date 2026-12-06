@@ -121,7 +121,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .ppform .status{color:#4f5a26;text-align:left}
 .ppform .status.err{color:#9c3b2e}
 #lady{position:fixed;inset:0;overflow:auto;background:radial-gradient(ellipse at 50% 45%,#d7e6d3 0%,#bfd6c3 55%,#a3c2ae 100%)}
-.frame.ladyframe{height:min(95svh,calc(95vw * 1738 / 1274));width:auto;aspect-ratio:1274/1738}
+.frame.ladyframe{height:min(94svh,calc(94vw / 1.15));width:min(94vw,calc(94svh * 1.15))}
+.frame.ladyframe img{object-position:50% 39%}
 #robin{position:fixed;inset:0;padding:0;background:#3c3a2c}
 .fullpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .fullhit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -387,7 +388,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     <div class="pic">
       <img src="lady.jpg" alt="Alphonse Mucha's Ivy: a woman in profile crowned with ivy leaves, inside a circle with a mosaic rose window, framed by bands of ivy" width="1274" height="1738">
       <button class="door" id="ladyaround" type="button" aria-label="Back out to the cottage" style="inset:0;width:100%;height:100%;border-radius:0"></button>
-      <button class="door" id="ladybtn" type="button" aria-label="Through to the flowers" style="left:8.4%;top:15.2%;width:84%;height:61.6%;border-radius:50%"></button>
+      <button class="door" id="ladybtn" type="button" aria-label="Through to the flowers" style="border-radius:50%"></button>
     </div>
   </div>
 </main>
@@ -732,6 +733,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   document.getElementById('pattern').addEventListener('click', () => { location.hash = 'cottage'; });
   // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
   document.getElementById('ladybtn').addEventListener('click', () => { location.hash = 'pattern'; });
+  // keep the round portrait's pressable area on the circle as the crop changes
+  const ladyBtn = document.getElementById('ladybtn'), lpic = ladyBtn.parentElement;
+  const placeLady = () => {
+    const W = lpic.clientWidth, H = lpic.clientHeight, k = Math.max(W / 1274, H / 1738);
+    const ox = (W - 1274 * k) * .5, oy = (H - 1738 * k) * .39;
+    ladyBtn.style.left = (ox + 107 * k) + 'px'; ladyBtn.style.top = (oy + 265 * k) + 'px';
+    ladyBtn.style.width = (1070 * k) + 'px'; ladyBtn.style.height = (1070 * k) + 'px';
+  };
+  const ladyObs = new ResizeObserver(placeLady);
+  ladyObs.observe(lpic);
   document.getElementById('ladyaround').addEventListener('click', () => { location.hash = 'cottage'; });
   const win2Obs = new ResizeObserver(placeWin2);
   win2Obs.observe(pic);
