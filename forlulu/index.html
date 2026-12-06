@@ -132,10 +132,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #hero{cursor:pointer}
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
-#mouse{cursor:pointer;position:fixed;inset:0;padding:0;overflow:hidden;background:#d9d9d6}
-.mouseblur{position:absolute;inset:-40px;background:url(mouse.jpg) center/cover;filter:blur(28px) brightness(1.02);opacity:.9}
-.mousefull{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);box-shadow:0 0 60px 10px #0003}
-@media(orientation:portrait){.mousefull{top:50%;left:0;width:100%;height:auto;transform:translateY(-50%)}}
+#mouse{cursor:pointer}
+.frame.mouseframe{height:min(92svh,790px,calc(95vw * 507 / 385));width:auto;aspect-ratio:385/507}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -425,8 +423,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 <main class="stage" id="iris" hidden role="img" aria-label="A wallpaper of cream irises and brown bulrushes with tall green leaves on deep indigo, above a band of coral and black arches, repeating across the whole page"></main>
 
 <main class="stage" id="mouse" hidden>
-  <div class="mouseblur" aria-hidden="true"></div>
-  <img class="mousefull" src="mouse.jpg" alt="A carved church mouse holding a knotted bell rope in front of a small arched wooden door" width="385" height="507">
+  <div class="frame mouseframe">
+    <div class="pic">
+      <img src="mouse.jpg" alt="A carved church mouse holding a knotted bell rope in front of a small arched wooden door" width="385" height="507">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="hall" hidden>
