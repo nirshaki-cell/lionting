@@ -136,7 +136,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #mouse{cursor:pointer}
 #stars{position:fixed;inset:0;padding:0;cursor:pointer;background:#0e1636}
 #stars .sky{position:absolute;overflow:hidden;inset:clamp(28px,4.5vmin,44px);background:#212127 url(stars.jpg) center / 330px auto repeat;border:3px solid var(--gold);outline:1px solid #000a;box-shadow:0 0 0 4px #6d5a24,0 0 18px 6px #0008}
-#stars .glint{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff8e0 0 6%,#ffe6a8aa 14%,#f3c46a33 38%,transparent 66%);opacity:0;transform:scale(.6);animation:twinkle var(--d) ease-in-out var(--w) infinite}
+#stars .glint{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fffbea 0 8%,#ffe6a8cc 17%,#f3c46a55 40%,transparent 68%);opacity:0;transform:scale(.6);animation:twinkle var(--d) ease-in-out var(--w) infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--o);transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){#stars .glint{animation:none}}
 #meadow{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat}
@@ -818,12 +818,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     const tw = 330, th = 314;                       // one repeat of the stars picture as shown
     const x0 = ((W - tw) / 2) % tw - tw, y0 = ((H - th) / 2) % th - th;
     for (let y = y0 + 39; y < H + 40; y += 78.5) for (let x = x0 + 41.25; x < W + 40; x += 82.5) {
-      if (x < -20 || y < -20 || Math.random() > .35) continue;
+      if (x < -20 || y < -20 || Math.random() > .5) continue;
       const g = document.createElement('i'); g.className = 'glint';
       g.style.left = x + 'px'; g.style.top = y + 'px';
-      g.style.setProperty('--d', (3 + Math.random() * 4).toFixed(2) + 's');
+      g.style.setProperty('--d', (2.5 + Math.random() * 3).toFixed(2) + 's');
       g.style.setProperty('--w', (-Math.random() * 7).toFixed(2) + 's');
-      g.style.setProperty('--o', (.35 + Math.random() * .35).toFixed(2));
+      g.style.setProperty('--o', (.6 + Math.random() * .35).toFixed(2));
       starsky.append(g);
     }
   };
