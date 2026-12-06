@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Lulu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Federo&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and tender
+   IDEA a Mucha-style decorative panel: an arched picture set in a gilded frame before a halo
+   PICTURE the cottage photograph inside an arch, gold halo behind, whiplash birch vines either side
+   COLOUR deep moss ground, antique gold line-work, pale birch cream, a touch of dusty rose
+   TYPE Federo for the few words of lettering, Cormorant for anything softer
+   LAYOUT one centred panel filling the first screen; on phones the vines move above and below */
+:root{color-scheme:dark;--bg:#16261d;--deep:#0f1b14;--gold:#c8a55a;--gold2:#e6cf8f;--cream:#efe6cf;--rose:#c98f86;--leaf:#5f7f4e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg) 55%,var(--deep) 100%);color:var(--cream);font:17px/1.55 "Cormorant",Georgia,serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{min-height:100%;display:grid;place-items:center;padding:2.5svh 2.5vw}
+.panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;width:min(1180px,100%)}
+.vine{width:100%;max-width:200px;height:min(78vh,700px);justify-self:center}
+.vine.r{transform:scaleX(-1)}
+.centre{position:relative;display:grid;justify-items:center;gap:clamp(14px,2.4vh,26px)}
+.halo{position:absolute;left:50%;top:44%;width:min(118%,1000px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.9}
+.frame{position:relative;width:95vw;height:95svh;padding:10px;border-radius:4px;background:linear-gradient(160deg,var(--gold2),var(--gold) 40%,#8a6a2c 70%,var(--gold2));box-shadow:0 0 0 1px #000a,0 24px 60px -20px #000c}
+.frame::before{content:"";position:absolute;inset:16px;border-radius:inherit;border:1.5px solid var(--gold2);z-index:2;pointer-events:none;opacity:.8}
+.pic{position:relative;width:100%;height:100%;border:3px solid var(--deep);border-radius:2px;overflow:hidden}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;animation:dawn 2.4s ease-out both}
+.door{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:2px}
+.door:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@keyframes dawn{from{opacity:0;filter:brightness(.5) saturate(.6)}to{opacity:1;filter:none}}
+.plinth{width:min(560px,90%);height:auto}
+/* frame fills the page: side vines and plinth make way */
+.stage[hidden]{display:none}
+.flower{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:50%}
+.flower:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.envwrap{width:95vw;height:95svh;display:grid;place-items:center}
+.envwrap svg{width:100%;height:100%}
+.leafbtn,#sealbtn{cursor:pointer}
+#envsvg{cursor:pointer}
+.leafbtn:focus-visible,#sealbtn:focus-visible{outline:2px solid var(--gold2)}
+.pagewrap{position:relative;width:95vw;height:95svh;display:grid;place-items:center}
+.pagewrap img{width:100%;height:100%;object-fit:contain}
+.drawer{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:2px}
+.drawer:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#dog{position:fixed;inset:0;overflow:auto;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#b9cfe3 0%,#9bb8d4 55%,#7f9fc0 100%)}
+#dog .frame{z-index:1}
+.dogbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.frame.small{width:min(95vw,853px);height:auto;aspect-ratio:480/270}
+.frame.square{width:min(826px,95vw,95svh);height:auto;aspect-ratio:1}
+.frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
+.hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
+.hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#notes{align-content:start;padding-top:2.5svh}
+.journal{width:min(760px,95vw);min-height:95svh;margin:0 auto;padding:clamp(24px,5vw,60px);background:#fbf5ea;color:#3a3a40;border-radius:3px;box-shadow:0 0 0 6px #f3d9b5,0 0 0 7px #c8a55a,0 24px 60px -20px #000c;display:grid;gap:34px;align-content:start}
+.journal{position:relative}
+.backtab{position:absolute;top:16px;left:16px;font:400 13px/1 "Federo",Georgia,serif;letter-spacing:.03em;color:#26302b;background:#74b95e;border:1px solid #3a4540;border-radius:999px;padding:8px 14px;min-height:34px;cursor:pointer}
+.backtab:hover{filter:brightness(1.06)}
+.backtab:focus-visible{outline:2px solid #c8a55a;outline-offset:3px}
+.journal .orn{display:block;width:min(260px,70%);height:auto;margin:0 auto}
+.note{display:grid;gap:12px;padding-bottom:30px;border-bottom:1px solid #e3d6bd}
+.note:last-child{border-bottom:0}
+.note h2{margin:0;font:400 clamp(30px,4vw,40px)/1.1 "Pinyon Script",cursive;color:#4f5a26}
+.note .body{margin:0;white-space:pre-wrap;font:italic 400 19px/1.7 "Cormorant",Georgia,serif;color:#33333a}
+.note img{display:block;max-width:100%;max-height:70svh;width:auto;height:auto;margin:4px auto 0;border:1px solid #e0d2b6;box-shadow:0 6px 18px -10px #0006}
+.note time{font:italic 15px/1 "Cormorant",Georgia,serif;color:#8a8070}
+.note .del{justify-self:start;background:none;border:0;padding:6px 0;min-height:32px;font:italic 15px "Cormorant",Georgia,serif;color:#9c3b2e;cursor:pointer;text-decoration:underline}
+.quiet-msg{margin:0;text-align:center;font:italic 18px/1.5 "Cormorant",Georgia,serif;color:#8a8070}
+.compose{display:grid;gap:10px;padding:18px;border:1px dashed #c8a55a;border-radius:4px;background:#fdf9f1}
+.compose[hidden]{display:none}
+.compose p{margin:0;font:italic 16px "Cormorant",Georgia,serif;color:#6b6457}
+.compose input[type=text],.compose textarea{width:100%;font:17px/1.5 "Cormorant",Georgia,serif;color:#2c332e;padding:10px 12px;border:1px solid #d6c7ab;border-radius:3px;background:#fff}
+.compose textarea{min-height:160px;resize:vertical}
+.compose input:focus,.compose textarea:focus{outline:2px solid #c8a55a;outline-offset:1px}
+.compose .pv{max-width:180px;max-height:140px;border:1px solid #d6c7ab}
+.compose .pv[hidden]{display:none}
+.treehit{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+#tree{cursor:pointer;pointer-events:all}
+.treehit{pointer-events:none}
+.sendlink{position:absolute;z-index:3;display:grid;place-items:center;padding:0;border:0;background:transparent;cursor:pointer;font:italic 500 16px/1 "Cormorant",Georgia,serif;letter-spacing:.04em;color:#3a4540;white-space:nowrap}
+.deskenv{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 70%;transform:perspective(420px) rotateX(52deg) rotateZ(-7deg);filter:drop-shadow(0 1.5px 1.5px rgba(70,45,35,.28))}
+.sendlink svg{display:block;transition:transform .25s}
+.sendlink:hover svg{transform:translateY(-2px) rotate(-1.5deg)}
+.sendlink:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#send{align-content:center}
+.sendform{display:grid;justify-items:center;gap:12px;width:100%}
+.paperwrap{position:relative;container-type:size;height:min(84svh,calc(95vw * 2210 / 1554));aspect-ratio:1554/2210;box-shadow:0 24px 60px -20px #000c}
+.paperwrap img{display:block;width:100%;height:100%}
+.paperwrap textarea{position:absolute;left:5.8%;width:88.6%;top:16.55%;height:72.8%;margin:0;padding:0 1%;border:0;resize:none;background:transparent;color:#3d3d48;font:italic 400 calc(61.8 / 2210 * 100cqh * .74)/calc(61.8 / 2210 * 100cqh) "Cormorant",Georgia,serif;overflow-y:auto}
+.paperwrap textarea:focus{outline:none}
+.paperwrap:focus-within{box-shadow:0 0 0 2px var(--gold2),0 24px 60px -20px #000c}
+.paperwrap textarea::placeholder{color:#8a8794}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.under{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:center}
+.photolink{background:none;border:0;padding:8px 4px;min-height:44px;cursor:pointer;font:italic 17px/1.2 "Cormorant",Georgia,serif;color:var(--cream);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.photolink:hover{color:var(--gold2)}
+.photolink:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:400 16px/1 "Federo",Georgia,serif;letter-spacing:.04em;min-height:44px;padding:12px 22px;border-radius:999px;border:1px solid #7a5f24;cursor:pointer}
+.btn.quiet{background:#fdf7ec;color:#4f5a26}
+.btn.main{background:#74b95e;color:#26302b;border-color:#3a4540}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible{outline:2px solid #c8a55a;outline-offset:3px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.thumbs:empty{display:none}
+.thumbs figure{margin:0;position:relative;width:72px;height:72px;border:1px solid #c9b48c;border-radius:3px;overflow:hidden;background:#f3ead6}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:1px solid #7a5f24;background:#fdf7ec;color:#3a4540;font-size:15px;line-height:1;cursor:pointer}
+.status{margin:0;min-height:1.5em;font-style:italic;color:var(--gold2);text-align:center}
+.status.err{color:#f0b3a6}
+#hall{position:relative;isolation:isolate}
+#hall .frame{z-index:1}
+.hallbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#music{background:#c6dff0;position:fixed;inset:0;overflow:auto;cursor:pointer}
+.ttwrap{position:relative;width:95vw;height:95svh;display:grid;place-items:center}
+.stylus{position:absolute;z-index:3;cursor:pointer;border-radius:4px}
+.stylus:focus-visible{outline:2px solid #3a4540;outline-offset:2px}
+.ttwrap img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.panel{grid-template-columns:minmax(0,1fr)}
+.vine,.plinth{display:none}
+@media(max-width:760px){
+.panel{grid-template-columns:minmax(0,1fr)}
+.vine{display:none}
+
+.halo{width:150%}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <g id="corner">
+          <path d="M44 210 C 30 120, 50 60, 130 46 C 200 34, 230 60, 250 44" fill="none" stroke="#6f7f33" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M60 250 C 70 170, 150 190, 132 130 C 116 80, 70 100, 82 132 C 92 158, 130 150, 150 120" fill="none" stroke="#7d8c3a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M150 120 C 190 70, 240 90, 300 64" fill="none" stroke="#a7b56a" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g id="buds">
+          <g transform="translate(250 44) rotate(-30)">
+            <path d="M0 0 C -9 -8, -8 -24, 0 -32 C 8 -24, 9 -8, 0 0 Z" fill="#d98f8f" stroke="#8a5a4a" stroke-width="1.1"/>
+            <path d="M0 0 C -14 -4, -18 -14, -16 -20 C -8 -16, -3 -8, 0 0 Z M0 0 C 14 -4, 18 -14, 16 -20 C 8 -16, 3 -8, 0 0 Z" fill="#a7b56a" stroke="#6f7f33" stroke-width="1"/>
+          </g>
+          <g transform="translate(44 210) rotate(200)">
+            <path d="M0 0 C -9 -8, -8 -24, 0 -32 C 8 -24, 9 -8, 0 0 Z" fill="#d98f8f" stroke="#8a5a4a" stroke-width="1.1"/>
+          </g>
+        </g>
+        <g id="leaves">
+          <path d="M70 76 C 96 54, 132 58, 150 80 C 120 92, 92 92, 70 76 Z" fill="#b9c4d6" stroke="#6f7f33" stroke-width="1.2"/>
+          <path d="M46 96 C 34 124, 40 160, 62 176 C 70 148, 66 120, 46 96 Z" fill="#b9c4d6" stroke="#6f7f33" stroke-width="1.2"/>
+        </g>
+      </defs>
+</svg>
+
+<main class="stage">
+  <div class="panel">
+    <svg class="vine l" viewBox="0 0 200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+
+    <div class="centre">
+      <svg class="halo" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+      <div class="frame">
+        <div class="pic">
+          <img src="cottage.jpg" alt="A thatched stone cottage under a silver birch, with a bench beside a cobbled path and green lawn all around" width="728" height="546">
+          <button class="door" id="door" type="button" aria-label="Open the cottage door"></button>
+          <button class="door" id="bench" type="button" aria-label="Sit on the bench"></button>
+          <button class="door" id="window" type="button" aria-label="Look through the window"></button>
+          <button class="door" id="window2" type="button" aria-label="Look through the small window"></button>
+        </div>
+      </div>
+      <svg class="plinth" viewBox="0 0 560 40" aria-hidden="true">
+        <path d="M10 20 C 90 20, 120 4, 200 14 S 250 32, 280 20 S 330 6, 360 14 S 470 20, 550 20" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+        <path d="M60 26 C 140 30, 200 34, 280 26 C 360 34, 420 30, 500 26" fill="none" stroke="var(--gold)" stroke-width=".9" opacity=".7"/>
+        <circle cx="280" cy="20" r="5" fill="var(--rose)" stroke="var(--gold2)" stroke-width="1.2"/>
+        <circle cx="10" cy="20" r="2.5" fill="var(--gold)"/><circle cx="550" cy="20" r="2.5" fill="var(--gold)"/>
+      </svg>
+    </div>
+
+    <svg class="vine r" viewBox="0 0 200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  </div>
+</main>
+
+<main class="stage" id="view" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="forest.jpg" alt="A view across a green meadow to a dark forest and soft blue-green mountains under a cloudy sky, a bare branch reaching in from the left" width="2067" height="1384">
+      <svg class="treehit" viewBox="0 0 2067 1384" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <polygon id="tree" points="0,0 2000,0 2000,210 1600,230 1100,250 900,330 700,380 660,540 560,560 420,480 200,380 0,320" fill="transparent" role="button" tabindex="0" aria-label="Back to the bench"/>
+      </svg>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="dog" hidden>
+  <svg class="dogbg" id="dogbg" aria-hidden="true"></svg>
+  <div class="frame small">
+    <div class="pic">
+      <img src="dog.jpg" alt="A brown and white Cavalier King Charles spaniel asleep on a sofa, curled on a blanket printed with paw prints" width="480" height="270">
+      <button class="door" id="dogbtn" type="button" aria-label="Back to the cottage" style="left:13.5%;top:24%;width:78%;height:63%;border-radius:50%"></button>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="pattern" hidden>
+  <div class="frame square">
+    <div class="pic">
+      <img src="pattern.jpg" alt="An Art Nouveau wallpaper of coral-red fan-shaped flowers on tall olive stems, woven with golden whiplash lines on a deep navy ground" width="800" height="800">
+      <button class="door" id="patternbtn" type="button" aria-label="Back to the cottage" style="inset:0;width:100%;height:100%"></button>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="hall" hidden>
+  <svg class="hallbg" id="hallbg" aria-hidden="true"></svg>
+  <div class="frame tall">
+    <div class="pic" id="hpic">
+      <img src="hall.jpg" alt="An arched hallway with a green ceiling and chandelier, a brass horn on the wall, a wooden bench, a patterned rug and a glazed door at the end" width="400" height="533">
+      <button class="hallbtn" id="halldoor" type="button" aria-label="Go through the glass door"></button>
+      <button class="hallbtn" id="rug" type="button" aria-label="The rug: back to the cottage" style="border-radius:2px"></button>
+      <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="music" hidden>
+  <div class="ttwrap">
+    <img src="turntable.jpg" alt="A walnut record player with a black record and red label" width="800" height="320">
+    <a class="stylus" id="stylus" href="https://www.youtube.com/watch?v=wrE7NrAfLnA&amp;list=PLrc3roRiRWpk5SGYm328FIM4q_l_T0zUv" target="_blank" rel="noopener noreferrer" aria-label="Play the song on YouTube (opens in a new tab)"></a>
+  </div>
+</main>
+
+<main class="stage" id="send" hidden>
+  <form class="sendform" id="sendform" novalidate>
+    <div class="paperwrap">
+      <img src="paper.jpg" alt="" width="1554" height="2210">
+      <button class="flower" id="sendback" type="button" aria-label="Back to the desk" style="left:19.3%;top:1.4%;width:59.8%;height:14.5%"></button>
+      <label class="vh" for="lettertext">Write your letter</label>
+      <textarea id="lettertext" placeholder="Dear…" spellcheck="true"></textarea>
+    </div>
+    <div class="under">
+      <button class="photolink" type="button" id="pickphotos">or add photos of a handwritten letter</button>
+      <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+      <button class="btn main" type="submit" id="sendbtn">Send</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="status" id="sendstatus" role="status" aria-live="polite"></p>
+  </form>
+</main>
+
+<main class="stage" id="notes" hidden>
+  <div class="journal">
+    <button class="backtab" id="notesback" type="button">&larr; Back to the hall</button>
+    <svg class="orn" viewBox="0 0 260 40" aria-hidden="true">
+      <path d="M10 22 C 60 22, 80 8, 120 16 S 140 30, 130 20" fill="none" stroke="#7d8c3a" stroke-width="1.3"/>
+      <path d="M250 22 C 200 22, 180 8, 140 16 S 120 30, 130 20" fill="none" stroke="#7d8c3a" stroke-width="1.3"/>
+      <path d="M130 20 C 124 12, 125 4, 130 0 C 135 4, 136 12, 130 20 Z" fill="#c98f86"/>
+      <path d="M78 14 c 4 -5, 11 -5, 14 -1 c -5 3, -10 3, -14 1 z M182 14 c -4 -5, -11 -5, -14 -1 c 5 3, 10 3, 14 1 z" fill="#a9b6cc"/>
+    </svg>
+    <form class="compose" id="compose" hidden novalidate>
+      <p>Only you can see this box. Leave her a poem, a few words, or a picture.</p>
+      <label class="vh" for="notetitle">Title</label>
+      <input type="text" id="notetitle" placeholder="Title (optional)">
+      <label class="vh" for="notebody">Message</label>
+      <textarea id="notebody" placeholder="Your poem or message"></textarea>
+      <div class="row">
+        <button class="btn quiet" type="button" id="notepick">Add a picture</button>
+        <input id="notepic" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <img class="pv" id="notepv" alt="Picture to be posted" hidden>
+        <button class="btn main" type="submit" id="notepost">Leave it for her</button>
+      </div>
+      <p class="status" id="notestatus" role="status" aria-live="polite" style="color:#4f5a26"></p>
+    </form>
+    <div id="notelist"><p class="quiet-msg" id="noteempty">Opening the book…</p></div>
+  </div>
+</main>
+
+<main class="stage" id="inside" hidden>
+  <div class="frame">
+    <div class="pic" id="bpic">
+      <img src="bureau.webp" alt="A hand-painted writing bureau with its lid open, pink pigeonholes inside, and dark green drawers painted with leaves, flowers and red hearts" width="1282" height="1296">
+      <span id="flowers"></span>
+      <button class="drawer" id="drawer" type="button" aria-label="Open the small drawer"></button>
+      <svg class="deskenv" id="deskenv" viewBox="0 0 150 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="envpaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#e8decd"/></linearGradient>
+          <linearGradient id="envflap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ebdd"/><stop offset="1" stop-color="#ece2d1"/></linearGradient>
+          <radialGradient id="envwax" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#b67066"/><stop offset="1" stop-color="#7f3f39"/></radialGradient>
+        </defs>
+        <rect x="5" y="8" width="140" height="86" rx="1.5" fill="url(#envpaper)" stroke="#cdbfa8" stroke-width=".6"/>
+        <path d="M5.5 93.5 L 62 56 M144.5 93.5 L 88 56" stroke="#ddd1bd" stroke-width=".8"/>
+        <path d="M6 9 L 75 58 L 144 9 Z" fill="#000" opacity=".05" transform="translate(0 1.5)"/>
+        <path d="M6 9 L 75 58 L 144 9 Z" fill="url(#envflap)" stroke="#d3c6b0" stroke-width=".6" stroke-linejoin="round"/>
+        <g fill="none" stroke="#7d8c3a" stroke-width=".85" stroke-linecap="round" opacity=".95">
+          <path d="M16 13 C 34 27, 52 40, 68 50"/>
+          <path d="M134 13 C 116 27, 98 40, 82 50"/>
+          <path d="M10 88 C 10 78, 14 74, 20 74 C 25 74, 26 79, 22 80 C 19 81, 18 78, 20 77"/>
+          <path d="M140 88 C 140 78, 136 74, 130 74 C 125 74, 124 79, 128 80 C 131 81, 132 78, 130 77"/>
+          <path d="M10 88 C 18 87, 26 85, 34 86"/>
+          <path d="M140 88 C 132 87, 124 85, 116 86"/>
+        </g>
+        <g fill="#a9b6cc" stroke="#7d8c3a" stroke-width=".3" opacity=".9">
+          <path d="M30 23.5 c 2 -2.5, 5.5 -2.5, 7 -.5 c -2.5 1.4, -5 1.6, -7 .5 z"/>
+          <path d="M120 23.5 c -2 -2.5, -5.5 -2.5, -7 -.5 c 2.5 1.4, 5 1.6, 7 .5 z"/>
+          <path d="M45 34.5 c 2 -2.5, 5.5 -2.5, 7 -.5 c -2.5 1.4, -5 1.6, -7 .5 z"/>
+          <path d="M105 34.5 c -2 -2.5, -5.5 -2.5, -7 -.5 c 2.5 1.4, 5 1.6, 7 .5 z"/>
+          <path d="M58 44.5 c 2 -2.5, 5.5 -2.5, 7 -.5 c -2.5 1.4, -5 1.6, -7 .5 z"/>
+          <path d="M92 44.5 c -2 -2.5, -5.5 -2.5, -7 -.5 c 2.5 1.4, 5 1.6, 7 .5 z"/>
+        </g>
+        <g fill="#c98f86" opacity=".9">
+          <path d="M34 86 c -1.2 -1.6, -1 -4, 0 -5 c 1 1, 1.2 3.4, 0 5 z"/>
+          <path d="M116 86 c -1.2 -1.6, -1 -4, 0 -5 c 1 1, 1.2 3.4, 0 5 z"/>
+        </g>
+        <circle cx="75" cy="56" r="6.5" fill="url(#envwax)"/>
+        <circle cx="75" cy="56" r="4" fill="none" stroke="#c98f86" stroke-width=".5" opacity=".7"/>
+      </svg>
+      <button class="sendlink" id="sendlink" type="button" aria-label="Send a letter">
+        <svg viewBox="0 0 320 48" width="100%" height="100%" aria-hidden="true">
+          <defs>
+            <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7a5a"/><stop offset=".45" stop-color="#2f4a35"/><stop offset="1" stop-color="#1c2c21"/></linearGradient>
+            <linearGradient id="gilt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2a6"/><stop offset=".5" stop-color="#c8a55a"/><stop offset="1" stop-color="#7a5f24"/></linearGradient>
+          </defs>
+          <g transform="rotate(-6 160 24)">
+            <ellipse cx="160" cy="36" rx="132" ry="5" fill="#000" opacity=".16"/>
+            <path d="M22 16 C 14 16, 10 20, 10 24 C 10 28, 14 32, 22 32 H 118 V 16 Z" fill="url(#barrel)" stroke="#16231a" stroke-width="1"/>
+            <rect x="30" y="12" width="56" height="5" rx="2" fill="url(#gilt)"/>
+            <path d="M30 14 H 90" stroke="#7a5f24" stroke-width=".6"/>
+            <rect x="110" y="15" width="10" height="18" rx="1.5" fill="url(#gilt)" stroke="#7a5f24" stroke-width=".6"/>
+            <path d="M120 17 H 236 C 244 17, 248 20, 250 24 C 248 28, 244 31, 236 31 H 120 Z" fill="url(#barrel)" stroke="#16231a" stroke-width="1"/>
+            <path d="M140 21 C 160 18, 200 18, 228 21" stroke="#8fae7e" stroke-width="1.4" fill="none" opacity=".7"/>
+            <rect x="236" y="18" width="8" height="12" rx="1.5" fill="url(#gilt)" stroke="#7a5f24" stroke-width=".6"/>
+            <path d="M244 19 C 268 20, 290 22, 308 24 C 290 26, 268 28, 244 29 Z" fill="url(#gilt)" stroke="#7a5f24" stroke-width=".8"/>
+            <path d="M262 24 H 304" stroke="#5a4518" stroke-width=".9"/>
+            <circle cx="262" cy="24" r="2" fill="#5a4518"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="letter" hidden>
+  <div class="envwrap">
+    <svg id="envsvg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A sealed envelope decorated with Art Nouveau vines and buds">
+      <rect x="10" y="10" width="880" height="580" rx="10" fill="#fbf3e4" stroke="#6f7f33" stroke-width="3"/>
+      <rect x="30" y="30" width="840" height="540" rx="4" fill="none" stroke="#f3d9b5" stroke-width="14"/>
+      <rect x="42" y="42" width="816" height="516" rx="3" fill="none" stroke="#7d8c3a" stroke-width="1.4"/>
+      <path d="M16 584 C 150 500, 300 420, 400 392" fill="none" stroke="#c9b48c" stroke-width="2"/>
+      <path d="M884 584 C 750 500, 600 420, 500 392" fill="none" stroke="#c9b48c" stroke-width="2"/>
+      <path d="M12 16 C 150 120, 320 300, 450 352 C 580 300, 750 120, 888 16 Z" fill="#000" opacity=".06" transform="translate(0 8)"/>
+      <path d="M12 14 C 150 118, 320 296, 450 344 C 580 296, 750 118, 888 14 Z" fill="#f6e6cc" stroke="#6f7f33" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M70 34 C 190 120, 330 268, 450 312 C 570 268, 710 120, 830 34" fill="none" stroke="#7d8c3a" stroke-width="1.5"/>
+      <path d="M150 40 C 230 96, 300 120, 360 112 C 410 104, 420 70, 450 70 C 480 70, 490 104, 540 112 C 600 120, 670 96, 750 40" fill="none" stroke="#a7b56a" stroke-width="1.6"/>
+      <path d="M450 70 C 438 56, 440 38, 450 28 C 460 38, 462 56, 450 70 Z" fill="#d98f8f" stroke="#8a5a4a" stroke-width="1.1"/>
+      <use href="#corner"/>
+      <use href="#corner" transform="translate(900 0) scale(-1 1)"/>
+      <use href="#corner" transform="translate(0 600) scale(1 -1)"/>
+      <use href="#corner" transform="translate(900 600) scale(-1 -1)"/>
+      <use class="leafbtn" href="#leaves" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use class="leafbtn" href="#leaves" transform="translate(900 0) scale(-1 1)" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use class="leafbtn" href="#leaves" transform="translate(0 600) scale(1 -1)" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use class="leafbtn" href="#leaves" transform="translate(900 600) scale(-1 -1)" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use href="#buds"/>
+      <use href="#buds" transform="translate(900 0) scale(-1 1)"/>
+      <use href="#buds" transform="translate(0 600) scale(1 -1)"/>
+      <use href="#buds" transform="translate(900 600) scale(-1 -1)"/>
+      <g id="sealbtn" role="button" tabindex="0" aria-label="Open the letter">
+        <circle cx="450" cy="344" r="50" fill="#b86a6a" stroke="#8f4c4c" stroke-width="3"/>
+        <circle cx="450" cy="344" r="38" fill="none" stroke="#e9b7ad" stroke-width="1.5"/>
+        <g id="seal" transform="translate(450 344)"></g>
+      </g>
+    </svg>
+  </div>
+</main>
+
+<main class="stage" id="front" hidden>
+  <div class="envwrap">
+    <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The front of the envelope, addressed For Lulu Georgeson">
+      <rect x="10" y="10" width="880" height="580" rx="10" fill="#fbf3e4" stroke="#6f7f33" stroke-width="3"/>
+      <rect x="30" y="30" width="840" height="540" rx="4" fill="none" stroke="#f3d9b5" stroke-width="14"/>
+      <rect x="42" y="42" width="816" height="516" rx="3" fill="none" stroke="#7d8c3a" stroke-width="1.4"/>
+      <use href="#corner"/>
+      <use href="#corner" transform="translate(900 0) scale(-1 1)"/>
+      <use href="#corner" transform="translate(0 600) scale(1 -1)"/>
+      <use href="#corner" transform="translate(900 600) scale(-1 -1)"/>
+      <use class="leafbtn" href="#leaves" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use class="leafbtn" href="#leaves" transform="translate(900 0) scale(-1 1)" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use class="leafbtn" href="#leaves" transform="translate(0 600) scale(1 -1)" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use class="leafbtn" href="#leaves" transform="translate(900 600) scale(-1 -1)" role="button" tabindex="0" aria-label="Back to the desk"/>
+      <use href="#buds"/>
+      <use href="#buds" transform="translate(900 0) scale(-1 1)"/>
+      <use href="#buds" transform="translate(0 600) scale(1 -1)"/>
+      <use href="#buds" transform="translate(900 600) scale(-1 -1)"/>
+      <text x="450" y="262" text-anchor="middle" font-family="'Pinyon Script', cursive" font-size="54" fill="#4f5a26">For</text>
+      <g id="namebtn" role="button" tabindex="0" aria-label="Lulu Georgeson: turn the envelope over" style="cursor:pointer">
+        <rect x="170" y="282" width="560" height="96" fill="transparent"/>
+        <text x="450" y="352" text-anchor="middle" font-family="'Pinyon Script', cursive" font-size="84" fill="#4f5a26">Lulu Georgeson</text>
+      </g>
+    </svg>
+  </div>
+</main>
+
+<main class="stage" id="page" hidden>
+  <div class="pagewrap">
+    <img src="paper.jpg" alt="A sheet of lined letter paper with grey hand-drawn flowers and a small oval floral crest at the top" width="1554" height="2210">
+    <button class="flower" id="topflowers" type="button" aria-label="Back to the envelope"></button>
+  </div>
+</main>
+
+<script>
+{
+  // Mucha-style halo: concentric gilt rings with fine rays and a scalloped edge
+  const halo = document.querySelector('.halo');
+  let h = '<defs><radialGradient id="hg"><stop offset="0" stop-color="#e6cf8f" stop-opacity=".22"/><stop offset=".7" stop-color="#c8a55a" stop-opacity=".10"/><stop offset="1" stop-color="#c8a55a" stop-opacity="0"/></radialGradient></defs>';
+  h += '<circle r="480" fill="url(#hg)"/>';
+  for (let i = 0; i < 72; i++) {
+    const a = i / 72 * Math.PI * 2, r1 = 300, r2 = i % 2 ? 400 : 440;
+    h += `<line x1="${(Math.cos(a)*r1).toFixed(1)}" y1="${(Math.sin(a)*r1).toFixed(1)}" x2="${(Math.cos(a)*r2).toFixed(1)}" y2="${(Math.sin(a)*r2).toFixed(1)}" stroke="#c8a55a" stroke-width="${i % 2 ? .8 : 1.4}" opacity=".55"/>`;
+  }
+  [300, 448, 462].forEach((r, i) => h += `<circle r="${r}" fill="none" stroke="#c8a55a" stroke-width="${i ? 1 : 2}" opacity="${i ? .45 : .7}"/>`);
+  for (let i = 0; i < 36; i++) {
+    const a = i / 36 * Math.PI * 2, r = 462;
+    h += `<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${i % 3 ? 3 : 6}" fill="${i % 3 ? '#c8a55a' : '#c98f86'}" opacity=".75"/>`;
+  }
+  halo.innerHTML = h;
+
+  // Whiplash birch vine: a sinuous stem, leaves stamped along it, and a lily bud at the top
+  const leaf = '<path id="lf" d="M0 0 C 10 -14, 34 -16, 46 -2 C 32 6, 12 8, 0 0 Z"/>';
+  let s = 7;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const stem = 'M150 700 C 150 600, 40 560, 70 470 S 170 360, 120 270 S 30 160, 90 80 S 150 30, 120 10';
+  let v = `<defs>${leaf}</defs>`;
+  v += `<path d="${stem}" fill="none" stroke="#c8a55a" stroke-width="3.2" stroke-linecap="round"/>`;
+  v += `<path d="M160 700 C 170 610, 70 580, 92 480 S 190 370, 140 280" fill="none" stroke="#c8a55a" stroke-width="1.2" opacity=".6"/>`;
+  const probe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  probe.setAttribute('d', stem);
+  const len = probe.getTotalLength();
+  for (let i = 1; i < 14; i++) {
+    const t = i / 14 * len, p = probe.getPointAtLength(t), q = probe.getPointAtLength(Math.min(len, t + 2));
+    const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+    const side = i % 2 ? 60 : -60, sc = (.7 + rnd() * .5).toFixed(2);
+    const fill = i % 4 === 0 ? '#c98f86' : '#5f7f4e';
+    v += `<use href="#lf" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(ang + side).toFixed(1)}) scale(${sc})" fill="${fill}" stroke="#e6cf8f" stroke-width="1"/>`;
+  }
+  v += '<g transform="translate(120 12)"><path d="M0 0 C -14 -10, -12 -34, 0 -46 C 12 -34, 14 -10, 0 0 Z" fill="#c98f86" stroke="#e6cf8f" stroke-width="1.2"/><path d="M0 0 C -22 -6, -30 -22, -26 -32 C -14 -24, -6 -12, 0 0 Z M0 0 C 22 -6, 30 -22, 26 -32 C 14 -24, 6 -12, 0 0 Z" fill="#5f7f4e" stroke="#e6cf8f" stroke-width="1"/></g>';
+  v += '<circle cx="150" cy="696" r="5" fill="#c8a55a"/>';
+  document.querySelectorAll('.vine').forEach(el => el.innerHTML = v);
+
+  // Keep the door hotspot on the painted door, wherever the cover-fit crop lands
+  const pic = document.querySelector('.pic'), door = document.getElementById('door');
+  const D = {x: .58, y: .555, w: .046, h: .135}, IW = 728, IH = 546;
+  const placeDoor = () => {
+    const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
+    const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
+    door.style.left = (ox + D.x * IW * k) + 'px';
+    door.style.top = (oy + D.y * IH * k) + 'px';
+    door.style.width = (D.w * IW * k) + 'px';
+    door.style.height = (D.h * IH * k) + 'px';
+  };
+  // The bench in front of the cottage leads to the view from it
+  const bench = document.getElementById('bench');
+  bench.addEventListener('click', () => { location.hash = 'view'; });
+  const placeBench = () => {
+    const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
+    const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
+    bench.style.left = (ox + 256 * k) + 'px'; bench.style.top = (oy + 344 * k) + 'px';
+    bench.style.width = (102 * k) + 'px'; bench.style.height = (62 * k) + 'px';
+  };
+  const benchObs = new ResizeObserver(placeBench);
+  // The cottage window looks in on the sleeping dog
+  const win = document.getElementById('window');
+  win.addEventListener('click', () => { location.hash = 'dog'; });
+  const placeWin = () => {
+    const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
+    const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
+    win.style.left = (ox + 284 * k) + 'px'; win.style.top = (oy + 288 * k) + 'px';
+    win.style.width = (34 * k) + 'px'; win.style.height = (42 * k) + 'px';
+  };
+  const winObs = new ResizeObserver(placeWin);
+  // The smaller window on the right opens the flower wallpaper
+  const win2 = document.getElementById('window2');
+  win2.addEventListener('click', () => { location.hash = 'pattern'; });
+  const placeWin2 = () => {
+    const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
+    const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
+    win2.style.left = (ox + 490 * k) + 'px'; win2.style.top = (oy + 313 * k) + 'px';
+    win2.style.width = (25 * k) + 'px'; win2.style.height = (30 * k) + 'px';
+  };
+  document.getElementById('patternbtn').addEventListener('click', () => { location.hash = 'cottage'; });
+  const win2Obs = new ResizeObserver(placeWin2);
+  win2Obs.observe(pic);
+  winObs.observe(pic);
+  const tree = document.getElementById('tree');
+  tree.addEventListener('click', () => { location.hash = 'cottage'; });
+  tree.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
+  benchObs.observe(pic);
+  const doorObs = new ResizeObserver(placeDoor);
+  doorObs.observe(pic);
+
+  // Through the door: swap the cottage for the bureau inside
+  const outside = document.querySelector('.stage'), inside = document.getElementById('inside');
+  const letter = document.getElementById('letter'), page = document.getElementById('page');
+  const show = () => {
+    const v = location.hash;
+    outside.hidden = ['#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('pattern').hidden = v !== '#pattern';
+    document.getElementById('dog').hidden = v !== '#dog';
+    document.getElementById('notes').hidden = v !== '#notes';
+    document.getElementById('view').hidden = v !== '#view';
+    document.getElementById('send').hidden = v !== '#send';
+    document.getElementById('music').hidden = v !== '#music';
+    document.getElementById('front').hidden = v !== '#front';
+    inside.hidden = v !== '#inside';
+    letter.hidden = v !== '#letter';
+    page.hidden = v !== '#page';
+    window.scrollTo(0, 0);
+  };
+  door.addEventListener('click', () => { location.hash = 'hall'; });
+
+  // Hallway: the glass door at the end leads to the bureau
+  const hpic = document.getElementById('hpic'), hdoor = document.getElementById('halldoor');
+  hdoor.addEventListener('click', () => { location.hash = 'inside'; });
+  const placeHallDoor = () => {
+    const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
+    const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
+    hdoor.style.left = (ox + 168 * k) + 'px'; hdoor.style.top = (oy + 190 * k) + 'px';
+    hdoor.style.width = (94 * k) + 'px'; hdoor.style.height = (215 * k) + 'px';
+  };
+  const horn = document.getElementById('horn');
+  horn.addEventListener('click', () => { location.hash = 'music'; });
+  const placeHorn = () => {
+    const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
+    const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
+    horn.style.left = (ox + 78 * k) + 'px'; horn.style.top = (oy + 216 * k) + 'px';
+    horn.style.width = (48 * k) + 'px'; horn.style.height = (66 * k) + 'px';
+  };
+  // On the turntable page, pressing the blue (anywhere but the record player) goes back to the hall
+  const ttImg = document.querySelector('.ttwrap img');
+  const ttParts = [[55, 98, 750, 288], [115, 60, 555, 240], [520, 28, 690, 150]];
+  const onPlayer = e => {
+    const r = ttImg.getBoundingClientRect(), k = Math.min(r.width / 800, r.height / 320);
+    const ox = r.left + (r.width - 800 * k) / 2, oy = r.top + (r.height - 320 * k) / 2;
+    const x = (e.clientX - ox) / k, y = (e.clientY - oy) / k;
+    return ttParts.some(([x1, y1, x2, y2]) => x >= x1 && x <= x2 && y >= y1 && y <= y2);
+  };
+  // The stylus opens the song on YouTube
+  const stylus = document.getElementById('stylus'), ttwrap = document.querySelector('.ttwrap');
+  const placeStylus = () => {
+    const W = ttwrap.clientWidth, H = ttwrap.clientHeight, k = Math.min(W / 800, H / 320);
+    const ox = (W - 800 * k) / 2, oy = (H - 320 * k) / 2;
+    stylus.style.left = (ox + 428 * k) + 'px'; stylus.style.top = (oy + 118 * k) + 'px';
+    stylus.style.width = (64 * k) + 'px'; stylus.style.height = (54 * k) + 'px';
+  };
+  const stylusObs = new ResizeObserver(placeStylus);
+  stylusObs.observe(ttwrap);
+  const music = document.getElementById('music');
+  music.addEventListener('click', e => { if (!onPlayer(e)) location.hash = 'hall'; });
+  music.addEventListener('mousemove', e => { music.style.cursor = onPlayer(e) ? 'default' : 'pointer'; });
+  const hornObs = new ResizeObserver(placeHorn);
+  // The rug leads back out to the cottage
+  const rug = document.getElementById('rug');
+  rug.addEventListener('click', () => { location.hash = 'cottage'; });
+  const placeRug = () => {
+    const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
+    const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
+    rug.style.left = (ox + 165 * k) + 'px'; rug.style.top = (oy + 410 * k) + 'px';
+    rug.style.width = (168 * k) + 'px'; rug.style.height = (123 * k) + 'px';
+  };
+  const rugObs = new ResizeObserver(placeRug);
+  // The stack of books opens the page of poems and pictures left for her
+  const books = document.createElement('span');
+  const placeBooks = () => {
+    const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
+    const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
+    books.style.left = (ox + 86 * k) + 'px'; books.style.top = (oy + 298 * k) + 'px';
+    books.style.width = (29 * k) + 'px'; books.style.height = (64 * k) + 'px';
+  };
+  const booksObs = new ResizeObserver(placeBooks);
+  booksObs.observe(hpic);
+  rugObs.observe(hpic);
+  hornObs.observe(hpic);
+  // Hall background: beetles and toadstools, in the manner of a Verneuil border
+  const hallSec = document.getElementById('hall'), hbg = document.getElementById('hallbg');
+  const hframe = hallSec.querySelector('.frame');
+  const OL = 'stroke="#7a5f24" stroke-linejoin="round"';
+  const toad = (x, y, k, tall) => {
+    const h = tall ? 120 : 84;
+    let crosses = '';
+    [[-26, -h - 14], [0, -h - 24], [26, -h - 14], [-12, -h - 6], [14, -h - 6]].forEach(([cx, cy]) => crosses += `<path d="M${cx - 4} ${cy} H ${cx + 4} M${cx} ${cy - 4} V ${cy + 4}" stroke="#f9d77a" stroke-width="3" stroke-linecap="round"/>`);
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">
+      <path d="M-12 0 C -16 -30, -8 -${h * .7}, -9 -${h} H 9 C 8 -${h * .7}, 16 -30, 12 0 C 8 6, -8 6, -12 0 Z" fill="#f1d9b6" ${OL} stroke-width="1.4"/>
+      <path d="M-4 -10 V -${h - 10} M4 -10 V -${h - 10}" stroke="#d9b98c" stroke-width="1"/>
+      <path d="M-22 -${h - 18} C -14 -${h - 6}, 14 -${h - 6}, 22 -${h - 18} L 14 -${h - 26} H -14 Z" fill="#c7c3d0" ${OL} stroke-width="1.2"/>
+      <path d="M-44 -${h - 2} C -44 -${h + 40}, 44 -${h + 40}, 44 -${h - 2} C 34 -${h + 4}, 26 -${h - 4}, 16 -${h}  C 6 -${h - 6}, -6 -${h - 6}, -16 -${h} C -26 -${h - 4}, -34 -${h + 4}, -44 -${h - 2} Z" fill="#ef9f22" ${OL} stroke-width="1.5"/>
+      ${crosses}
+    </g>`;
+  };
+  const greyCap = (x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">
+    <path d="M-5 0 C -6 -40, -3 -90, -3 -130 H 3 C 3 -90, 6 -40, 5 0 Z" fill="#e9dcc3" ${OL} stroke-width="1.2"/>
+    <path d="M-40 -122 C -30 -150, 30 -150, 40 -122 C 20 -128, -20 -128, -40 -122 Z" fill="#b9bccb" ${OL} stroke-width="1.3"/>
+    <path d="M-20 -126 L -3 -132 M20 -126 L 3 -132 M0 -127 V -138" stroke="#8f93a8" stroke-width="1"/>
+  </g>`;
+  const beetle = (x, y, k, r) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${k.toFixed(2)})">
+    <path d="M-22 10 L -40 0 L -46 -14 M-22 24 L -42 26 L -50 40 M-20 38 L -34 54 L -32 68 M22 10 L 40 0 L 46 -14 M22 24 L 42 26 L 50 40 M20 38 L 34 54 L 32 68" fill="none" stroke="#5e5a2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 2 C -28 2, -30 40, -24 60 C -18 80, 18 80, 24 60 C 30 40, 28 2, 0 2 Z" fill="#8c8a4a" ${OL} stroke-width="1.5"/>
+    <path d="M0 4 V 76" stroke="#5e5a2c" stroke-width="1.6"/>
+    <path d="M-14 16 C -18 34, -16 52, -10 66 M14 16 C 18 34, 16 52, 10 66" fill="none" stroke="#b3b06a" stroke-width="1.2"/>
+    <path d="M-20 4 C -20 -14, 20 -14, 20 4 Z" fill="#76733c" ${OL} stroke-width="1.4"/>
+    <path d="M-10 -10 C -10 -22, 10 -22, 10 -10 Z" fill="#6a6734" ${OL} stroke-width="1.2"/>
+    <path d="M-6 -18 C -24 -30, -30 -52, -20 -70 C -16 -58, -22 -46, -12 -40 C -14 -50, -8 -58, -2 -60 C -6 -48, -4 -34, -2 -22 Z" fill="#6a6734" ${OL} stroke-width="1.2"/>
+    <path d="M6 -18 C 24 -30, 30 -52, 20 -70 C 16 -58, 22 -46, 12 -40 C 14 -50, 8 -58, 2 -60 C 6 -48, 4 -34, 2 -22 Z" fill="#6a6734" ${OL} stroke-width="1.2"/>
+    <path d="M-16 -46 C -18 -52, -14 -56, -12 -52 M16 -46 C 18 -52, 14 -56, 12 -52" fill="none" stroke="#e9dca8" stroke-width="2" stroke-linecap="round"/>
+  </g>`;
+  const spores = (x, y, k) => {
+    let g = '';
+    [[0, 0], [14, -8], [26, 4], [8, 14], [-12, 10], [-6, -14]].forEach(([dx, dy], i) => g += `<circle cx="${(x + dx * k).toFixed(1)}" cy="${(y + dy * k).toFixed(1)}" r="${((i % 2 ? 2.5 : 3.5) * k).toFixed(1)}" fill="${i % 2 ? '#b9bccb' : '#ef9f22'}" stroke="#7a5f24" stroke-width=".8"/>`);
+    return g;
+  };
+  const drawHallBg = () => {
+    const W = hallSec.clientWidth, H = hallSec.clientHeight;
+    const fw = hframe.getBoundingClientRect().width;
+    const m = Math.max(70, (W - fw) / 2);
+    const k = Math.min(1.5, Math.max(.5, m / 300));
+    let g = `<rect width="${W}" height="${H}" fill="#f7eec8"/>`;
+    g += `<rect width="${W}" height="16" fill="#a49556"/><rect y="16" width="${W}" height="3" fill="#7a5f24"/>`;
+    g += `<rect y="${H - 16}" width="${W}" height="16" fill="#a49556"/><rect y="${H - 19}" width="${W}" height="3" fill="#7a5f24"/>`;
+    const gy = H - 19;
+    const side = () => {
+      let t = '';
+      t += toad(m * .26, gy, k * 1.25, true);
+      t += greyCap(m * .6, gy, k * 1.1);
+      t += toad(m * .82, gy, k * .8, false);
+      t += beetle(m * .5, H * .44, k * 1.05, 0);
+      t += toad(m * .3, H * .2, k * .55, false);
+      t += greyCap(m * .72, H * .24, k * .45);
+      t += spores(m * .22, H * .06 + 20, k);
+      t += spores(m * .7, H * .08 + 14, k * .8);
+      return t;
+    };
+    const one = side();
+    hbg.innerHTML = g + `<g>${one}</g><g transform="translate(${W} 0) scale(-1 1)">${one}</g>`;
+  };
+  const hallBgObs = new ResizeObserver(drawHallBg);
+  hallBgObs.observe(hallSec);
+
+  const hallObs = new ResizeObserver(placeHallDoor);
+  hallObs.observe(hpic);
+  // Painted flowers on the bureau lead back to the hallway
+  const bpic = document.getElementById('bpic'), fl = document.getElementById('flowers');
+  const BW = 1282, BH = 1296;
+  const spots = [[560,650,720,790],[340,670,430,760],[840,670,930,760],[445,560,500,610],[755,560,810,610]];
+  fl.innerHTML = spots.map(() => '<button class="flower" type="button" aria-label="Back to the hallway"></button>').join('');
+  const fbtns = [...fl.children];
+  fbtns.forEach(b => b.addEventListener('click', () => { location.hash = 'hall'; }));
+  const placeFlowers = () => {
+    const W = bpic.clientWidth, H = bpic.clientHeight, k = Math.max(W / BW, H / BH);
+    const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
+    spots.forEach(([x1, y1, x2, y2], i) => {
+      const st = fbtns[i].style;
+      st.left = (ox + x1 * k) + 'px'; st.top = (oy + y1 * k) + 'px';
+      st.width = ((x2 - x1) * k) + 'px'; st.height = ((y2 - y1) * k) + 'px';
+    });
+  };
+  // The small drawer in the pigeonholes opens to the front of the envelope
+  const drawer = document.getElementById('drawer');
+  drawer.addEventListener('click', () => { location.hash = 'front'; });
+  const placeDrawer = () => {
+    const W = bpic.clientWidth, H = bpic.clientHeight, k = Math.max(W / BW, H / BH);
+    const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
+    drawer.style.left = (ox + 538 * k) + 'px'; drawer.style.top = (oy + 336 * k) + 'px';
+    drawer.style.width = (194 * k) + 'px'; drawer.style.height = (62 * k) + 'px';
+  };
+  const drawerObs = new ResizeObserver(placeDrawer);
+
+  // "Send a letter", lettered on the open writing flap
+  const sendLink = document.getElementById('sendlink');
+  sendLink.style.cursor = 'default'; sendLink.setAttribute('aria-hidden', 'true'); sendLink.tabIndex = -1;
+  const placeSendLink = () => {
+    const W = bpic.clientWidth, H = bpic.clientHeight, k = Math.max(W / BW, H / BH);
+    const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
+    sendLink.style.left = (ox + 655 * k) + 'px'; sendLink.style.top = (oy + 476 * k) + 'px';
+    sendLink.style.width = (160 * k) + 'px'; sendLink.style.height = (24 * k) + 'px';
+    const env = document.getElementById('deskenv');
+    env.style.left = (ox + 470 * k) + 'px'; env.style.top = (oy + 430 * k) + 'px';
+    env.style.width = (150 * k) + 'px'; env.style.height = (100 * k) + 'px';
+  };
+  const sendObs = new ResizeObserver(placeSendLink);
+  sendObs.observe(bpic);
+  drawerObs.observe(bpic);
+
+  // On the envelope: lilac leaves go back to the desk, the seal opens the letter
+  const go = h => () => { location.hash = h; };
+  const onKey = f => e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
+  document.querySelectorAll('.leafbtn').forEach(el => {
+    el.addEventListener('click', go('inside'));
+    el.addEventListener('keydown', onKey(go('inside')));
+  });
+  // Anywhere else on the envelope turns it over to the front
+  document.getElementById('envsvg').addEventListener('click', e => {
+    if (e.target.closest('.leafbtn, #sealbtn')) return;
+    location.hash = 'front';
+  });
+  // Her name on the front turns the envelope to its back
+  const nameBtn = document.getElementById('namebtn');
+  nameBtn.addEventListener('click', go('letter'));
+  nameBtn.addEventListener('keydown', onKey(go('letter')));
+  const sealBtn = document.getElementById('sealbtn');
+  sealBtn.addEventListener('click', go('page'));
+  sealBtn.addEventListener('keydown', onKey(go('page')));
+
+  // Seal flower: five petals around a centre
+  let sp = '';
+  for (let i = 0; i < 5; i++) sp += `<path d="M0 -4 C -9 -12, -8 -26, 0 -30 C 8 -26, 9 -12, 0 -4 Z" fill="#f3c9c0" transform="rotate(${i * 72})"/>`;
+  document.getElementById('seal').innerHTML = sp + '<circle r="5" fill="#8f4c4c"/>';
+
+  // Flowers at the top of the letter paper go back to the envelope
+  const pwrap = document.querySelector('.pagewrap'), tf = document.getElementById('topflowers');
+  tf.addEventListener('click', () => { location.hash = 'letter'; });
+  const placeTop = () => {
+    const W = pwrap.clientWidth, H = pwrap.clientHeight, k = Math.min(W / 1554, H / 2210);
+    const ox = (W - 1554 * k) / 2, oy = (H - 2210 * k) / 2;
+    tf.style.left = (ox + 300 * k) + 'px'; tf.style.top = (oy + 30 * k) + 'px';
+    tf.style.width = (930 * k) + 'px'; tf.style.height = (320 * k) + 'px';
+  };
+  const topObs = new ResizeObserver(placeTop);
+  topObs.observe(pwrap);
+
+  const flowerObs = new ResizeObserver(placeFlowers);
+  flowerObs.observe(bpic);
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+
+<script>
+const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null);
+{
+  // Send a letter: typed text and/or photos, saved for the artifact's owner to read
+  const form = document.getElementById('sendform');
+  const text = document.getElementById('lettertext');
+  const input = document.getElementById('photos');
+  const thumbs = document.getElementById('thumbs');
+  const status = document.getElementById('sendstatus');
+  const sendBtn = document.getElementById('sendbtn');
+  let files = [];
+  document.getElementById('sendback').addEventListener('click', () => { location.hash = 'inside'; });
+  const say = (msg, err) => { status.textContent = msg; status.classList.toggle('err', !!err); };
+
+  document.getElementById('pickphotos').addEventListener('click', () => input.click());
+  const renderThumbs = () => {
+    thumbs.innerHTML = '';
+    files.forEach((f, i) => {
+      const fig = document.createElement('figure');
+      const img = document.createElement('img');
+      img.src = f.preview; img.alt = 'Photo ' + (i + 1) + ' of your letter';
+      const rm = document.createElement('button');
+      rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+      rm.addEventListener('click', () => { URL.revokeObjectURL(f.preview); files.splice(i, 1); renderThumbs(); });
+      fig.append(img, rm); thumbs.append(fig);
+    });
+  };
+  input.addEventListener('change', () => {
+    for (const f of input.files) if (f.type.startsWith('image/')) files.push({ file: f, preview: URL.createObjectURL(f) });
+    input.value = '';
+    renderThumbs();
+  });
+
+  // Large phone photos are scaled down to a clear, readable JPEG before sending
+  const shrink = file => new Promise(resolve => {
+    if (file.size < 4e6) return resolve(file);
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 2600, sc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => resolve(b || file), 'image/jpeg', .9);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const body = text.value.trim();
+    if (!body && !files.length) { say('Write a few words or add a photo first.', true); return; }
+    sendBtn.disabled = true;
+    say('Sending…');
+    try {
+      const db = await useCap('db');
+      const user = await useCap('user');
+      if (!db) throw { code: 'no_db' };
+      const photos = [];
+      if (files.length) {
+        const assets = await useCap('assets');
+        if (!assets) throw { code: 'no_assets' };
+        for (let i = 0; i < files.length; i++) {
+          say('Sending photo ' + (i + 1) + ' of ' + files.length + '…');
+          const blob = await shrink(files[i].file);
+          const r = await assets.upload(blob, blob.type ? undefined : { type: 'image/jpeg' });
+          photos.push(r.id);
+        }
+      }
+      const from = user ? await user.id() : null;
+      await db.collection('letters').add({ text: body, photos, from: from || '', sentAt: new Date().toISOString() });
+      files.forEach(f => URL.revokeObjectURL(f.preview));
+      files = []; text.value = ''; renderThumbs();
+      say('Your letter is on its way.');
+    } catch (err) {
+      const c = err && err.code;
+      if (c === 'no_db' || c === 'no_assets' || c === 'not_granted' || c === 'invalid_argument')
+        say('This page can’t send letters for you yet. Make sure you’re signed in and have been invited to edit it.', true);
+      else if (c === 'too_large') say('One of the photos is too large to send. Try a smaller one.', true);
+      else if (c === 'unsupported_type') say('One of the files isn’t a photo this page can send (use JPG or PNG).', true);
+      else say('Something went wrong and the letter wasn’t sent. Please try again.', true);
+    } finally {
+      sendBtn.disabled = false;
+    }
+  });
+}
+</script>
+
+<script>
+{
+  // Garden birdsong, made in the browser. Clear outside (the cottage and the view), soft and distant indoors.
+  // Browsers only allow sound after the visitor presses something, so it starts on her first press.
+  let ctx = null, master = null, bus = null, timer = null;
+  const outside = () => ['', '#cottage', '#view'].includes(location.hash);
+  const R = (a, b) => a + Math.random() * (b - a);
+
+  const init = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
+    // a soft outdoor echo
+    const len = ctx.sampleRate * 2.2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    const verb = ctx.createConvolver(); verb.buffer = ir;
+    const wet = ctx.createGain(); wet.gain.value = .22;
+    bus.connect(verb); verb.connect(wet); wet.connect(master);
+    // a very mild summer breeze in the leaves: soft rustle that swells and settles in slow gusts
+    const nb = ctx.createBuffer(2, ctx.sampleRate * 6, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = nb.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const leaves = ctx.createBufferSource(); leaves.buffer = nb; leaves.loop = true;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = .5;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6000;
+    gust = ctx.createGain(); gust.gain.value = .0004;
+    gustBp = bp;
+    leaves.connect(hp); hp.connect(bp); bp.connect(lp); lp.connect(gust); gust.connect(master);
+    leaves.start();
+    return true;
+  };
+
+  // each few seconds the breeze drifts to a new, gentle strength
+  let gust = null, gustBp = null;
+  const breathe = () => {
+    if (gust) {
+      const now = ctx.currentTime, lvl = R(.0002, .0014);
+      gust.gain.setTargetAtTime(lvl, now, R(1.5, 3));
+      gustBp.frequency.setTargetAtTime(2000 + lvl * 1000000, now, 2.5);
+    }
+    setTimeout(breathe, R(3000, 7000));
+  };
+
+  // one note: a pitch glide with a quick swell and fade, optionally warbled
+  const note = (t, f0, f1, dur, vol, pan, opts = {}) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner();
+    o.type = opts.type || 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    if (opts.mid) { o.frequency.exponentialRampToValueAtTime(opts.mid, t + dur * .4); o.frequency.exponentialRampToValueAtTime(f1, t + dur); }
+    else o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    if (opts.vib) {
+      const l = ctx.createOscillator(), lg = ctx.createGain();
+      l.frequency.value = opts.vib; lg.gain.value = opts.depth || 80;
+      l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + .05);
+    }
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.012, dur * .25));
+    g.gain.exponentialRampToValueAtTime(vol * .7, t + dur * .7);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    p.pan.value = pan;
+    o.connect(g); g.connect(p); p.connect(bus);
+    o.start(t); o.stop(t + dur + .02);
+  };
+
+  const birds = {
+    // European robin: sweet, wistful, wandering warble with thin high trills
+    robin(t, pan) {
+      const n = Math.round(R(4, 7));
+      for (let i = 0; i < n; i++) {
+        if (Math.random() < .15) {
+          const f = R(4500, 7000);
+          for (let j = 0; j < 6; j++) { note(t, f, f * R(.85, .95), .03, .1, pan); t += .045; }
+        } else {
+          const f0 = R(2800, 6500), d = R(.07, .2);
+          note(t, f0, f0 * R(.7, 1.35), d, R(.09, .14), pan, Math.random() < .45 ? { vib: R(28, 50), depth: 140 } : {});
+          t += d + R(.03, .09);
+        }
+      }
+    },
+    // blackbird: low, rich, unhurried fluting, ending in a squeaky twitter
+    blackbird(t, pan) {
+      const n = Math.round(R(2, 4));
+      for (let i = 0; i < n; i++) {
+        const f0 = R(1200, 2300), d = R(.2, .42);
+        note(t, f0, f0 * R(.8, 1.1), d, .16, pan, { vib: R(5, 9), depth: R(25, 70), mid: f0 * R(1.08, 1.3) });
+        t += d + R(.05, .12);
+      }
+      t += .05;
+      for (let j = 0; j < Math.round(R(2, 5)); j++) { const f = R(5500, 8000); note(t, f, f * .75, .045, .06, pan); t += .055; }
+    },
+    // song thrush: bold phrases, each repeated two to four times
+    thrush(t, pan) {
+      for (let ph = 0; ph < Math.round(R(2, 4)); ph++) {
+        const shape = [];
+        for (let i = 0; i < Math.round(R(1, 3)); i++) shape.push([R(2000, 4800), R(.75, 1.3), R(.06, .14)]);
+        const reps = Math.round(R(2, 4));
+        for (let r = 0; r < reps; r++) {
+          shape.forEach(([f, sl, d]) => { note(t, f, f * sl, d, .14, pan, { vib: 14, depth: 40 }); t += d + .03; });
+          t += .07;
+        }
+        t += R(.25, .5);
+      }
+    },
+    // chaffinch: an accelerating, falling run that ends in a flourish
+    chaffinch(t, pan) {
+      let f = R(5200, 6000), gap = .1;
+      for (let i = 0; i < 12; i++) {
+        note(t, f, f * .92, .045, .11, pan);
+        t += gap; gap = Math.max(.045, gap * .88); f *= .965;
+      }
+      t += .03;
+      note(t, f * 1.1, f * 1.5, .08, .12, pan); t += .09;
+      note(t, f * 1.6, f * .9, .16, .13, pan, { mid: f * 1.8 });
+    },
+    // wren: tiny bird, loud, fast and rattling
+    wren(t, pan) {
+      for (let seg = 0; seg < Math.round(R(3, 5)); seg++) {
+        const f = R(4500, 7800), n = Math.round(R(4, 12)), d = R(.018, .03);
+        for (let i = 0; i < n; i++) { note(t, f, f * R(.8, 1.15), d, .1, pan); t += d + .012; }
+        t += R(.02, .06);
+      }
+    },
+    // great tit: the two-note "tea-cher, tea-cher"
+    greattit(t, pan) {
+      const hi = R(5000, 5600), lo = hi * R(.66, .72);
+      for (let i = 0; i < Math.round(R(3, 5)); i++) {
+        note(t, hi, hi * .97, .1, .1, pan); t += .13;
+        note(t, lo, lo * .96, .12, .1, pan); t += .22;
+      }
+    },
+    // chiffchaff: steady, see-sawing "chiff chaff chiff chaff"
+    chiffchaff(t, pan) {
+      const a = R(5600, 6200), b = a * R(.76, .82);
+      for (let i = 0; i < Math.round(R(5, 9)); i++) {
+        const f = (i + (Math.random() < .25 ? 1 : 0)) % 2 ? b : a;
+        note(t, f * 1.06, f * .9, .07, .08, pan); t += R(.28, .36);
+      }
+    },
+    // willow warbler: soft, silvery cadence trickling down the scale
+    willow(t, pan) {
+      let f = R(6200, 6800);
+      for (let i = 0; i < Math.round(R(9, 13)); i++) {
+        note(t, f * 1.04, f * .94, .08, .065, pan); t += .1; f *= .955;
+      }
+      note(t, f * 1.1, f * .85, .16, .07, pan);
+    },
+    // wood pigeon: low, drowsy "coo-COO-coo, coo-coo"
+    pigeon(t, pan) {
+      const f = R(420, 470), pat = [[.28, .9], [.5, 1.08], [.32, .95], [.3, .9], [.3, .9]];
+      for (let rep = 0; rep < Math.round(R(1, 3)); rep++) {
+        pat.forEach(([d, m], i) => {
+          note(t, f * m * 1.04, f * m * .94, d, .09, pan, { vib: 4, depth: 6 });
+          t += d + (i === 2 ? .35 : .1);
+        });
+        t += .7;
+      }
+    },
+  };
+  // each bird sits in its own place in the garden; the commoner singers appear more often
+  // just the robin, a little to the left
+  const cast = [['robin', -.35]];
+
+  const sing = () => {
+    if (ctx && ctx.state === 'running') {
+      const [kind, pan] = cast[Math.floor(Math.random() * cast.length)];
+      birds[kind](ctx.currentTime + .05, pan + R(-.1, .1));
+    }
+    timer = setTimeout(sing, R(3500, 9000));
+  };
+
+  const update = () => {
+    if (!ctx) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(outside() ? .3 : .07, ctx.currentTime, 1.2);
+  };
+
+  const wake = () => {
+    if (!ctx) { if (!init()) return; sing(); breathe(); }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    update();
+  };
+  ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, wake, { capture: true }));
+  window.addEventListener('hashchange', update);
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().then(update).catch(() => {});
+  });
+}
+</script>
+
+<script>
+{
+  // Messages for her: poems, words and pictures. Only the site's owner sees the box to add them.
+  const list = document.getElementById('notelist');
+  const compose = document.getElementById('compose');
+  const tIn = document.getElementById('notetitle'), bIn = document.getElementById('notebody');
+  const picIn = document.getElementById('notepic'), pv = document.getElementById('notepv');
+  const st = document.getElementById('notestatus'), postBtn = document.getElementById('notepost');
+  let pic = null, isOwner = false, started = false, db = null;
+  const fmt = iso => { try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+
+  const render = docs => {
+    list.innerHTML = '';
+    if (!docs.length) {
+      const p = document.createElement('p'); p.className = 'quiet-msg';
+      p.textContent = isOwner ? 'Nothing here yet. Leave her the first message above.' : 'Nothing here yet.';
+      list.append(p); return;
+    }
+    docs.forEach(d => {
+      const n = d.data() || {};
+      const art = document.createElement('article'); art.className = 'note';
+      if (n.title) { const h = document.createElement('h2'); h.textContent = String(n.title); art.append(h); }
+      if (n.body) { const b = document.createElement('p'); b.className = 'body'; b.textContent = String(n.body); art.append(b); }
+      if (typeof n.picture === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(n.picture)) {
+        const im = document.createElement('img'); im.src = '/_blob/' + n.picture; im.alt = n.title ? 'Picture: ' + n.title : 'A picture left for you'; im.loading = 'lazy';
+        im.onerror = () => im.remove();
+        art.append(im);
+      }
+      if (n.postedAt) { const t = document.createElement('time'); t.dateTime = String(n.postedAt); t.textContent = fmt(n.postedAt); art.append(t); }
+      if (isOwner) {
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = 'Remove this message';
+        let armed = false;
+        del.addEventListener('click', async () => {
+          if (!armed) { armed = true; del.textContent = 'Press again to remove it for good'; setTimeout(() => { armed = false; del.textContent = 'Remove this message'; }, 4000); return; }
+          try { await db.collection('notes').doc(d.id).delete(); } catch (e) { del.textContent = 'Couldn’t remove it. Try again.'; }
+        });
+        art.append(del);
+      }
+      list.append(art);
+    });
+  };
+
+  const start = async () => {
+    if (started) return; started = true;
+    db = await useCap('db');
+    const user = await useCap('user');
+    isOwner = user ? ((await user.isOwner()) ?? false) : false;
+    compose.hidden = !isOwner;
+    if (!db) { list.innerHTML = '<p class="quiet-msg">The book can’t be opened here. Make sure you’re signed in.</p>'; return; }
+    const slow = setTimeout(() => { const e = document.getElementById('noteempty'); if (e) e.textContent = 'The book is taking a while to open…'; }, 10000);
+    db.collection('notes').orderBy('postedAt', 'desc').onSnapshot(snap => {
+      if (!snap.metadata.fromCache) clearTimeout(slow);
+      render(snap.docs);
+    }, () => { clearTimeout(slow); list.innerHTML = '<p class="quiet-msg">The book can’t be opened right now.</p>'; });
+  };
+  const check = () => { if (location.hash === '#notes') start(); };
+  window.addEventListener('hashchange', check); check();
+  document.getElementById('notesback').addEventListener('click', () => { location.hash = 'hall'; });
+
+  document.getElementById('notepick').addEventListener('click', () => picIn.click());
+  picIn.addEventListener('change', () => {
+    const f = picIn.files[0]; picIn.value = '';
+    if (!f || !f.type.startsWith('image/')) return;
+    if (pv.src) URL.revokeObjectURL(pv.src);
+    pic = f; pv.src = URL.createObjectURL(f); pv.hidden = false;
+  });
+
+  compose.addEventListener('submit', async e => {
+    e.preventDefault();
+    const title = tIn.value.trim(), body = bIn.value.trim();
+    if (!title && !body && !pic) { st.textContent = 'Write something or add a picture first.'; return; }
+    postBtn.disabled = true; st.textContent = 'Leaving it for her…';
+    try {
+      let picture = '';
+      if (pic) {
+        const assets = await useCap('assets');
+        if (!assets) throw new Error('assets');
+        picture = (await assets.upload(pic)).id;
+      }
+      await db.collection('notes').add({ title, body, picture, postedAt: new Date().toISOString() });
+      tIn.value = ''; bIn.value = ''; pic = null; pv.hidden = true;
+      st.textContent = 'It’s waiting for her in the book.';
+    } catch (err) {
+      st.textContent = err && err.code === 'too_large' ? 'That picture is too large. Try a smaller one.' : 'Something went wrong and it wasn’t saved. Please try again.';
+    } finally { postBtn.disabled = false; }
+  });
+}
+</script>
+
+<script>
+{
+  // Dog page: Art Nouveau line work on soft blue, drawn to fit the space around the picture
+  const sec = document.getElementById('dog'), bg = document.getElementById('dogbg');
+  const fr = sec.querySelector('.frame');
+  const GOLD = '#c8a55a', CREAM = '#f6efdc', ROSE = '#d9a49b', LEAF = '#e6eef5';
+  const lily = (x, y, k, r) => {
+    let g = '';
+    [-58, -28, 0, 28, 58].forEach((a, i) => {
+      const l = i === 2 ? 40 : 34;
+      g += `<path d="M0 0 C -6 ${-l * .35}, -5 ${-l * .8}, 0 ${-l} C 5 ${-l * .8}, 6 ${-l * .35}, 0 0 Z" transform="rotate(${a})" fill="${CREAM}" stroke="${GOLD}" stroke-width=".8"/>`;
+    });
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${k.toFixed(2)})">${g}<circle r="2.5" fill="${ROSE}"/></g>`;
+  };
+  const bud = (x, y, k, r) => `<path d="M0 0 C -5 -8, -4 -20, 0 -26 C 4 -20, 5 -8, 0 0 Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${k.toFixed(2)})" fill="${ROSE}" stroke="${GOLD}" stroke-width=".8"/>`;
+  const leafD = 'M0 0 C 9 -7, 30 -9, 44 -1 C 30 3, 10 4, 0 0 Z';
+  const NS = 'http://www.w3.org/2000/svg';
+  const draw = () => {
+    const W = sec.clientWidth, H = sec.clientHeight;
+    const fb = fr.getBoundingClientRect(), sb = sec.getBoundingClientRect();
+    const fl = fb.left - sb.left, fr2 = fb.right - sb.left, ft = fb.top - sb.top, fbm = fb.bottom - sb.top;
+    const m = Math.max(40, fl), k = Math.min(1.3, Math.max(.5, m / 260));
+    let g = '';
+    // a fine double border with whiplash corners
+    g += `<rect x="14" y="14" width="${W - 28}" height="${H - 28}" fill="none" stroke="${GOLD}" stroke-width="1.2" opacity=".8"/>`;
+    g += `<rect x="20" y="20" width="${W - 40}" height="${H - 40}" fill="none" stroke="${CREAM}" stroke-width=".7" opacity=".7"/>`;
+    const corner = `<path d="M20 150 C 20 70, 50 30, 120 24 C 160 21, 175 40, 160 52 C 148 62, 132 50, 142 42" fill="none" stroke="${GOLD}" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M30 210 C 40 140, 90 120, 80 90 C 72 66, 46 76, 56 96" fill="none" stroke="${CREAM}" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M64 44 c 6 -8, 20 -9, 28 -2 c -9 5, -19 6, -28 2 z" fill="${LEAF}" stroke="${GOLD}" stroke-width=".7"/>
+      ${bud(142, 42, .7, 60)}`;
+    g += `<g>${corner}</g><g transform="translate(${W} 0) scale(-1 1)">${corner}</g><g transform="translate(0 ${H}) scale(1 -1)">${corner}</g><g transform="translate(${W} ${H}) scale(-1 -1)">${corner}</g>`;
+    // tall lily stems rising either side of the picture
+    const side = () => {
+      let t = '';
+      [[.34, .72, -4], [.62, .5, 6]].forEach(([fx, fh, r], i) => {
+        const x = m * fx, top = H * (1 - fh) + 30, sway = m * .12 * (i ? -1 : 1);
+        const d = `M${x} ${H - 22} C ${x + sway} ${H - (H - top) * .35}, ${x - sway * 1.3} ${H - (H - top) * .7}, ${x + sway * .3} ${top}`;
+        t += `<path d="${d}" fill="none" stroke="${GOLD}" stroke-width="${(1.1 * k).toFixed(2)}" stroke-linecap="round"/>`;
+        const pth = document.createElementNS(NS, 'path'); pth.setAttribute('d', d);
+        const L = pth.getTotalLength(), n = Math.max(3, Math.round(L / (80 * k)));
+        for (let j = 1; j < n; j++) {
+          const tt = j / n * L * .9, p = pth.getPointAtLength(tt), q = pth.getPointAtLength(Math.min(L, tt + 2));
+          const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + (j % 2 ? 55 : -55);
+          t += `<path d="${leafD}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${(k * .6).toFixed(2)})" fill="${LEAF}" stroke="${GOLD}" stroke-width=".6"/>`;
+        }
+        const e = pth.getPointAtLength(L);
+        t += `<circle cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="${(38 * k).toFixed(1)}" fill="none" stroke="${CREAM}" stroke-width=".6" opacity=".6"/>`;
+        t += lily(e.x, e.y, k * .95, r);
+        t += bud(e.x + 22 * k, e.y + 60 * k, k * .8, 30);
+      });
+      return t;
+    };
+    if (fl > 90) { const one = side(); g += `<g>${one}</g><g transform="translate(${W} 0) scale(-1 1)">${one}</g>`; }
+    // a small crest of lilies above and below the picture
+    if (ft > 70) {
+      const cx = W / 2, cy = ft / 2 + 6;
+      g += `<path d="M${cx - 120} ${cy + 8} C ${cx - 60} ${cy + 8}, ${cx - 40} ${cy - 6}, ${cx} ${cy} C ${cx + 40} ${cy - 6}, ${cx + 60} ${cy + 8}, ${cx + 120} ${cy + 8}" fill="none" stroke="${GOLD}" stroke-width="1.1"/>`;
+      g += lily(cx, cy, .6, 0);
+    }
+    if (H - fbm > 70) {
+      const cx = W / 2, cy = fbm + (H - fbm) / 2 - 4;
+      g += `<path d="M${cx - 120} ${cy - 6} C ${cx - 60} ${cy - 6}, ${cx - 40} ${cy + 8}, ${cx} ${cy + 2} C ${cx + 40} ${cy + 8}, ${cx + 60} ${cy - 6}, ${cx + 120} ${cy - 6}" fill="none" stroke="${GOLD}" stroke-width="1.1"/>`;
+      g += bud(cx - 14, cy + 2, .7, -50) + bud(cx + 14, cy + 2, .7, 50);
+    }
+    bg.innerHTML = g;
+  };
+  document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'cottage'; });
+  const dogObs = new ResizeObserver(draw);
+  dogObs.observe(sec);
+}
+</script>
+</body>
+</html>
