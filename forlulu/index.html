@@ -129,6 +129,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #robineye circle{pointer-events:all;cursor:pointer}
 #robineye:focus-visible circle{stroke:#fff;stroke-width:4}
 #robinbranch:focus-visible path{stroke:#fff6}
+#hero{cursor:pointer}
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
@@ -1438,6 +1439,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'herroom'; });
   // Pressing his head takes her to his dream
   document.getElementById('doghead').addEventListener('click', e => { e.stopPropagation(); location.hash = 'hero'; });
+  // Anywhere on the hero page takes her back to the sleeping dog
+  document.getElementById('hero').addEventListener('click', () => { location.hash = 'dog'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
   // The blue around the picture also leads back out to the cottage
   document.getElementById('dog').addEventListener('click', e => { if (!e.target.closest('.frame')) location.hash = 'cottage'; });
