@@ -68,7 +68,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #dog{cursor:pointer}
 .dogbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .frame.small{width:min(95vw,853px);height:auto;aspect-ratio:480/270}
-.frame.square{width:min(826px,95vw,95svh);height:auto;aspect-ratio:1}
+#pattern{position:fixed;inset:0;padding:0;cursor:pointer;background:#0f1a2c url(pattern_tile.jpg) center top / auto 100% repeat}
 #inside{position:fixed;inset:0;overflow:auto;isolation:isolate;background:#3a423e}
 #inside .frame{z-index:1}
 .deskbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -289,14 +289,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   </div>
 </main>
 
-<main class="stage" id="pattern" hidden>
-  <div class="frame square">
-    <div class="pic">
-      <img src="pattern.jpg" alt="An Art Nouveau wallpaper of coral-red fan-shaped flowers on tall olive stems, woven with golden whiplash lines on a deep navy ground" width="800" height="800">
-      <button class="door" id="patternbtn" type="button" aria-label="Back to the cottage" style="inset:0;width:100%;height:100%"></button>
-    </div>
-  </div>
-</main>
+<main class="stage" id="pattern" hidden role="img" aria-label="An Art Nouveau wallpaper of coral-red fan-shaped flowers on tall olive stems, woven with golden whiplash lines on a deep navy ground, covering the whole page"></main>
 
 <main class="stage" id="bird" hidden>
   <div class="frame birdframe">
@@ -736,7 +729,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     win2.style.left = (ox + 490 * k) + 'px'; win2.style.top = (oy + 313 * k) + 'px';
     win2.style.width = (25 * k) + 'px'; win2.style.height = (30 * k) + 'px';
   };
-  document.getElementById('patternbtn').addEventListener('click', () => { location.hash = 'cottage'; });
+  document.getElementById('pattern').addEventListener('click', () => { location.hash = 'cottage'; });
   // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
   document.getElementById('ladybtn').addEventListener('click', () => { location.hash = 'pattern'; });
   document.getElementById('ladyaround').addEventListener('click', () => { location.hash = 'cottage'; });
