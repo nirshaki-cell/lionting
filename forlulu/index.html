@@ -136,10 +136,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #mouse{cursor:pointer}
 #clouds{position:fixed;inset:0;padding:0;cursor:pointer;background:#efe8d6}
 #clouds img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 650 / 499));width:auto;cursor:pointer;-webkit-user-drag:none;user-select:none}
-.waybtn{position:absolute;bottom:clamp(14px,3vmin,28px);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #8a6a2c;background:radial-gradient(circle at 35% 30%,#f3dc9c,#c8a55a 60%,#8a6a2c);color:#2b2414;font:400 24px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0004;opacity:.9}
+.waybtn{position:absolute;bottom:clamp(14px,3vmin,28px);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #8a6a2c;background:radial-gradient(circle at 35% 30%,#f3dc9c,#c8a55a 60%,#8a6a2c);color:#2b2414;font:700 34px/1 Georgia,serif;padding:0 0 4px;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0004;opacity:.9}
 .waybtn:hover{opacity:1;filter:brightness(1.06)}
 .waybtn:focus-visible{outline:2px solid #6d5a24;outline-offset:3px}
 .waybtn.prev{left:clamp(14px,3vmin,28px)}.waybtn.next{right:clamp(14px,3vmin,28px)}
+#couple{position:fixed;inset:0;padding:0;background:#2b2a28}
+#couple .cbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(94svh,calc(94vw * 666 / 460));aspect-ratio:460/666}
+#couple .cbox img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+#couple .cbox svg{position:absolute;inset:0;width:100%;height:100%}
+#couple polygon{fill:transparent;cursor:pointer;pointer-events:all}
+#couple polygon:focus-visible{outline:none;stroke:#f3dc9c;stroke-width:3}
 #etching{position:fixed;inset:0;padding:0;cursor:pointer;background:#d6d3cc}
 #etching img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(96svh,calc(96vw * 1181 / 1000));width:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #stars{position:fixed;inset:0;padding:0;cursor:pointer;background:#0e1636}
@@ -469,8 +475,20 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <img id="cloudsimg" src="clouds.jpg" draggable="false" alt="An etching of billowing clouds drawn in fine brown lines across a stormy sky, signed and numbered 21/80 in pencil below" width="499" height="650">
 </main>
 
+<main class="stage" id="couple" hidden>
+  <button class="waybtn prev" type="button" data-go="etching" aria-label="Back to the etching">&lsaquo;</button>
+  <div class="cbox">
+    <img src="couple.jpg" draggable="false" alt="A black and white photograph of a man in a tweed jacket and tie and a young woman in a dark blouse and long skirt, standing together and smiling at each other" width="460" height="666">
+    <svg viewBox="0 0 460 666" preserveAspectRatio="none">
+      <polygon class="tocottage" points="135,45 210,40 225,120 215,165 250,200 300,480 285,520 250,560 250,666 70,666 75,560 30,470 40,230 120,180 135,150" role="button" tabindex="0" aria-label="Paul: back to the cottage"/>
+      <polygon class="tocottage" points="330,120 400,115 425,170 440,240 460,270 460,666 265,666 280,560 300,420 300,300 345,240 330,200" role="button" tabindex="0" aria-label="Gisèle: back to the cottage"/>
+    </svg>
+  </div>
+</main>
+
 <main class="stage" id="etching" hidden>
   <button class="waybtn prev" type="button" data-go="clouds" aria-label="Back to the clouds">&lsaquo;</button>
+  <button class="waybtn next" type="button" data-go="couple" aria-label="On to the photograph">&rsaquo;</button>
   <img src="etching.jpg" draggable="false" alt="An abstract etching of tangled, broken black lines gathering into rough shapes on pale paper, signed and numbered 185/300 in pencil below" width="1000" height="1181">
 </main>
 
@@ -833,6 +851,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   // The clouds are the way through: the picture leads on to the etching, the space around it back to the hills
   document.getElementById('cloudsimg').addEventListener('click', e => { e.stopPropagation(); location.hash = 'etching'; });
   document.getElementById('clouds').addEventListener('click', () => { location.hash = 'view'; });
+  document.querySelectorAll('#couple .tocottage').forEach(pl => {
+    pl.addEventListener('click', () => { location.hash = 'cottage'; });
+    pl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
+  });
   document.querySelectorAll('.waybtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); location.hash = b.dataset.go; }));
   document.getElementById('etching').addEventListener('click', () => { location.hash = 'clouds'; });
   document.getElementById('stars').addEventListener('click', () => { location.hash = 'view'; });
@@ -874,7 +896,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -894,6 +916,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('stars').hidden = v !== '#stars';
     document.getElementById('etching').hidden = v !== '#etching';
     document.getElementById('clouds').hidden = v !== '#clouds';
+    document.getElementById('couple').hidden = v !== '#couple';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
