@@ -131,6 +131,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .pppv[hidden]{display:none}
 .ppform .status{color:#4f5a26;text-align:left}
 .ppform .status.err{color:#9c3b2e}
+.frame.ladyframe{height:min(95svh,calc(95vw * 1738 / 1274));width:auto;aspect-ratio:1274/1738}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -382,6 +383,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <img src="herroom.jpg" alt="A bright dining room papered with a large Art Nouveau mural of peach flowers and olive whiplash stems, two tall arched windows, a wooden table with four chairs and a woven pendant lamp" width="1250" height="1000">
       <button class="door" id="lamp" type="button" aria-label="The lamp: back to the dog" style="border-radius:50%"></button>
       <div id="places"></div>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="lady" hidden>
+  <div class="frame ladyframe">
+    <div class="pic">
+      <img src="lady.jpg" alt="Alphonse Mucha's Ivy: a woman in profile crowned with ivy leaves, inside a circle with a mosaic rose window, framed by bands of ivy" width="1274" height="1738">
+      <button class="door" id="ladyaround" type="button" aria-label="Back out to the cottage" style="inset:0;width:100%;height:100%;border-radius:0"></button>
+      <button class="door" id="ladybtn" type="button" aria-label="Through to the flowers" style="left:8.4%;top:15.2%;width:84%;height:61.6%;border-radius:50%"></button>
     </div>
   </div>
 </main>
@@ -669,7 +680,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const winObs = new ResizeObserver(placeWin);
   // The smaller window on the right opens the flower wallpaper
   const win2 = document.getElementById('window2');
-  win2.addEventListener('click', () => { location.hash = 'pattern'; });
+  win2.addEventListener('click', () => { location.hash = 'lady'; });
   const placeWin2 = () => {
     const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
     const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
@@ -677,6 +688,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     win2.style.width = (25 * k) + 'px'; win2.style.height = (30 * k) + 'px';
   };
   document.getElementById('patternbtn').addEventListener('click', () => { location.hash = 'cottage'; });
+  // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
+  document.getElementById('ladybtn').addEventListener('click', () => { location.hash = 'pattern'; });
+  document.getElementById('ladyaround').addEventListener('click', () => { location.hash = 'cottage'; });
   const win2Obs = new ResizeObserver(placeWin2);
   win2Obs.observe(pic);
   winObs.observe(pic);
@@ -697,8 +711,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('lady').hidden = v !== '#lady';
     document.getElementById('herroom').hidden = v !== '#herroom';
     document.getElementById('reading').hidden = v !== '#reading';
     document.getElementById('bluebells').hidden = v !== '#bluebells';
