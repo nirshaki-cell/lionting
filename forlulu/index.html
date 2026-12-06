@@ -134,6 +134,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
+.mousebtn{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:40%}
+.mousebtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#bagpuss{position:fixed;inset:0;padding:0;cursor:pointer;background:#fff}
+#bagpuss img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100svh * 1.5));height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #irish{position:fixed;inset:0;padding:0;background:#3a3530}
 #irishstool{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:8px}
 #irishstool:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -492,10 +496,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <button id="irishstool" type="button" aria-label="The white stool: back to the hall"></button>
 </main>
 
+<main class="stage" id="bagpuss" hidden>
+  <img src="bagpuss.jpg" draggable="false" alt="A large saggy cloth cat with pink and cream stripes lying on a dark cushion beside a toy train, in an old faded photograph" width="1200" height="800">
+</main>
+
 <main class="stage" id="mouse" hidden>
   <div class="frame mouseframe">
     <div class="pic">
       <img src="mouse.jpg" alt="A carved church mouse holding a knotted bell rope in front of a small arched wooden door" width="385" height="507">
+      <button class="mousebtn" type="button" aria-label="The lock on the door" style="left:74%;top:47.3%;width:10.4%;height:8.9%"></button>
+      <button class="mousebtn" type="button" aria-label="The key" style="left:56.6%;top:55.2%;width:20.8%;height:23.7%"></button>
     </div>
   </div>
 </main>
@@ -838,6 +848,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   document.getElementById('bbflowers').addEventListener('click', () => { location.hash = 'iris'; });
   document.getElementById('iris').addEventListener('click', () => { location.hash = 'bluebells'; });
   document.getElementById('mouse').addEventListener('click', () => { location.hash = 'cottage'; });
+  // The lock or the key on the mouse's door leads through to the cat; pressing the cat goes back to the mouse
+  document.querySelectorAll('.mousebtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); location.hash = 'bagpuss'; }));
+  document.getElementById('bagpuss').addEventListener('click', () => { location.hash = 'mouse'; });
   document.getElementById('meadow').addEventListener('click', () => { location.hash = 'cottage'; });
   document.getElementById('finch').addEventListener('click', () => { location.hash = 'cottage'; });
   const woods = document.getElementById('woods');
@@ -896,7 +909,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -918,6 +931,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('clouds').hidden = v !== '#clouds';
     document.getElementById('couple').hidden = v !== '#couple';
     document.getElementById('irish').hidden = v !== '#irish';
+    document.getElementById('bagpuss').hidden = v !== '#bagpuss';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
