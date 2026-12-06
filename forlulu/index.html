@@ -77,7 +77,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .bird2.on{opacity:1}
 .frame.birdframe{width:min(95vw,calc(95svh * 3 / 4));height:auto;aspect-ratio:3/4}
 .frame.bbframe{width:min(95vw,918px,calc(95svh * 612 / 388));height:auto;aspect-ratio:612/388}
-.readpanel{display:block;height:min(95svh,calc(95vw * 860 / 600));width:auto;max-width:95vw;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.readpanel{display:block;height:min(95svh,calc(95vw * 860 / 900));width:auto;max-width:95vw;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -257,44 +257,38 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="reading" hidden>
-  <svg class="readpanel" viewBox="0 0 600 860" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An Art Nouveau panel with an arched alcove holding the book I am reading: Introduction to Philosophy, Thinking and Poetizing, by Martin Heidegger">
+  <svg class="readpanel" viewBox="0 0 900 860" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An Art Nouveau panel with an arched alcove holding the book I am reading: Introduction to Philosophy, Thinking and Poetizing, by Martin Heidegger">
     <defs>
-      <radialGradient id="rdglow" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fbf5e6"/><stop offset="1" stop-color="#efe3c6"/></radialGradient>
-      <linearGradient id="rdniche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcbc"/><stop offset="1" stop-color="#dfcfa9"/></linearGradient>
-      <filter id="rdshadow" x="-20%" y="-10%" width="140%" height="125%"><feDropShadow dx="6" dy="8" stdDeviation="7" flood-color="#3a2a10" flood-opacity=".45"/></filter>
-      <linearGradient id="rdspine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".06" stop-color="#fff" stop-opacity=".18"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
-      <radialGradient id="rdlight" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff8e4" stop-opacity=".85"/><stop offset="1" stop-color="#fff8e4" stop-opacity="0"/></radialGradient>
-      <clipPath id="rdclip"><path d="M170 690 V 330 A 130 130 0 0 1 430 330 V 690 Z"/></clipPath>
+      <radialGradient id="rdglow" cx=".5" cy=".45" r=".65"><stop offset="0" stop-color="#fbf5e6"/><stop offset="1" stop-color="#efe3c6"/></radialGradient>
+      <linearGradient id="rdniche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcbc"/><stop offset="1" stop-color="#dccba3"/></linearGradient>
+      <filter id="rdshadow" x="-20%" y="-10%" width="140%" height="125%"><feDropShadow dx="8" dy="10" stdDeviation="9" flood-color="#3a2a10" flood-opacity=".45"/></filter>
+      <linearGradient id="rdspine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".05" stop-color="#fff" stop-opacity=".18"/><stop offset=".1" stop-color="#000" stop-opacity="0"/><stop offset=".92" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+      <radialGradient id="rdlight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8e4" stop-opacity=".9"/><stop offset="1" stop-color="#fff8e4" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect x="6" y="6" width="588" height="848" rx="4" fill="url(#rdglow)" stroke="#c8a55a" stroke-width="3"/>
-    <rect x="22" y="22" width="556" height="816" rx="2" fill="none" stroke="#f3d9b5" stroke-width="10"/>
-    <rect x="32" y="32" width="536" height="796" fill="none" stroke="#7d8c3a" stroke-width="1.2"/>
+    <rect x="6" y="6" width="888" height="848" rx="4" fill="url(#rdglow)" stroke="#c8a55a" stroke-width="3"/>
+    <rect x="22" y="22" width="856" height="816" rx="2" fill="none" stroke="#f3d9b5" stroke-width="10"/>
+    <rect x="32" y="32" width="836" height="796" fill="none" stroke="#7d8c3a" stroke-width="1.2"/>
     <use href="#corner" transform="translate(14 14) scale(.62)"/>
-    <use href="#corner" transform="translate(586 14) scale(-.62 .62)"/>
+    <use href="#corner" transform="translate(886 14) scale(-.62 .62)"/>
     <use href="#corner" transform="translate(14 846) scale(.62 -.62)"/>
-    <use href="#corner" transform="translate(586 846) scale(-.62 -.62)"/>
+    <use href="#corner" transform="translate(886 846) scale(-.62 -.62)"/>
     <use href="#leaves" transform="translate(14 14) scale(.62)"/>
-    <use href="#leaves" transform="translate(586 14) scale(-.62 .62)"/>
+    <use href="#leaves" transform="translate(886 14) scale(-.62 .62)"/>
     <use href="#leaves" transform="translate(14 846) scale(.62 -.62)"/>
-    <use href="#leaves" transform="translate(586 846) scale(-.62 -.62)"/>
-    <g id="rdhalo"></g>
-    <path d="M200 130 C 240 130, 262 120, 300 126 C 338 120, 360 130, 400 130" fill="none" stroke="#c8a55a" stroke-width="1.3"/>
-    <path d="M300 126 C 295 120, 296 114, 300 110 C 304 114, 305 120, 300 126 Z" fill="#c98f86"/>
-    <path d="M170 690 V 330 A 130 130 0 0 1 430 330 V 690 Z" fill="url(#rdniche)"/>
-    <g clip-path="url(#rdclip)"><path d="M170 340 A 130 130 0 0 1 430 340" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="18"/></g>
-    <ellipse cx="300" cy="520" rx="120" ry="190" fill="url(#rdlight)"/>
+    <use href="#leaves" transform="translate(886 846) scale(-.62 -.62)"/>
+    <path id="rdarch" d="M178 782 V 176 A 272 136 0 0 1 722 176 V 782 Z" fill="#e6d8b6"/>
+    <ellipse cx="450" cy="430" rx="250" ry="330" fill="url(#rdlight)"/>
+    <path d="M178 782 V 176 A 272 136 0 0 1 722 176 V 782" fill="none" stroke="#c8a55a" stroke-width="6"/>
+    <path d="M192 782 V 178 A 258 124 0 0 1 708 178 V 782" fill="none" stroke="#7d8c3a" stroke-width="1.3"/>
     <g filter="url(#rdshadow)">
-      <image href="book.jpg" x="194" y="356" width="212" height="331" preserveAspectRatio="none"/>
-      <rect x="194" y="356" width="212" height="331" fill="url(#rdspine)"/>
-      <rect x="194.5" y="356.5" width="211" height="330" fill="none" stroke="#000" stroke-opacity=".18"/>
+      <image href="book.jpg" x="229" y="86" width="442" height="690" preserveAspectRatio="none"/>
+      <rect x="229" y="86" width="442" height="690" fill="url(#rdspine)"/>
+      <rect x="229.5" y="86.5" width="441" height="689" fill="none" stroke="#000" stroke-opacity=".18"/>
     </g>
-    <path d="M170 690 V 330 A 130 130 0 0 1 430 330 V 690 Z" fill="none" stroke="#c8a55a" stroke-width="5"/>
-    <path d="M182 690 V 332 A 118 118 0 0 1 418 332 V 690" fill="none" stroke="#7d8c3a" stroke-width="1.2"/>
-    <rect x="150" y="690" width="300" height="16" rx="3" fill="#c8a55a"/>
-    <rect x="140" y="706" width="320" height="10" rx="3" fill="#a8873f"/>
+    <path d="M450 40 C 444 32, 445 24, 450 18 C 455 24, 456 32, 450 40 Z" fill="#c98f86" stroke="#c8a55a" stroke-width=".8"/>
+    <rect x="160" y="776" width="580" height="16" rx="3" fill="#c8a55a"/>
+    <rect x="148" y="792" width="604" height="10" rx="3" fill="#a8873f"/>
     <g id="rdstems"></g>
-    <path d="M220 770 C 260 770, 276 758, 300 764 C 324 758, 340 770, 380 770" fill="none" stroke="#c8a55a" stroke-width="1.3"/>
-    <path d="M300 764 c -10 -6, -10 -16, -4 -22 c 4 6, 6 14, 4 22 z M300 764 c 10 -6, 10 -16, 4 -22 c -4 6, -6 14, -4 22 z" fill="#c98f86"/>
   </svg>
 </main>
 
@@ -1482,27 +1476,21 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 
 <script>
 {
-  // Currently reading: a faint halo of rays above the alcove and two lily stems either side
-  const halo = document.getElementById('rdhalo'), stems = document.getElementById('rdstems');
-  let h = '';
-  for (let i = 0; i <= 24; i++) {
-    const a = Math.PI + i / 24 * Math.PI, r1 = 142, r2 = i % 2 ? 160 : 172;
-    h += `<line x1="${(300 + Math.cos(a) * r1).toFixed(1)}" y1="${(330 + Math.sin(a) * r1).toFixed(1)}" x2="${(300 + Math.cos(a) * r2).toFixed(1)}" y2="${(330 + Math.sin(a) * r2).toFixed(1)}" stroke="#c8a55a" stroke-width="${i % 2 ? .8 : 1.4}" opacity=".7"/>`;
-  }
-  h += '<path d="M118 330 A 182 182 0 0 1 482 330" fill="none" stroke="#c8a55a" stroke-width="1" opacity=".6"/>';
-  halo.innerHTML = h;
+  // Reading page: slender lily stems in the side margins either side of the book
+  const stems = document.getElementById('rdstems');
   const lily = (x, y, r) => {
     let g = '';
-    [-58, -28, 0, 28, 58].forEach((a, i) => { const l = i === 2 ? 30 : 26; g += `<path d="M0 0 C -5 ${-l * .35}, -4 ${-l * .8}, 0 ${-l} C 4 ${-l * .8}, 5 ${-l * .35}, 0 0 Z" transform="rotate(${a})" fill="#fbf5e6" stroke="#c8a55a" stroke-width="1"/>`; });
+    [-58, -28, 0, 28, 58].forEach((a, i) => { const l = i === 2 ? 32 : 27; g += `<path d="M0 0 C -5 ${-l * .35}, -4 ${-l * .8}, 0 ${-l} C 4 ${-l * .8}, 5 ${-l * .35}, 0 0 Z" transform="rotate(${a})" fill="#fbf5e6" stroke="#c8a55a" stroke-width="1"/>`; });
     return `<g transform="translate(${x} ${y}) rotate(${r})">${g}<circle r="2.5" fill="#c98f86"/></g>`;
   };
   const leaf = (x, y, r, s) => `<path d="M0 0 C 8 -6, 26 -8, 38 -1 C 26 3, 9 4, 0 0 Z" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${s > .9 ? '#b9c4d6' : '#8f9e5a'}" stroke="#7d8c3a" stroke-width=".7"/>`;
   let g = '';
-  [[1, 120], [-1, 480]].forEach(([d, x]) => {
-    g += `<path d="M${x} 690 C ${x - d * 14} 600, ${x + d * 16} 520, ${x - d * 6} 420 S ${x + d * 4} 330, ${x - d * 2} 300" fill="none" stroke="#c8a55a" stroke-width="2" stroke-linecap="round"/>`;
-    g += leaf(x, 640, d > 0 ? -40 : 220, 1) + leaf(x - d * 6, 560, d > 0 ? 210 : -30, .8) + leaf(x + d * 4, 480, d > 0 ? -35 : 215, 1) + leaf(x - d * 4, 400, d > 0 ? 205 : -25, .8);
-    g += lily(x - d * 2, 300, d * -6);
-    g += `<path d="M0 0 C -5 -8, -4 -20, 0 -26 C 4 -20, 5 -8, 0 0 Z" transform="translate(${x + d * 2} 360) rotate(${d * 38})" fill="#c98f86" stroke="#c8a55a" stroke-width=".8"/>`;
+  [[1, 104], [-1, 796]].forEach(([d, x]) => {
+    g += `<path d="M${x} 790 C ${x - d * 16} 680, ${x + d * 18} 580, ${x - d * 8} 460 S ${x + d * 6} 320, ${x - d * 2} 250" fill="none" stroke="#c8a55a" stroke-width="2" stroke-linecap="round"/>`;
+    g += leaf(x, 720, d > 0 ? -40 : 220, 1) + leaf(x - d * 8, 630, d > 0 ? 210 : -30, .8) + leaf(x + d * 6, 540, d > 0 ? -35 : 215, 1) + leaf(x - d * 6, 450, d > 0 ? 205 : -25, .8) + leaf(x + d * 2, 360, d > 0 ? -38 : 218, .9);
+    g += `<circle cx="${x - d * 2}" cy="250" r="44" fill="none" stroke="#c8a55a" stroke-width=".7" opacity=".55"/>`;
+    g += lily(x - d * 2, 250, d * -6);
+    g += `<path d="M0 0 C -5 -8, -4 -20, 0 -26 C 4 -20, 5 -8, 0 0 Z" transform="translate(${x + d * 3} 320) rotate(${d * 38})" fill="#c98f86" stroke="#c8a55a" stroke-width=".8"/>`;
   });
   stems.innerHTML = g;
 }
