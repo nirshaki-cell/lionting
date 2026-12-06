@@ -131,7 +131,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #robinbranch:focus-visible path{stroke:#fff6}
 #hero{cursor:pointer}
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
-.frame.irisframe{width:min(95vw,calc(95svh * 400 / 414),620px);height:auto;aspect-ratio:400/414}
+#iris{position:fixed;inset:0;padding:0;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
 .hallbtn{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3;border-radius:40% 40% 2px 2px}
 .hallbtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -417,13 +417,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   </div>
 </main>
 
-<main class="stage" id="iris" hidden>
-  <div class="frame irisframe">
-    <div class="pic">
-      <img src="iris.jpg" alt="A frieze of cream irises and brown bulrushes with tall green leaves on deep indigo, above a band of coral and black arches" width="400" height="414">
-    </div>
-  </div>
-</main>
+<main class="stage" id="iris" hidden role="img" aria-label="A wallpaper of cream irises and brown bulrushes with tall green leaves on deep indigo, above a band of coral and black arches, repeating across the whole page"></main>
 
 <main class="stage" id="hall" hidden>
   <svg class="hallbg" id="hallbg" aria-hidden="true"></svg>
