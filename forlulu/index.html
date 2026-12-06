@@ -6,7 +6,7 @@
 <title>For Lulu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Federo&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Federo&family=Pinyon+Script&family=Smythe&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed and tender
    IDEA a Mucha-style decorative panel: an arched picture set in a gilded frame before a halo
@@ -134,6 +134,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
+#welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
+#welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#welcome h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(34px,min(15vmin,12vw),200px)/1 "Smythe",Georgia,serif;letter-spacing:.05em;color:#a9cbb0;-webkit-text-stroke:.045em #1a2a1e;paint-order:stroke fill;pointer-events:none}
 #beetles{position:fixed;inset:0;padding:0;cursor:pointer;background:#6e9c5a url(beetles.jpg) center / 600px auto repeat}
 .mgrass{position:absolute;left:10px;right:10px;bottom:10px;height:calc((100% - 20px) * .47);padding:0;border:0;background:transparent;cursor:pointer;z-index:1}
 .mousebtn{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:40%}
@@ -509,6 +512,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <img src="bagpuss.jpg" draggable="false" alt="A large saggy cloth cat with pink and cream stripes lying on a dark cushion beside a toy train, in an old faded photograph" width="1200" height="800">
 </main>
 
+<main class="stage" id="welcome" hidden>
+  <img src="welcome.jpg" draggable="false" alt="An Art Nouveau frame of cream irises and sage-green stems" width="1461" height="807">
+  <h1>For Lulu</h1>
+</main>
+
 <main class="stage" id="beetles" hidden role="img" aria-label="Cream Art Nouveau beetles with leafy flourishes, repeated in rows across a soft green page"></main>
 
 <main class="stage" id="mouse" hidden>
@@ -808,6 +816,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   // pressing the beetles goes back to wherever she came from
   let beetlesFrom = '#cottage';
   window.addEventListener('hashchange', e => { if (location.hash === '#beetles') { const h = new URL(e.oldURL).hash; if (h && h !== '#beetles') beetlesFrom = h; } });
+  // The front page: pressing anywhere opens the cottage
+  document.getElementById('welcome').addEventListener('click', () => { location.hash = 'cottage'; });
   const toBeetles = e => { e.stopPropagation(); location.hash = 'beetles'; };
   document.querySelectorAll('.lawn, .mgrass').forEach(b => b.addEventListener('click', toBeetles));
   const vgrass = document.getElementById('vgrass');
@@ -932,7 +942,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -956,6 +966,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('irish').hidden = v !== '#irish';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
     document.getElementById('beetles').hidden = v !== '#beetles';
+    document.getElementById('welcome').hidden = v !== '';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
