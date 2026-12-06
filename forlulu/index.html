@@ -608,7 +608,18 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const hornObs = new ResizeObserver(placeHorn);
   // The painting on the hall wall opens the bird of paradise
   const painting = document.getElementById('painting');
-  painting.addEventListener('click', () => { location.hash = 'bird'; });
+  // Each visit shows the other bird from last time
+  let birdTurn = 0;
+  try { birdTurn = Number(localStorage.getItem('birdTurn')) || 0; } catch (e) {}
+  painting.addEventListener('click', () => {
+    const b2 = document.getElementById('bird2');
+    birdTurn = 1 - birdTurn;
+    try { localStorage.setItem('birdTurn', String(birdTurn)); } catch (e) {}
+    b2.style.transition = 'none';
+    b2.classList.toggle('on', birdTurn === 1);
+    void b2.offsetWidth; b2.style.transition = '';
+    location.hash = 'bird';
+  });
   const placePainting = () => {
     const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
     const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
