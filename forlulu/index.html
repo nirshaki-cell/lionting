@@ -135,7 +135,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
 #stars{position:fixed;inset:0;padding:0;cursor:pointer;background:#0e1636}
-#stars::before{content:"";position:absolute;inset:clamp(28px,4.5vmin,44px);background:#212127 url(stars.jpg) center / 330px auto repeat;border:3px solid var(--gold);outline:1px solid #000a;box-shadow:0 0 0 4px #6d5a24,0 0 18px 6px #0008}
+#stars .sky{position:absolute;overflow:hidden;inset:clamp(28px,4.5vmin,44px);background:#212127 url(stars.jpg) center / 330px auto repeat;border:3px solid var(--gold);outline:1px solid #000a;box-shadow:0 0 0 4px #6d5a24,0 0 18px 6px #0008}
+#stars .glint{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff8e0 0 6%,#ffe6a8aa 14%,#f3c46a33 38%,transparent 66%);opacity:0;transform:scale(.6);animation:twinkle var(--d) ease-in-out var(--w) infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--o);transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#stars .glint{animation:none}}
 #meadow{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat}
 #meadow .meadowbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(75vw,calc(75svh * 4 / 3));height:auto;aspect-ratio:4/3;box-sizing:content-box;padding:10px;border-radius:4px;background:linear-gradient(160deg,var(--gold2),var(--gold) 40%,#8a6a2c 70%,var(--gold2));box-shadow:0 0 0 1px #000a,0 24px 60px -20px #000c}
 #finch{position:fixed;inset:0;padding:0;cursor:pointer;background:#1f3a1c url(vn_birds.jpg) center / auto 300px repeat}
@@ -448,7 +451,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   <div class="mborder" id="mborder"></div>
 </main>
 
-<main class="stage" id="stars" hidden role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"></main>
+<main class="stage" id="stars" hidden role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"><div class="sky" id="starsky" aria-hidden="true"></div></main>
 
 <main class="stage" id="mouse" hidden>
   <div class="frame mouseframe">
@@ -804,6 +807,27 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   sky.addEventListener('click', () => { location.hash = 'stars'; });
   sky.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'stars'; } });
   document.getElementById('stars').addEventListener('click', () => { location.hash = 'view'; });
+  // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
+  const starsky = document.getElementById('starsky');
+  let lastW = 0, lastH = 0;
+  const sparkle = () => {
+    const W = starsky.clientWidth, H = starsky.clientHeight;
+    if (!W || !H || (W === lastW && H === lastH)) return;
+    lastW = W; lastH = H;
+    starsky.textContent = '';
+    const tw = 330, th = 314;                       // one repeat of the stars picture as shown
+    const x0 = ((W - tw) / 2) % tw - tw, y0 = ((H - th) / 2) % th - th;
+    for (let y = y0 + 39; y < H + 40; y += 78.5) for (let x = x0 + 41.25; x < W + 40; x += 82.5) {
+      if (x < -20 || y < -20 || Math.random() > .35) continue;
+      const g = document.createElement('i'); g.className = 'glint';
+      g.style.left = x + 'px'; g.style.top = y + 'px';
+      g.style.setProperty('--d', (3 + Math.random() * 4).toFixed(2) + 's');
+      g.style.setProperty('--w', (-Math.random() * 7).toFixed(2) + 's');
+      g.style.setProperty('--o', (.35 + Math.random() * .35).toFixed(2));
+      starsky.append(g);
+    }
+  };
+  new ResizeObserver(sparkle).observe(starsky);
   const tree = document.getElementById('tree');
   tree.addEventListener('click', () => { location.hash = 'cottage'; });
   tree.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
