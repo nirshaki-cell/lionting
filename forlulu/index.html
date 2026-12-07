@@ -468,13 +468,13 @@ body.on-info #logo{display:none}
 #bedroom .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bedroom .pic img{object-position:50% 58%}
 @media (max-aspect-ratio:1/1){#bedroom .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
-#evening{background:#e9efe6!important;overflow:hidden;cursor:pointer}
-#evening > *:not(.dreambg){position:relative;z-index:1}
-#evening .frame{height:95svh!important;width:auto!important;aspect-ratio:1/1;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
-#evening .frame::before,#evening .frame::after{display:none!important}
-#evening .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#evening .pic img{object-fit:contain!important}
-@media (max-aspect-ratio:1/1){#evening .frame{width:95vw!important;height:auto!important}}
+#evening,#astral{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#evening > *:not(.dreambg),#astral > *:not(.dreambg){position:relative;z-index:1}
+#evening .frame,#astral .frame{height:95svh!important;width:auto!important;aspect-ratio:1/1;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#evening .frame::before,#evening .frame::after,#astral .frame::before,#astral .frame::after{display:none!important}
+#evening .pic,#astral .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#evening .pic img,#astral .pic img{object-fit:contain!important}
+@media (max-aspect-ratio:1/1){#evening .frame,#astral .frame{width:95vw!important;height:auto!important}}
 #hall .frame.tall{height:94vh;width:auto;aspect-ratio:400/533}
 @media(max-width:760px){.vncol{display:none}#hall .frame.tall{height:auto;width:min(92vw,calc(78vh * 400 / 533))}}
 #music{background:#c6dff0;position:fixed;inset:0;overflow:auto;cursor:pointer}
@@ -738,6 +738,14 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="astral" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="astral.jpg" draggable="false" alt="The record sleeve of Astral Weeks by Van Morrison: a dreamy round photograph of a young man with long hair, overlaid with sunlit leaves, set in bright green on black" width="1027" height="1023">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="evening" hidden>
   <div class="frame">
     <div class="pic">
@@ -950,7 +958,7 @@ body.on-info #logo{display:none}
         <button class="hallbtn" id="sidedoor" type="button" aria-label="The door on the right"></button>
       </div>
     </div>
-    <div class="vncol r"><button class="hallbird" id="hallbird" type="button" aria-label="The bird at the top right: a record"></button></div>
+    <div class="vncol r"><button class="hallbird" id="hallbird" type="button" aria-label="The bird at the top right: a record"></button><button class="hallbird" id="hallbird2" type="button" aria-label="The lower bird on the right: a record" style="left:54%;top:57%;width:40%;height:33%"></button></div>
   </div>
   <div class="vnfrieze bottom" aria-hidden="true"></div>
 </main>
@@ -1330,6 +1338,8 @@ body.on-info #logo{display:none}
   document.getElementById('rocket').addEventListener('click', () => { location.hash = 'galaxy'; });
   document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
   document.getElementById('evening').addEventListener('click', () => { location.hash = 'hall'; });
+  document.getElementById('hallbird2').addEventListener('click', e => { e.stopPropagation(); location.hash = 'astral'; });
+  document.getElementById('astral').addEventListener('click', () => { location.hash = 'hall'; });
   // keep the nebula pressable wherever the picture is trimmed
   const nebula = document.getElementById('nebula'), gpic = nebula.parentElement;
   const placeNebula = () => {
@@ -1390,7 +1400,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1421,6 +1431,7 @@ body.on-info #logo{display:none}
     document.getElementById('donegal').hidden = v !== '#donegal';
     document.getElementById('rocket').hidden = v !== '#rocket';
     document.getElementById('evening').hidden = v !== '#evening';
+    document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
     document.getElementById('candle').hidden = v !== '#candle';
@@ -2743,7 +2754,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
