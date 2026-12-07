@@ -328,6 +328,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
           <button class="door" id="roof" type="button" aria-label="The thatched roof"></button>
           <button class="door" id="canopy" type="button" aria-label="The birch tree's branches" tabindex="-1"></button>
           <button class="door" id="righttrees" type="button" aria-label="The trees on the right"></button>
+          <button class="door" id="cottsky" type="button" aria-label="The open sky: back to the front page"></button>
           <button class="door" id="window" type="button" aria-label="Look through the window"></button>
           <button class="door" id="window2" type="button" aria-label="Look through the small window"></button>
         </div>
@@ -817,6 +818,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   document.getElementById('roof').addEventListener('click', () => { location.hash = 'mouse'; });
   document.getElementById('behind').addEventListener('click', () => { location.hash = 'meadow'; });
   document.getElementById('righttrees').addEventListener('click', () => { location.hash = 'finch'; });
+  // The open sky in the top right goes back to the very front page
+  document.getElementById('cottsky').addEventListener('click', () => { location.hash = ''; });
   // Every patch of grass (cottage lawn, the meadow below the hills, the garden) leads to the beetles;
   // pressing the beetles goes back to wherever she came from
   let beetlesFrom = '#cottage';
@@ -844,6 +847,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     put(document.getElementById('roof'), 205, 196, 488, 240);
     put(document.getElementById('behind'), 0, 175, 172, 345);
     put(document.getElementById('righttrees'), 548, 140, 728, 352);
+    put(document.getElementById('cottsky'), 600, 0, 728, 145);
     const lawns = document.querySelectorAll('.lawn');
     put(lawns[0], 0, 468, 728, 546); put(lawns[1], 165, 415, 728, 468); put(lawns[2], 548, 352, 728, 415);
   };
