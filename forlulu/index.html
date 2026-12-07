@@ -136,7 +136,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #mouse{cursor:pointer}
 #welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
 #welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
-#welcome h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(34px,min(15vmin,12vw),200px)/1 "Smythe",Georgia,serif;letter-spacing:.05em;color:#a9cbb0;-webkit-text-stroke:.045em #1a2a1e;paint-order:stroke fill;pointer-events:none}
+#intro{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
+#intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#introbox{position:absolute;left:27%;right:27%;top:15%;bottom:15%;display:flex;flex-direction:column;cursor:auto}
+#introtext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#1f3326;overflow:auto}
+#introtext::placeholder{color:#7f9a86;font-style:italic}
+#introtext[readonly]{cursor:pointer}
+#introst{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
+#welcome h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(34px,min(15vmin,12vw),200px)/1 "Smythe",Georgia,serif;letter-spacing:.05em;color:#a9cbb0;-webkit-text-stroke:.045em #1a2a1e;paint-order:stroke fill;cursor:pointer}
+#welcome h1:focus-visible{outline:2px solid #1a2a1e;outline-offset:.15em}
 #beetles{position:fixed;inset:0;padding:0;cursor:pointer;background:#6e9c5a url(beetles.jpg) center / 600px auto repeat}
 .mgrass{position:absolute;left:10px;right:10px;bottom:10px;height:calc((100% - 20px) * .47);padding:0;border:0;background:transparent;cursor:pointer;z-index:1}
 .mousebtn{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:40%}
@@ -514,7 +522,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 
 <main class="stage" id="welcome" hidden>
   <img src="welcome.jpg" draggable="false" alt="An Art Nouveau frame of cream irises and sage-green stems" width="1461" height="807">
-  <h1>For Lulu</h1>
+  <h1 id="forlulu" role="link" tabindex="0">For Lulu</h1>
+</main>
+
+<main class="stage" id="intro" hidden>
+  <img src="welcome.jpg" draggable="false" alt="" width="1461" height="807">
+  <div id="introbox">
+    <textarea id="introtext" readonly aria-label="Introduction"></textarea>
+    <p id="introst" role="status"></p>
+  </div>
 </main>
 
 <main class="stage" id="beetles" hidden role="img" aria-label="Cream Art Nouveau beetles with leafy flourishes, repeated in rows across a soft green page"></main>
@@ -818,6 +834,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   window.addEventListener('hashchange', e => { if (location.hash === '#beetles') { const h = new URL(e.oldURL).hash; if (h && h !== '#beetles') beetlesFrom = h; } });
   // The front page: pressing anywhere opens the cottage
   document.getElementById('welcome').addEventListener('click', () => { location.hash = 'cottage'; });
+  // Pressing the words "For Lulu" opens the introduction instead
+  const forlulu = document.getElementById('forlulu');
+  forlulu.addEventListener('click', e => { e.stopPropagation(); location.hash = 'intro'; });
+  forlulu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'intro'; } });
   const toBeetles = e => { e.stopPropagation(); location.hash = 'beetles'; };
   document.querySelectorAll('.lawn, .mgrass').forEach(b => b.addEventListener('click', toBeetles));
   const vgrass = document.getElementById('vgrass');
@@ -942,7 +962,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#intro', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -967,6 +987,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
     document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('welcome').hidden = v !== '';
+    document.getElementById('intro').hidden = v !== '#intro';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
     document.getElementById('front').hidden = v !== '#front';
@@ -2018,6 +2039,41 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     }, () => {});
   };
   const check = () => { if (['#herroom', '#meadow', '#stars'].includes(location.hash)) start(); };
+  window.addEventListener('hashchange', check); check();
+}
+</script>
+<script>
+{
+  // The introduction: only the owner can type; it saves as they write. Pressing the frame goes back to the front page.
+  const BAKED_INTRO = '';
+  const sec = document.getElementById('intro'), ta = document.getElementById('introtext'), st = document.getElementById('introst');
+  sec.addEventListener('click', e => { if (!document.getElementById('introbox').contains(e.target) || ta.readOnly) location.hash = ''; });
+  let started = false, db = null, doc = null, owner = false, timer = null, last = null;
+  const save = async () => {
+    if (!owner || !doc || ta.value === last) return;
+    const v = ta.value;
+    try { await doc.set({ text: v, updatedAt: new Date().toISOString() }); last = v; st.textContent = 'Saved.'; }
+    catch (e) { st.textContent = 'Couldn’t save just now. Keep typing and it will try again.'; }
+  };
+  ta.addEventListener('input', () => { if (!owner) return; st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, 1200); });
+  ta.addEventListener('blur', () => { if (owner) { clearTimeout(timer); save(); } });
+  const start = async () => {
+    if (started) return; started = true;
+    const use = n => { try { return window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
+    db = await use('db');
+    const user = await use('user');
+    owner = user ? ((await user.isOwner()) ?? false) : false;
+    if (!db) { ta.value = BAKED_INTRO; return; }
+    doc = db.doc('myletter/intro');
+    if (owner) { ta.readOnly = false; ta.placeholder = 'Write the introduction here…'; st.textContent = 'Only you can type here. It saves as you write.'; }
+    doc.onSnapshot(snap => {
+      const d = snap.exists ? (snap.data() || {}) : {};
+      const v = typeof d.text === 'string' ? d.text : '';
+      last = v;
+      if (document.activeElement !== ta) ta.value = v;
+    }, () => {});
+  };
+  const check = () => { if (location.hash === '#intro') start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
