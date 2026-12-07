@@ -818,7 +818,7 @@ body.on-info #logo{display:none}
     <div class="pic">
       <img src="galaxy.jpg" draggable="false" alt="A great spiral galaxy tilted across a black sky full of coloured stars, with a glowing red and orange nebula below it" width="1024" height="1024">
       <button class="door" id="nebula" type="button" aria-label="The glowing nebula: back to the hills" style="border-radius:40%"></button>
-      <button class="door" id="brightstar" type="button" aria-label="The bright star above the galaxy" style="border-radius:50%"></button>
+      <button class="door" id="brightstar" type="button" aria-label="The bright red star far above the galaxy" style="border-radius:50%"></button>
     </div>
   </div>
 </main>
@@ -1288,7 +1288,7 @@ body.on-info #logo{display:none}
     nebula.style.width = (290 * k) + 'px'; nebula.style.height = (330 * k) + 'px';
     const bs = document.getElementById('brightstar');
     const d = Math.max(70 * k, 44);
-    bs.style.left = (ox + 363 * k - d / 2) + 'px'; bs.style.top = (oy + 408 * k - d / 2) + 'px';
+    bs.style.left = (ox + 200 * k - d / 2) + 'px'; bs.style.top = (oy + 255 * k - d / 2) + 'px';
     bs.style.width = d + 'px'; bs.style.height = d + 'px';
   };
   new ResizeObserver(placeNebula).observe(gpic);
