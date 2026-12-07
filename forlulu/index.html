@@ -53,6 +53,19 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .moresheets:empty{display:none}
 .readletter{gap:24px}
 #pagectl[hidden]{display:none}
+.letterpair{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:start;gap:clamp(16px,2.5vw,40px);width:100%}
+.letterpair.solo{grid-template-columns:auto}
+.handwritten{display:grid;justify-items:center;gap:18px;width:min(42vw,560px)}
+.handwritten[hidden]{display:none}
+.hwfig{position:relative;margin:0;width:100%}
+.hwfig img{display:block;width:100%;height:auto;max-height:88svh;object-fit:contain;background:#f4efe4;box-shadow:0 24px 60px -20px #000c;cursor:zoom-in}
+.hwfig .sheetdel{position:static;display:block;margin:6px auto 0;color:#f3e3c2}
+.hwctl{display:grid;justify-items:center;gap:2px}
+.hwctl[hidden]{display:none}
+.hwbig{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0b1410ee;cursor:zoom-out;padding:2vmin}
+.hwbig[hidden]{display:none}
+.hwbig img{max-width:96vw;max-height:96svh;object-fit:contain;box-shadow:0 20px 60px #000}
+@media (max-width:900px){.letterpair{grid-template-columns:auto;justify-items:center}.handwritten{width:min(95vw,640px)}}
 .sheetdel{position:absolute;right:3%;bottom:1.2%;z-index:3;background:none;border:0;cursor:pointer;font:italic 14px "Cormorant",Georgia,serif;color:#9c3b2e;text-decoration:underline;padding:4px}
 #page.big{align-content:start;padding-top:2.5svh;padding-bottom:6svh}
 #page.big .paperwrap{height:auto;width:min(95vw,1100px)}
@@ -691,6 +704,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 </main>
 
 <main class="stage" id="page" hidden>
+  <div class="letterpair solo" id="letterpair">
+  <div class="handwritten" id="handwritten" hidden>
+    <div id="hwlist" class="handwritten"></div>
+    <div class="hwctl" id="hwctl" hidden>
+      <button class="photolink" type="button" id="hwadd">add a photo of your letter</button>
+      <input type="file" id="hwfile" accept="image/*" multiple hidden>
+      <p class="status" id="hwstatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
   <div class="readletter">
     <div class="paperwrap">
       <img src="paper.jpg" alt="" width="1554" height="2210">
@@ -704,6 +726,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     </div>
     <p class="status" id="mystatus" role="status" aria-live="polite"></p>
   </div>
+  </div>
+  <div class="hwbig" id="hwbig" hidden><img alt=""></div>
   <button class="zoombtn" id="zoombtn" type="button" aria-label="Enlarge the paper" aria-pressed="false">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path id="zoomplus" d="M10.5 7.5 V13.5 M7.5 10.5 H13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
@@ -1587,6 +1611,68 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   // On GitHub there is no storage, so the latest letter is written into the page itself
   const BAKED_LETTER = ["\nHey lets see if this message gets through...."];
   const first = document.getElementById('mytext'), st = document.getElementById('mystatus');
+  // Photos of the handwritten letter, shown beside the typed one
+  const BAKED_PHOTOS = [];
+  const pair = document.getElementById('letterpair'), hw = document.getElementById('handwritten'), hwlist = document.getElementById('hwlist');
+  const hwctl = document.getElementById('hwctl'), hwfile = document.getElementById('hwfile'), hwst = document.getElementById('hwstatus');
+  const hwbig = document.getElementById('hwbig');
+  let photos = [];
+  const photoSrc = id => /^[A-Za-z0-9_-]{8,64}$/.test(id) ? '/_blob/' + id : id;
+  const renderPhotos = () => {
+    hwlist.innerHTML = '';
+    photos.forEach((id, i) => {
+      const fig = document.createElement('figure'); fig.className = 'hwfig';
+      const im = document.createElement('img'); im.src = photoSrc(id); im.loading = 'lazy';
+      im.alt = 'Your handwritten letter' + (photos.length > 1 ? ', page ' + (i + 1) : '') + ' (press to see it larger)';
+      im.addEventListener('click', () => { hwbig.querySelector('img').src = im.src; hwbig.hidden = false; });
+      fig.append(im);
+      if (owner) {
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'sheetdel'; del.textContent = 'remove this photo';
+        let armed = false;
+        del.addEventListener('click', async () => {
+          if (!armed) { armed = true; del.textContent = 'press again to remove it'; setTimeout(() => { armed = false; del.textContent = 'remove this photo'; }, 4000); return; }
+          photos = photos.filter((_, j) => j !== i); renderPhotos(); await savePhotos();
+          if (/^[A-Za-z0-9_-]{8,64}$/.test(id)) { const a = await useCap('assets'); if (a) a.delete(id).catch(() => {}); }
+        });
+        fig.append(del);
+      }
+      hwlist.append(fig);
+    });
+    hw.hidden = !owner && !photos.length;
+    pair.classList.toggle('solo', hw.hidden);
+  };
+  hwbig.addEventListener('click', () => { hwbig.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hwbig.hidden = true; });
+  const shrinkPhoto = file => new Promise(resolve => {
+    if (file.size < 4e6) return resolve(file);
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 2600, sc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => resolve(b || file), 'image/jpeg', .9);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+  const savePhotos = async () => {
+    if (!owner || !doc) return;
+    try { const pages = pagesNow(); await doc.set({ pages, text: pages.join('\n\n'), photos, updatedAt: new Date().toISOString() }); lastSaved = JSON.stringify(pages); hwst.textContent = 'Saved.'; }
+    catch (e) { hwst.textContent = 'Couldn’t save just now. Try again.'; }
+  };
+  document.getElementById('hwadd').addEventListener('click', () => hwfile.click());
+  hwfile.addEventListener('change', async () => {
+    const files = [...hwfile.files]; hwfile.value = '';
+    if (!files.length) return;
+    const assets = await useCap('assets');
+    if (!assets) { hwst.textContent = 'Photos can’t be added here.'; return; }
+    for (let i = 0; i < files.length; i++) {
+      hwst.textContent = 'Adding photo ' + (i + 1) + ' of ' + files.length + '…';
+      try { const b = await shrinkPhoto(files[i]); const r = await assets.upload(b, b.type ? undefined : { type: 'image/jpeg' }); photos.push(r.id); renderPhotos(); }
+      catch (e) { hwst.textContent = (e && e.code === 'too_large') ? 'That photo is too large. Try a smaller one.' : 'That photo couldn’t be added. Try again.'; return; }
+    }
+    await savePhotos();
+  });
   const more = document.getElementById('moresheets'), ctl = document.getElementById('pagectl');
   let db = null, doc = null, owner = false, started = false, timer = null, lastSaved = '[""]';
   const sheets = () => [first, ...more.querySelectorAll('textarea')];
@@ -1629,7 +1715,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const save = async () => {
     const pages = pagesNow(), key = JSON.stringify(pages);
     if (key === lastSaved || !doc) { st.textContent = owner ? 'Saved.' : ''; return; }
-    try { await doc.set({ pages, text: pages.join('\n\n'), updatedAt: new Date().toISOString() }); lastSaved = key; st.textContent = 'Saved.'; }
+    try { await doc.set({ pages, text: pages.join('\n\n'), photos, updatedAt: new Date().toISOString() }); lastSaved = key; st.textContent = 'Saved.'; }
     catch (e) { st.textContent = 'Couldn’t save just now. Keep this page open and try again.'; }
   };
   const queueSave = (ms = 1200) => { if (!owner) return; st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, ms); };
@@ -1655,15 +1741,17 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     db = await useCap('db');
     const user = await useCap('user');
     owner = user ? ((await user.isOwner()) ?? false) : false;
-    if (!db) { render(BAKED_LETTER); return; }
+    if (!db) { render(BAKED_LETTER); photos = BAKED_PHOTOS.slice(); renderPhotos(); return; }
     doc = db.doc('myletter/current');
     if (owner) {
-      first.readOnly = false; first.placeholder = 'Dear Lulu…'; ctl.hidden = false;
+      first.readOnly = false; first.placeholder = 'Dear Lulu…'; ctl.hidden = false; hwctl.hidden = false; renderPhotos();
       st.textContent = 'Only you can type here. It saves as you write.';
     }
     doc.onSnapshot(snap => {
       const d = snap.exists ? (snap.data() || {}) : {};
       const pages = Array.isArray(d.pages) ? d.pages.map(String) : (d.text ? [String(d.text)] : ['']);
+      photos = Array.isArray(d.photos) ? d.photos.filter(x => typeof x === 'string') : [];
+      renderPhotos();
       lastSaved = JSON.stringify(pages);
       render(pages);
     }, () => {});
