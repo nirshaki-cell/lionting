@@ -19,6 +19,22 @@
 html,body{height:100%}
 body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg) 55%,var(--deep) 100%) fixed;color:var(--cream);font:17px/1.55 "Cormorant",Georgia,serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== one rule for pictures (gold frame) + zones: outdoors deep green, inside green beetles, art & letters in the iris frame ===== */
+/* framed full-screen photos */
+#robin .fullpic,#irish .fullpic,#bagpuss img,#finch .fullpic{position:absolute;inset:clamp(24px,5vmin,48px)!important;top:clamp(24px,5vmin,48px)!important;left:clamp(24px,5vmin,48px)!important;transform:none!important;width:calc(100% - 2 * clamp(24px,5vmin,48px))!important;height:calc(100% - 2 * clamp(24px,5vmin,48px))!important;box-sizing:border-box;padding:10px;border:0!important;outline:0!important;border-radius:4px;background:linear-gradient(160deg,#e6cf8f,#c8a55a 40%,#8a6a2c 70%,#e6cf8f);object-fit:cover!important;box-shadow:0 0 0 1px #000a,0 24px 60px -20px #000c!important}
+#music .ttwrap{width:min(86vw,calc(80svh * 800 / 320))!important;height:auto!important;aspect-ratio:800/320;padding:10px;border-radius:4px;background:linear-gradient(160deg,#e6cf8f,#c8a55a 40%,#8a6a2c 70%,#e6cf8f);box-shadow:0 0 0 1px #000a,0 24px 60px -20px #000c}
+#music .ttwrap img{display:block;background:#c6dff0;mix-blend-mode:normal!important}
+/* outdoors: plain deep green */
+#robin,#finch,#meadow,#dog,#bagpuss,#mouse,#view,#bluebells{background:radial-gradient(ellipse at 50% 40%,#1d3326 0%,#0f1b14 100%)!important}
+/* inside the house: the green beetle wallpaper */
+#inside,#irish,#soup,#music,#herroom,#reading{background:#b8bba8 url(vn_beetles.jpg) center / 150px auto repeat!important}
+#inside .deskbg{display:none}
+/* art and letters: cream paper inside the iris frame */
+#clouds,#etching,#couple{background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat!important}
+#clouds img,#etching img{height:min(64svh,calc(40vw * 1.3))!important;box-shadow:0 0 0 6px #c8a55a,0 0 0 7px #8a6a2c,0 14px 30px -12px #0007}
+#couple .cbox{height:min(64svh,calc(40vw * 666 / 460))!important;box-shadow:0 0 0 6px #c8a55a,0 0 0 7px #8a6a2c,0 14px 30px -12px #0007}
+@media (max-aspect-ratio:1/1){#irish .fullpic{height:calc((100vw - 2 * clamp(24px,5vmin,48px) - 20px) * 800 / 1200 + 20px)!important;top:calc(50% - ((100vw - 2 * clamp(24px,5vmin,48px) - 20px) * 800 / 1200 + 20px) / 2)!important;bottom:auto!important}}
+#robin .fullhit{inset:calc(clamp(24px,5vmin,48px) + 10px);width:calc(100% - 2 * (clamp(24px,5vmin,48px) + 10px));height:calc(100% - 2 * (clamp(24px,5vmin,48px) + 10px))}
 </style>
 </head>
 <body>
@@ -1043,12 +1059,13 @@ body.on-info #logo{display:none}
   ifire.addEventListener('click', () => { location.hash = 'soup'; });
   document.getElementById('soup').addEventListener('click', () => { location.hash = 'irish'; });
   const placeStool = () => {
-    const W = irish.clientWidth, H = irish.clientHeight;
+    const pic = irish.querySelector('.fullpic');
+    const pad = parseFloat(getComputedStyle(pic).paddingLeft) || 0;
+    const W = pic.clientWidth - 2 * pad, H = pic.clientHeight - 2 * pad;
     const upright = W / H < 1;                      // on an upright phone show the whole room, so stool and fire both fit
     const k = upright ? Math.min(W / 1200, H / 800) : Math.max(W / 1200, H / 800);
-    const pic = irish.querySelector('.fullpic');
-    pic.style.objectFit = upright ? 'contain' : 'cover'; pic.style.objectPosition = '50% 50%';
-    const ox = (W - 1200 * k) / 2, oy = (H - 800 * k) / 2;
+    pic.style.setProperty('object-fit', upright ? 'contain' : 'cover', 'important'); pic.style.objectPosition = '50% 50%';
+    const ox = pic.offsetLeft + pad + (W - 1200 * k) / 2, oy = pic.offsetTop + pad + (H - 800 * k) / 2;
     istool.style.left = (ox + 168 * k) + 'px'; istool.style.top = (oy + 444 * k) + 'px';
     istool.style.width = (244 * k) + 'px'; istool.style.height = (350 * k) + 'px';
     ifire.style.left = (ox + 555 * k) + 'px'; ifire.style.top = (oy + 495 * k) + 'px';
@@ -1076,8 +1093,9 @@ body.on-info #logo{display:none}
   // The stylus opens the song on YouTube
   const stylus = document.getElementById('stylus'), ttwrap = document.querySelector('.ttwrap');
   const placeStylus = () => {
-    const W = ttwrap.clientWidth, H = ttwrap.clientHeight, k = Math.min(W / 800, H / 320);
-    const ox = (W - 800 * k) / 2, oy = (H - 320 * k) / 2;
+    const tim = ttwrap.querySelector('img');
+    const W = tim.clientWidth, H = tim.clientHeight, k = Math.min(W / 800, H / 320);
+    const ox = tim.offsetLeft + (W - 800 * k) / 2, oy = tim.offsetTop + (H - 320 * k) / 2;
     stylus.style.left = (ox + 428 * k) + 'px'; stylus.style.top = (oy + 118 * k) + 'px';
     stylus.style.width = (64 * k) + 'px'; stylus.style.height = (54 * k) + 'px';
   };
