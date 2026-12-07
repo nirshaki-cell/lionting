@@ -140,6 +140,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #introbox{position:absolute;left:30%;right:30%;top:13%;bottom:13%;display:flex;flex-direction:column;cursor:auto}
 #introtext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#1f3326;overflow:auto}
+#introread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#1f3326}
+#introread .dear{margin:0 0 1em;cursor:pointer;display:inline-block}
+#introread .body{margin:0;white-space:pre-wrap;cursor:pointer}
+#introread .dear:hover,#introread .body:hover{color:#3d6b4c}
+#introread .dear:focus-visible,#introread .body:focus-visible{outline:2px solid #a9cbb0;outline-offset:4px}
 #introtext::placeholder{color:#7f9a86;font-style:italic}
 #introtext[readonly]{cursor:pointer}
 #introst{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
@@ -528,7 +533,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 <main class="stage" id="intro" hidden>
   <img src="welcome.jpg" draggable="false" alt="" width="1461" height="807">
   <div id="introbox">
-    <textarea id="introtext" readonly aria-label="Introduction"></textarea>
+    <textarea id="introtext" readonly aria-label="Introduction" hidden></textarea>
+    <div id="introread"><p class="dear" role="link" tabindex="0" aria-label="Back to the front page"></p><p class="body" role="link" tabindex="0" aria-label="On to the cottage"></p></div>
     <p id="introst" role="status"></p>
   </div>
 </main>
@@ -2047,7 +2053,18 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   // The introduction: only the owner can type; it saves as they write. Pressing the frame goes back to the front page.
   const BAKED_INTRO = "Dear Lulu\n\nThis is a gift for you, and I for me also. I have decided to create us a little world, our little world. In it you will find  a house which I hope you will like, a garden, and forest, a pet dog, but most of all it has a place you can find my letters to you. Actually, its a potentially infinite little world, you can find all kinds of things in it, birds, mice, cats, and concepts. \nI have created little places that you can leave notes, links to things you like, maybe pieces of your art so that I to can learn from you. More than anything you can write to me also, and make me happy. \n";
   const sec = document.getElementById('intro'), ta = document.getElementById('introtext'), st = document.getElementById('introst');
-  sec.addEventListener('click', e => { if (!document.getElementById('introbox').contains(e.target) || ta.readOnly) location.hash = ''; });
+  const rd = document.getElementById('introread'), dear = rd.querySelector('.dear'), body = rd.querySelector('.body');
+  const showRead = text => {
+    const t = String(text || '').replace(/^\s+/, ''), i = t.indexOf('\n');
+    dear.textContent = i < 0 ? t : t.slice(0, i).trim();
+    body.textContent = i < 0 ? '' : t.slice(i + 1).replace(/^\s*\n/, '');
+  };
+  const go = (el, h) => {
+    el.addEventListener('click', e => { e.stopPropagation(); location.hash = h; });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = h; } });
+  };
+  go(dear, ''); go(body, 'cottage');
+  sec.addEventListener('click', e => { if (!document.getElementById('introbox').contains(e.target)) location.hash = ''; });
   let started = false, db = null, doc = null, owner = false, timer = null, last = null;
   const save = async () => {
     if (!owner || !doc || ta.value === last) return;
@@ -2063,14 +2080,15 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     db = await use('db');
     const user = await use('user');
     owner = user ? ((await user.isOwner()) ?? false) : false;
-    if (!db) { ta.value = BAKED_INTRO; return; }
+    if (!db) { showRead(BAKED_INTRO); return; }
     doc = db.doc('myletter/intro');
-    if (owner) { ta.readOnly = false; ta.placeholder = 'Write the introduction here…'; st.textContent = 'Only you can type here. It saves as you write.'; }
+    if (owner) { ta.readOnly = false; ta.hidden = false; rd.hidden = true; ta.placeholder = 'Write the introduction here…'; st.textContent = 'Only you can type here. It saves as you write.'; }
     doc.onSnapshot(snap => {
       const d = snap.exists ? (snap.data() || {}) : {};
       const v = typeof d.text === 'string' ? d.text : '';
       last = v;
       if (document.activeElement !== ta) ta.value = v;
+      showRead(v);
     }, () => {});
   };
   const check = () => { if (location.hash === '#intro') start(); };
