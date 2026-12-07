@@ -80,6 +80,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #galaxy .pic img{object-position:50% 60%}
 #galaxy .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #galaxy{cursor:pointer}
+#woodpath{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#woodpath > *:not(.dreambg){position:relative;z-index:1}
+#woodpath .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#woodpath .frame::before,#woodpath .frame::after{display:none!important}
+#woodpath .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#woodpath .pic img{object-position:55% 60%}
+@media (max-aspect-ratio:1/1){#woodpath .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 @media (max-aspect-ratio:1/1){#galaxy .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 #info{background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat!important;overflow:hidden!important}
 #infocol{position:absolute!important;left:30%!important;right:30%!important;top:12%!important;bottom:15%!important;max-width:none!important;margin:0!important;padding:0 .4em!important;display:flex!important;flex-direction:column;align-items:center;gap:8px!important;overflow:auto}
@@ -498,7 +505,8 @@ body.on-info #logo{display:none}
   <div class="frame bbframe">
     <div class="pic">
       <img src="bluebells.jpg" alt="A beech wood in spring, a narrow earth path winding between tall trunks through a carpet of bluebells under bright green leaves" width="1224" height="776">
-      <button class="door" id="bbtrees" type="button" aria-label="Back to the cottage" style="left:0;top:0;width:100%;height:62%;border-radius:0"></button>
+      <button class="door" id="bbtrees" type="button" aria-label="Back to the cottage" style="left:0;top:0;width:55%;height:62%;border-radius:0"></button>
+      <button class="door" id="bbright" type="button" aria-label="Deeper into the wood" style="left:55%;top:0;width:45%;height:62%;border-radius:0"></button>
       <button class="door" id="bbflowers" type="button" aria-label="The bluebells" style="left:0;top:62%;width:100%;height:38%;border-radius:0"></button>
     </div>
   </div>
@@ -619,6 +627,14 @@ body.on-info #logo{display:none}
     <div class="mplaces" id="mplaces"></div>
   </div>
   <div class="mborder" id="mborder"></div>
+</main>
+
+<main class="stage" id="woodpath" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="woodpath.jpg" draggable="false" alt="A spring wood at sunset, an earth path winding between tall trunks over fallen leaves, with low sun shining through fresh green leaves" width="2400" height="1084">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="galaxy" hidden>
@@ -1043,6 +1059,8 @@ body.on-info #logo{display:none}
   // The forest in the view leads into the bluebell wood
   document.getElementById('bbtrees').addEventListener('click', () => { location.hash = 'cottage'; });
   document.getElementById('bbflowers').addEventListener('click', () => { location.hash = 'iris'; });
+  document.getElementById('bbright').addEventListener('click', () => { location.hash = 'woodpath'; });
+  document.getElementById('woodpath').addEventListener('click', () => { location.hash = 'bluebells'; });
   document.getElementById('iris').addEventListener('click', () => { location.hash = 'bluebells'; });
   document.getElementById('mouse').addEventListener('click', () => { location.hash = 'cottage'; });
   // The lock or the key on the mouse's door leads through to the cat; pressing the cat goes back to the mouse
@@ -1126,7 +1144,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1151,6 +1169,7 @@ body.on-info #logo{display:none}
     document.getElementById('couple').hidden = v !== '#couple';
     document.getElementById('irish').hidden = v !== '#irish';
     document.getElementById('soup').hidden = v !== '#soup';
+    document.getElementById('woodpath').hidden = v !== '#woodpath';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
     document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('welcome').hidden = v !== '';
@@ -2434,7 +2453,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
