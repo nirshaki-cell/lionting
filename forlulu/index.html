@@ -73,6 +73,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #mouse .frame{background:transparent!important;padding:0!important;box-shadow:none!important}
 #mouse .frame::before,#mouse .frame::after{display:none!important}
 #mouse .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#galaxy{background:#1a1f36!important;overflow:hidden}
+#galaxy > *:not(.dreambg){position:relative;z-index:1}
+#galaxy .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important;cursor:pointer}
+#galaxy .frame::before,#galaxy .frame::after{display:none!important}
+#galaxy .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#galaxy{cursor:pointer}
+@media (max-aspect-ratio:1/1){#galaxy .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 </style>
 </head>
 <body>
@@ -421,7 +428,7 @@ body.on-info #logo{display:none}
     <div class="pic">
       <img src="forest.jpg" alt="A view across a green meadow to a dark forest and soft blue-green mountains under a cloudy sky, a bare branch reaching in from the left" width="2067" height="1384">
       <svg class="treehit" viewBox="0 0 2067 1384" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <polygon id="sky" points="0,735 160,760 220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,220 1600,240 1100,260 900,340 700,390 660,550 560,570 420,490 200,390 0,330" fill="transparent" role="button" tabindex="0" aria-label="The sky: to the stars"/>
+        <polygon id="sky" points="0,735 160,760 220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,220 1600,240 1100,260 900,340 700,390 660,550 560,570 420,490 200,390 0,330" fill="transparent" role="button" tabindex="0" aria-label="The sky: to the night sky"/>
         <polygon id="hills" points="220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,860 1300,880 300,880" fill="transparent" role="button" tabindex="0" aria-label="The hills"/>
         <polygon id="vgrass" points="0,1150 600,1140 1200,1110 2067,1100 2067,1384 0,1384" fill="transparent" role="button" tabindex="0" aria-label="The grass"/>
         <polygon id="woods" points="0,740 170,750 300,880 1300,880 2067,860 2067,1100 1200,1110 600,1140 0,1150" fill="transparent" role="button" tabindex="0" aria-label="Walk into the forest"/>
@@ -582,6 +589,14 @@ body.on-info #logo{display:none}
     <div class="mplaces" id="mplaces"></div>
   </div>
   <div class="mborder" id="mborder"></div>
+</main>
+
+<main class="stage" id="galaxy" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="galaxy.jpg" draggable="false" alt="The Milky Way stretching across a deep blue and violet night sky, thick with stars" width="616" height="411">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page"></div><div class="starplaces" id="starplaces"></div></main>
@@ -984,8 +999,8 @@ body.on-info #logo{display:none}
   woods.addEventListener('click', () => { location.hash = 'bluebells'; });
   woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
   const sky = document.getElementById('sky');
-  sky.addEventListener('click', () => { location.hash = 'stars'; });
-  sky.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'stars'; } });
+  sky.addEventListener('click', () => { location.hash = 'galaxy'; });
+  sky.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'galaxy'; } });
   const hills = document.getElementById('hills');
   hills.addEventListener('click', () => { location.hash = 'clouds'; });
   hills.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'clouds'; } });
@@ -997,7 +1012,10 @@ body.on-info #logo{display:none}
     pl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
   });
   document.getElementById('etching').addEventListener('click', () => { location.hash = 'couple'; });
-  document.getElementById('stars').addEventListener('click', () => { location.hash = 'view'; });
+  // The night sky sits between the hills and the stars: its picture leads on to the stars, the space around it back to the hills
+  const galaxy = document.getElementById('galaxy');
+  galaxy.addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'stars' : 'view'; });
+  document.getElementById('stars').addEventListener('click', () => { location.hash = 'galaxy'; });
   // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
   const starsky = document.getElementById('starsky');
   let lastW = 0, lastH = 0;
@@ -1036,7 +1054,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1054,6 +1072,7 @@ body.on-info #logo{display:none}
     document.getElementById('notes').hidden = v !== '#notes';
     document.getElementById('view').hidden = v !== '#view';
     document.getElementById('stars').hidden = v !== '#stars';
+    document.getElementById('galaxy').hidden = v !== '#galaxy';
     document.getElementById('etching').hidden = v !== '#etching';
     document.getElementById('clouds').hidden = v !== '#clouds';
     document.getElementById('couple').hidden = v !== '#couple';
@@ -2312,7 +2331,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
