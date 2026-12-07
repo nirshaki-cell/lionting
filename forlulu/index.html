@@ -793,8 +793,8 @@ body.on-info #logo{display:none}
       <img src="bureau.webp" alt="A hand-painted writing bureau with its lid open, pink pigeonholes inside, and dark green drawers painted with leaves, flowers and red hearts" width="1282" height="1296">
       <span id="flowers"></span>
       <button class="drawer" id="drawer" type="button" aria-label="Open the small drawer"></button>
-      <button class="luluslot" id="luluslot" type="button" hidden aria-label="A letter from Lulu, tucked in the pigeonhole" title="Letters from Lulu">
-        <svg viewBox="0 0 40 60" aria-hidden="true"><path d="M8 58 L10 14 L30 10 L32 56 Z" fill="#fbf4e6" stroke="#8a7a66" stroke-width="1"/><path d="M10 14 L20 24 L30 10" fill="none" stroke="#8a7a66" stroke-width="1"/><circle cx="20" cy="26" r="3.2" fill="#b5524a"/></svg>
+      <button class="luluslot" id="luluslot" type="button" hidden aria-label="A letter from Lulu, lying on the desk" title="Letters from Lulu">
+        <svg viewBox="0 0 120 50" aria-hidden="true"><path d="M16 4 L104 4 L117 46 L3 46 Z" fill="#fbf4e6" stroke="#8a7a66" stroke-width="1"/><path d="M16 4 L60 28 L104 4" fill="none" stroke="#8a7a66" stroke-width="1"/><path d="M3 46 L48 24 M117 46 L72 24" fill="none" stroke="#b9ab96" stroke-width=".8"/><ellipse cx="60" cy="28" rx="5.5" ry="3.6" fill="#b5524a"/></svg>
       </button>
       <a class="inkwell" id="inkwell" href="https://drive.google.com/drive/folders/1COrKyBlwWYnF0EhtL3NXzGApvIuLEKLM" target="_blank" rel="noopener noreferrer" aria-label="The inkwell: send me photos of your letters (opens a shared folder)" title="Send me your letters">
         <svg viewBox="0 0 80 100" aria-hidden="true">
@@ -1322,8 +1322,8 @@ body.on-info #logo{display:none}
   const placeSlot = () => {
     const W = bpic.clientWidth, H = bpic.clientHeight, k = Math.max(W / BW, H / BH);
     const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
-    slot.style.left = (ox + 318 * k) + 'px'; slot.style.top = (oy + 290 * k) + 'px';
-    slot.style.width = (52 * k) + 'px'; slot.style.height = (86 * k) + 'px';
+    slot.style.left = (ox + 300 * k) + 'px'; slot.style.top = (oy + 455 * k) + 'px';
+    slot.style.width = (150 * k) + 'px'; slot.style.height = (58 * k) + 'px';
   };
   new ResizeObserver(placeSlot).observe(bpic);
   const drawerObs = new ResizeObserver(placeDrawer);
