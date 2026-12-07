@@ -468,13 +468,13 @@ body.on-info #logo{display:none}
 #bedroom .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bedroom .pic img{object-position:50% 58%}
 @media (max-aspect-ratio:1/1){#bedroom .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
-#evening,#astral,#creation{background:#e9efe6!important;overflow:hidden;cursor:pointer}
-#evening > *:not(.dreambg),#astral > *:not(.dreambg),#creation > *:not(.dreambg){position:relative;z-index:1}
-#evening .frame,#astral .frame,#creation .frame{height:95svh!important;width:auto!important;aspect-ratio:1/1;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
-#evening .frame::before,#evening .frame::after,#astral .frame::before,#astral .frame::after,#creation .frame::before,#creation .frame::after{display:none!important}
-#evening .pic,#astral .pic,#creation .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#evening .pic img,#astral .pic img,#creation .pic img{object-fit:contain!important}
-@media (max-aspect-ratio:1/1){#evening .frame,#astral .frame,#creation .frame{width:95vw!important;height:auto!important}}
+#evening,#astral,#creation,#pablo{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#evening > *:not(.dreambg),#astral > *:not(.dreambg),#creation > *:not(.dreambg),#pablo > *:not(.dreambg){position:relative;z-index:1}
+#evening .frame,#astral .frame,#creation .frame,#pablo .frame{height:95svh!important;width:auto!important;aspect-ratio:1/1;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#evening .frame::before,#evening .frame::after,#astral .frame::before,#astral .frame::after,#creation .frame::before,#creation .frame::after,#pablo .frame::before,#pablo .frame::after{display:none!important}
+#evening .pic,#astral .pic,#creation .pic,#pablo .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#evening .pic img,#astral .pic img,#creation .pic img,#pablo .pic img{object-fit:contain!important}
+@media (max-aspect-ratio:1/1){#evening .frame,#astral .frame,#creation .frame,#pablo .frame{width:95vw!important;height:auto!important}}
 #hall .frame.tall{height:94vh;width:auto;aspect-ratio:400/533}
 @media(max-width:760px){.vncol{display:none}#hall .frame.tall{height:auto;width:min(92vw,calc(78vh * 400 / 533))}}
 #music{background:#c6dff0;position:fixed;inset:0;overflow:auto;cursor:pointer}
@@ -738,6 +738,14 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="pablo" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="pablo.jpg" draggable="false" alt="The record sleeve of This is Augustus Pablo: a black and white photograph of a man in a cap and headphones playing a melodica at a studio microphone, the title in green" width="640" height="640">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="creation" hidden>
   <div class="frame">
     <div class="pic">
@@ -953,7 +961,7 @@ body.on-info #logo{display:none}
 <main class="stage" id="hall" hidden>
   <div class="vnfrieze top" aria-hidden="true"></div>
   <div class="vnrow">
-    <div class="vncol" style="position:relative"><button class="hallbird" id="hallbird3" type="button" aria-label="The lower bird on the left: a record" style="left:54%;top:57%;width:40%;height:33%"></button></div>
+    <div class="vncol" style="position:relative"><button class="hallbird" id="hallbird4" type="button" aria-label="The top bird on the left: a record"></button><button class="hallbird" id="hallbird3" type="button" aria-label="The lower bird on the left: a record" style="left:54%;top:57%;width:40%;height:33%"></button></div>
     <div class="frame tall">
       <div class="pic" id="hpic">
         <img src="hall.jpg" alt="An arched hallway with a green ceiling and chandelier, a brass horn on the wall, a wooden bench, a patterned rug and a glazed door at the end" width="400" height="533">
@@ -1350,6 +1358,8 @@ body.on-info #logo{display:none}
   document.getElementById('astral').addEventListener('click', () => { location.hash = 'hall'; });
   document.getElementById('hallbird3').addEventListener('click', e => { e.stopPropagation(); location.hash = 'creation'; });
   document.getElementById('creation').addEventListener('click', () => { location.hash = 'hall'; });
+  document.getElementById('hallbird4').addEventListener('click', e => { e.stopPropagation(); location.hash = 'pablo'; });
+  document.getElementById('pablo').addEventListener('click', () => { location.hash = 'hall'; });
   // keep the nebula pressable wherever the picture is trimmed
   const nebula = document.getElementById('nebula'), gpic = nebula.parentElement;
   const placeNebula = () => {
@@ -1410,7 +1420,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1443,6 +1453,7 @@ body.on-info #logo{display:none}
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
+    document.getElementById('pablo').hidden = v !== '#pablo';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
     document.getElementById('candle').hidden = v !== '#candle';
@@ -2765,7 +2776,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
