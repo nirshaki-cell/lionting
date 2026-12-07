@@ -2190,6 +2190,19 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   let infoFrom = '';
   window.addEventListener('hashchange', e => { if (location.hash === '#info') { const h = new URL(e.oldURL).hash; if (h !== '#info') infoFrom = h; } });
   document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#info') { infoFrom = location.hash; location.hash = 'info'; } });
+  // On the cottage the little L sits inside the picture, down in the grass at the bottom right
+  const logo = document.getElementById('logo'), cott = document.querySelector('.stage');
+  const placeLogo = () => {
+    const pic = cott.querySelector('.pic');
+    if (cott.hidden || !pic) { logo.style.left = logo.style.top = logo.style.right = logo.style.bottom = ''; return; }
+    const r = pic.getBoundingClientRect(), gap = Math.max(10, r.width * .018);
+    logo.style.right = 'auto'; logo.style.bottom = 'auto';
+    logo.style.left = (r.right - gap - logo.offsetWidth) + 'px'; logo.style.top = (r.bottom - gap - logo.offsetHeight) + 'px';
+  };
+  window.addEventListener('hashchange', () => requestAnimationFrame(placeLogo));
+  window.addEventListener('resize', placeLogo);
+  new ResizeObserver(placeLogo).observe(document.documentElement);
+  requestAnimationFrame(placeLogo);
   const sec = document.getElementById('info'), col = document.getElementById('infocol');
   const rd = document.getElementById('inforead'), ta = document.getElementById('infotext'), pen = document.getElementById('infoedit'), st = document.getElementById('infost');
   sec.addEventListener('click', e => { if (!col.contains(e.target) || e.target === rd || e.target === col.querySelector('img')) { if (ta.hidden) location.hash = infoFrom.replace(/^#/, ''); } });
