@@ -43,6 +43,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #irish .fullpic{inset:auto!important;top:calc(50% - min(86svh,calc(86vw * 3 / 4)) / 2)!important;left:calc(50% - calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3) / 2)!important;bottom:auto!important;right:auto!important;width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}
 .frame.ladyframe{width:95vw!important;height:95svh!important}
 @media (max-aspect-ratio:1/1){.frame.ladyframe{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
+.frame.small{width:95vw!important;height:95svh!important;aspect-ratio:auto!important}
+@media (max-aspect-ratio:1/1){.frame.small{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 </style>
 </head>
 <body>
@@ -1671,6 +1673,17 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('dogbtn').addEventListener('click', () => { location.hash = 'herroom'; });
   // Pressing his head takes her to his dream
   document.getElementById('doghead').addEventListener('click', e => { e.stopPropagation(); location.hash = 'hero'; });
+  // keep the dog's body and head pressable as the picture is trimmed to fill its frame
+  const dogPic = document.getElementById('doghead').parentElement;
+  const placeDog = () => {
+    const W = dogPic.clientWidth, H = dogPic.clientHeight, k = Math.max(W / 480, H / 270);
+    const ox = (W - 480 * k) / 2, oy = (H - 270 * k) / 2;
+    [['dogbtn', 64.8, 64.8, 374.4, 170.1], ['doghead', 288, 113.4, 153.6, 124.2]].forEach(([id, x, y, w, h]) => {
+      const st = document.getElementById(id).style;
+      st.left = (ox + x * k) + 'px'; st.top = (oy + y * k) + 'px'; st.width = (w * k) + 'px'; st.height = (h * k) + 'px';
+    });
+  };
+  new ResizeObserver(placeDog).observe(dogPic);
   // Anywhere on the hero page takes her back to the sleeping dog
   document.getElementById('hero').addEventListener('click', () => { location.hash = 'dog'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
