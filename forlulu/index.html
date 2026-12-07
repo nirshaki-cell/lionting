@@ -50,6 +50,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #soup .frame{width:95vw!important;height:95svh!important;aspect-ratio:auto!important}
 #irish .fullpic{inset:auto!important;top:2.5svh!important;left:2.5vw!important;right:auto!important;bottom:auto!important;width:95vw!important;height:95svh!important}
 @media (max-aspect-ratio:1/1){#soup .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}#irish .fullpic{top:calc(50% - min(86svh,calc(86vw * 3 / 4)) / 2)!important;left:calc(50% - calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3) / 2)!important;width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
+
+/* ===== mint around the three outdoor landing pages, no gold frame ===== */
+main.stage:not([id]),#view,#meadow{background:radial-gradient(ellipse at 50% 40%,#ffffff55,transparent 70%),#cdeedb!important}
+main.stage:not([id]) .frame,#view .frame,#meadow .meadowbox{background:transparent!important;padding:0!important;box-shadow:0 14px 34px -16px #2d3d3466!important}
+main.stage:not([id]) .frame::before,#view .frame::before{display:none!important}
+#meadow .meadowbox .fullpic{top:0!important;left:0!important;width:100%!important;height:100%!important}
+#meadow .meadowbox .mplaces{inset:0!important}
+#meadow .meadowbox .mgrass{left:0!important;right:0!important;bottom:0!important;height:47%!important}
 </style>
 </head>
 <body>
