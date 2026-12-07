@@ -81,6 +81,17 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #galaxy .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #galaxy{cursor:pointer}
 @media (max-aspect-ratio:1/1){#galaxy .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
+#info{background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat!important;overflow:hidden!important}
+#infocol{position:absolute!important;left:30%!important;right:30%!important;top:12%!important;bottom:15%!important;max-width:none!important;margin:0!important;padding:0 .4em!important;display:flex!important;flex-direction:column;align-items:center;gap:8px!important;overflow:auto}
+#infocol>img{display:none}
+#inforead{text-align:center!important;font:clamp(14px,1.2vmin + 8px,19px)/1.55 "Cormorant",Georgia,serif!important;color:#1f3326!important}
+#inforead{white-space:normal!important}
+#inforead h2{margin:0 0 .5em;font:400 clamp(22px,2.4vmin + 10px,34px)/1.25 "Smythe",Georgia,serif;color:#3d6b4c}
+#inforead h3{margin:.2em 0 .15em;font:italic 600 clamp(15px,1.3vmin + 9px,21px)/1.3 "Cormorant",Georgia,serif;color:#3d6b4c}
+#inforead p{margin:0}
+#inforead br{display:block;content:"";margin:.55em 0}
+#infotext{flex:1;min-height:0!important}
+@media (max-aspect-ratio:1/1){#infocol{left:18%!important;right:18%!important;top:9%!important;bottom:9%!important}}
 </style>
 </head>
 <body>
@@ -2309,7 +2320,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // The little L in the corner of every page opens the information page; pressing around the writing there goes back.
-  const BAKED_INFO = '';
+  const BAKED_INFO = "Welcome to our little world\n\nAlmost everything here can be pressed. Wander, press whatever catches your eye, and see where it leads. To go back, press the space around a picture, or something near its edge. The open sky above the cottage takes you back to the very first page, and this little L always brings you here.\n\nFinding my letters\nGo through the cottage door into the hall, and through the glass door to the writing desk. Open the small drawer in the pigeonholes and you'll find an envelope with your name on it. Press your name to turn it over, then press the seal to open it. Beside the typed letter you'll find photographs of the one I wrote by hand.\n\nWriting to me\nWhen you'd like to write back, write your letter on paper, then take a photograph of each page. On the writing desk there is a little blue inkwell. Press it, and a folder will open where you can add your photographs. I'll find them there.\n\nLeaving things in the world\nHere and there you'll see tiny glowing lights: in the dining room (the sleeping dog will take you there), in the garden behind the cottage, and among the stars. Press one to leave me a note, a picture or drawing, or a link to something you love. I'll leave things for you there too.\nThese little lights only work when you visit the world through Claude.\n\nWith love";
   let infoFrom = '';
   window.addEventListener('hashchange', e => { if (location.hash === '#info') { const h = new URL(e.oldURL).hash; if (h !== '#info') infoFrom = h; } });
   document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#info') { infoFrom = location.hash; location.hash = 'info'; } });
@@ -2330,6 +2341,15 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const rd = document.getElementById('inforead'), ta = document.getElementById('infotext'), pen = document.getElementById('infoedit'), st = document.getElementById('infost');
   sec.addEventListener('click', e => { if (!col.contains(e.target) || e.target === rd || e.target === col.querySelector('img')) { if (ta.hidden) location.hash = infoFrom.replace(/^#/, ''); } });
   let started = false, doc = null, owner = false, timer = null, last = null;
+  const showInfo = text => {
+    rd.textContent = '';
+    String(text || '').split('\n').forEach((line, i) => {
+      const t = line.trim();
+      const el = document.createElement(!t ? 'br' : (i === 0 ? 'h2' : (t.length < 40 && !/[.!?:,]$/.test(t) ? 'h3' : 'p')));
+      if (t) el.textContent = t;
+      rd.append(el);
+    });
+  };
   const save = async () => {
     if (!owner || !doc || ta.value === last) return;
     const v = ta.value;
@@ -2341,7 +2361,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     ta.hidden = !on; rd.hidden = on;
     pen.setAttribute('aria-label', on ? 'Finish editing' : 'Edit this page'); pen.title = pen.getAttribute('aria-label');
     st.textContent = on ? 'Only you can type here. It saves as you write. Press the pen again when you’re done.' : '';
-    if (on) ta.focus(); else { clearTimeout(timer); save(); rd.textContent = ta.value; }
+    if (on) ta.focus(); else { clearTimeout(timer); save(); showInfo(ta.value); }
   };
   pen.addEventListener('click', e => { e.stopPropagation(); setEdit(ta.hidden); });
   window.addEventListener('hashchange', () => { if (location.hash !== '#info' && !ta.hidden) setEdit(false); });
@@ -2350,15 +2370,16 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     const use = n => { try { return window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
     const db = await use('db'), user = await use('user');
     owner = user ? ((await user.isOwner()) ?? false) : false;
-    if (!db) { rd.textContent = BAKED_INFO; return; }
+    if (!db) { showInfo(BAKED_INFO); return; }
     doc = db.doc('myletter/info');
     if (owner) { pen.hidden = false; ta.placeholder = 'Write the information here…'; }
     doc.onSnapshot(snap => {
       const d = snap.exists ? (snap.data() || {}) : {};
       const v = typeof d.text === 'string' ? d.text : '';
       last = v;
-      if (document.activeElement !== ta) ta.value = v;
-      rd.textContent = v;
+      const shown = v.trim() ? v : BAKED_INFO;
+      if (document.activeElement !== ta) ta.value = shown;
+      showInfo(shown);
     }, () => {});
   };
   const check = () => { if (location.hash === '#info') start(); };
