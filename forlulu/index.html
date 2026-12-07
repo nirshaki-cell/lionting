@@ -36,7 +36,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 @media (max-aspect-ratio:1/1){#irish .fullpic{height:calc((100vw - 2 * clamp(24px,5vmin,48px) - 20px) * 800 / 1200 + 20px)!important;top:calc(50% - ((100vw - 2 * clamp(24px,5vmin,48px) - 20px) * 800 / 1200 + 20px) / 2)!important;bottom:auto!important}}
 #robin .fullhit{inset:calc(clamp(24px,5vmin,48px) + 10px);width:calc(100% - 2 * (clamp(24px,5vmin,48px) + 10px));height:calc(100% - 2 * (clamp(24px,5vmin,48px) + 10px))}
 /* ===== the six house-and-garden pictures share one frame size (4:3) ===== */
-.frame.bureau,#soup .frame,.frame.roomframe{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important;aspect-ratio:auto!important}
+.frame.bureau,#soup .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important;aspect-ratio:auto!important}
 @media (max-aspect-ratio:1/1){main.stage:not([id]) .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 #meadow .meadowbox{box-sizing:border-box!important;width:95vw!important;height:95svh!important;aspect-ratio:auto!important}
 #meadow .meadowbox .fullpic{object-fit:cover}
@@ -45,6 +45,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 @media (max-aspect-ratio:1/1){.frame.ladyframe{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 .frame.small{width:95vw!important;height:95svh!important;aspect-ratio:auto!important}
 @media (max-aspect-ratio:1/1){.frame.small{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
+.frame.roomframe{width:95vw!important;height:95svh!important;aspect-ratio:auto!important}
+@media (max-aspect-ratio:1/1){.frame.roomframe{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 </style>
 </head>
 <body>
