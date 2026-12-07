@@ -35,6 +35,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #couple .cbox{height:min(64svh,calc(40vw * 666 / 460))!important;box-shadow:0 0 0 6px #c8a55a,0 0 0 7px #8a6a2c,0 14px 30px -12px #0007}
 @media (max-aspect-ratio:1/1){#irish .fullpic{height:calc((100vw - 2 * clamp(24px,5vmin,48px) - 20px) * 800 / 1200 + 20px)!important;top:calc(50% - ((100vw - 2 * clamp(24px,5vmin,48px) - 20px) * 800 / 1200 + 20px) / 2)!important;bottom:auto!important}}
 #robin .fullhit{inset:calc(clamp(24px,5vmin,48px) + 10px);width:calc(100% - 2 * (clamp(24px,5vmin,48px) + 10px));height:calc(100% - 2 * (clamp(24px,5vmin,48px) + 10px))}
+/* ===== the six house-and-garden pictures share one frame size (4:3) ===== */
+main.stage:not([id]) .frame,.frame.bureau,#soup .frame,.frame.roomframe{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important;aspect-ratio:auto!important}
+#meadow .meadowbox{box-sizing:border-box!important;width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important;aspect-ratio:auto!important}
+#meadow .meadowbox .fullpic{object-fit:cover}
+#irish .fullpic{inset:auto!important;top:calc(50% - min(86svh,calc(86vw * 3 / 4)) / 2)!important;left:calc(50% - calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3) / 2)!important;bottom:auto!important;right:auto!important;width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}
 </style>
 </head>
 <body>
