@@ -596,6 +596,7 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="galaxy.jpg" draggable="false" alt="A great spiral galaxy tilted across a black sky full of coloured stars, with a glowing red and orange nebula below it" width="1024" height="1024">
+      <button class="door" id="nebula" type="button" aria-label="The glowing nebula: back to the hills" style="border-radius:40%"></button>
     </div>
   </div>
 </main>
@@ -1015,7 +1016,16 @@ body.on-info #logo{display:none}
   document.getElementById('etching').addEventListener('click', () => { location.hash = 'couple'; });
   // The night sky sits between the hills and the stars: its picture leads on to the stars, the space around it back to the hills
   const galaxy = document.getElementById('galaxy');
-  galaxy.addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'stars' : 'view'; });
+  galaxy.addEventListener('click', e => { location.hash = e.target.closest('#nebula') ? 'view' : e.target.closest('.pic') ? 'stars' : 'view'; });
+  // keep the nebula pressable wherever the picture is trimmed
+  const nebula = document.getElementById('nebula'), gpic = nebula.parentElement;
+  const placeNebula = () => {
+    const W = gpic.clientWidth, H = gpic.clientHeight, k = Math.max(W / 1024, H / 1024);
+    const ox = (W - 1024 * k) * .5, oy = (H - 1024 * k) * .6;
+    nebula.style.left = (ox + 590 * k) + 'px'; nebula.style.top = (oy + 585 * k) + 'px';
+    nebula.style.width = (290 * k) + 'px'; nebula.style.height = (330 * k) + 'px';
+  };
+  new ResizeObserver(placeNebula).observe(gpic);
   document.getElementById('stars').addEventListener('click', () => { location.hash = 'galaxy'; });
   // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
   const starsky = document.getElementById('starsky');
