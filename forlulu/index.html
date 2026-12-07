@@ -147,6 +147,22 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#1e2550 url(iris.jpg) repeat-x center / auto 100%}
 #mouse{cursor:pointer}
+#logo{position:fixed;right:10px;bottom:10px;z-index:30;width:30px;height:30px;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 1px 4px #0006;opacity:.92}
+#logo img{display:block;width:100%;height:100%}
+#logo:hover{opacity:1}
+#logo:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+body.on-page #logo{bottom:76px;right:max(25px,calc(2vw + 9px))}
+body.on-info #logo{display:none}
+#info{position:fixed;inset:0;padding:0;overflow:auto;background:#fbf8f0;display:block;cursor:pointer}
+#infocol{position:relative;max-width:640px;margin:0 auto;padding:5svh 22px 8svh;display:grid;justify-items:center;gap:18px;cursor:auto}
+#infocol>img{width:min(150px,32vw);height:auto;border-radius:6px}
+#inforead{width:100%;white-space:pre-wrap;text-align:left;font:clamp(17px,1.4vmin + 10px,22px)/1.65 "Cormorant",Georgia,serif;color:#24352a}
+#inforead:empty::before{content:"";}
+#infotext{width:100%;min-height:50svh;box-sizing:border-box;resize:vertical;border:1px solid #c9d6c8;border-radius:6px;background:#fffdf7;padding:12px;font:clamp(17px,1.4vmin + 10px,22px)/1.65 "Cormorant",Georgia,serif;color:#24352a}
+#infotext[hidden],#inforead[hidden]{display:none}
+#infoedit{width:38px;height:38px;border-radius:50%;border:1px solid #6f8f78;background:#eef4ee;color:#1f3326;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.8}
+#infoedit[hidden]{display:none}
+#infost{margin:0;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
 #welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
 #welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #intro{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
@@ -568,6 +584,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   </div>
 </main>
 
+<main class="stage" id="info" hidden>
+  <div id="infocol">
+    <img src="logo_l_big.jpg" alt="An illuminated letter L in gold, wreathed in pink and blue flowers on a green panel" width="560" height="560">
+    <div id="inforead"></div>
+    <textarea id="infotext" hidden aria-label="Information"></textarea>
+    <button id="infoedit" type="button" hidden aria-label="Edit this page" title="Edit this page"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z M14 6 L18 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    <p id="infost" role="status"></p>
+  </div>
+</main>
+
 <main class="stage" id="mouse" hidden>
   <div class="frame mouseframe">
     <div class="pic">
@@ -955,7 +981,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#intro', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -981,6 +1007,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
     document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('welcome').hidden = v !== '';
+    document.getElementById('info').hidden = v !== '#info';
+    document.body.classList.toggle('on-info', v === '#info');
+    document.body.classList.toggle('on-page', v === '#page');
     document.getElementById('intro').hidden = v !== '#intro';
     document.getElementById('send').hidden = v !== '#send';
     document.getElementById('music').hidden = v !== '#music';
@@ -2149,6 +2178,53 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     }, () => {});
   };
   const check = () => { if (location.hash === '#intro') start(); };
+  window.addEventListener('hashchange', check); check();
+}
+</script>
+<button id="logo" type="button" aria-label="Information" title="Information"><img src="logo_l.jpg" alt="" width="160" height="160"></button>
+<script>
+{
+  // The little L in the corner of every page opens the information page; pressing around the writing there goes back.
+  const BAKED_INFO = '';
+  let infoFrom = '';
+  window.addEventListener('hashchange', e => { if (location.hash === '#info') { const h = new URL(e.oldURL).hash; if (h !== '#info') infoFrom = h; } });
+  document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#info') { infoFrom = location.hash; location.hash = 'info'; } });
+  const sec = document.getElementById('info'), col = document.getElementById('infocol');
+  const rd = document.getElementById('inforead'), ta = document.getElementById('infotext'), pen = document.getElementById('infoedit'), st = document.getElementById('infost');
+  sec.addEventListener('click', e => { if (!col.contains(e.target) || e.target === rd || e.target === col.querySelector('img')) { if (ta.hidden) location.hash = infoFrom.replace(/^#/, ''); } });
+  let started = false, doc = null, owner = false, timer = null, last = null;
+  const save = async () => {
+    if (!owner || !doc || ta.value === last) return;
+    const v = ta.value;
+    try { await doc.set({ text: v, updatedAt: new Date().toISOString() }); last = v; st.textContent = 'Saved.'; }
+    catch (e) { st.textContent = 'Couldn’t save just now. Keep typing and it will try again.'; }
+  };
+  ta.addEventListener('input', () => { st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, 1200); });
+  const setEdit = on => {
+    ta.hidden = !on; rd.hidden = on;
+    pen.setAttribute('aria-label', on ? 'Finish editing' : 'Edit this page'); pen.title = pen.getAttribute('aria-label');
+    st.textContent = on ? 'Only you can type here. It saves as you write. Press the pen again when you’re done.' : '';
+    if (on) ta.focus(); else { clearTimeout(timer); save(); rd.textContent = ta.value; }
+  };
+  pen.addEventListener('click', e => { e.stopPropagation(); setEdit(ta.hidden); });
+  window.addEventListener('hashchange', () => { if (location.hash !== '#info' && !ta.hidden) setEdit(false); });
+  const start = async () => {
+    if (started) return; started = true;
+    const use = n => { try { return window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
+    const db = await use('db'), user = await use('user');
+    owner = user ? ((await user.isOwner()) ?? false) : false;
+    if (!db) { rd.textContent = BAKED_INFO; return; }
+    doc = db.doc('myletter/info');
+    if (owner) { pen.hidden = false; ta.placeholder = 'Write the information here…'; }
+    doc.onSnapshot(snap => {
+      const d = snap.exists ? (snap.data() || {}) : {};
+      const v = typeof d.text === 'string' ? d.text : '';
+      last = v;
+      if (document.activeElement !== ta) ta.value = v;
+      rd.textContent = v;
+    }, () => {});
+  };
+  const check = () => { if (location.hash === '#info') start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
