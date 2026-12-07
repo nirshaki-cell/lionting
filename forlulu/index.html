@@ -51,13 +51,23 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #irish .fullpic{inset:auto!important;top:2.5svh!important;left:2.5vw!important;right:auto!important;bottom:auto!important;width:95vw!important;height:95svh!important}
 @media (max-aspect-ratio:1/1){#soup .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}#irish .fullpic{top:calc(50% - min(86svh,calc(86vw * 3 / 4)) / 2)!important;left:calc(50% - calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3) / 2)!important;width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 
-/* ===== mint around the three outdoor landing pages, no gold frame ===== */
-main.stage:not([id]),#view,#meadow{background:radial-gradient(ellipse at 50% 40%,#ffffff55,transparent 70%),#cdeedb!important}
-main.stage:not([id]) .frame,#view .frame,#meadow .meadowbox{background:transparent!important;padding:0!important;box-shadow:0 14px 34px -16px #2d3d3466!important}
-main.stage:not([id]) .frame::before,#view .frame::before{display:none!important}
+
+/* ===== dreamy look: the picture stays sharp, a soft blurred copy of it fills the page around it ===== */
+main.stage:not([id]),#view,#meadow,#bluebells,#robin,#finch,#dog,#hero,#herroom,#lady,#inside,#music,#bird,#irish,#soup,#clouds,#etching,#couple,#bagpuss{background:#e9efe6!important;overflow:hidden}
+.dreambg{position:absolute;inset:-6%;z-index:0;background-size:cover;background-position:center;filter:blur(38px) saturate(1.05) brightness(1.08);opacity:.9;pointer-events:none}
+main.stage:not([id]) > *:not(.dreambg),#view > *:not(.dreambg),#meadow > *:not(.dreambg),#bluebells > *:not(.dreambg),#robin > *:not(.dreambg),#finch > *:not(.dreambg),#dog > *:not(.dreambg),#hero > *:not(.dreambg),#herroom > *:not(.dreambg),#lady > *:not(.dreambg),#inside > *:not(.dreambg),#music > *:not(.dreambg),#bird > *:not(.dreambg),#irish > *:not(.dreambg),#soup > *:not(.dreambg),#clouds > *:not(.dreambg),#etching > *:not(.dreambg),#couple > *:not(.dreambg),#bagpuss > *:not(.dreambg){position:relative;z-index:1}
+main.stage:not([id]) .frame,#view .frame,#meadow .frame,#bluebells .frame,#robin .frame,#finch .frame,#dog .frame,#hero .frame,#herroom .frame,#lady .frame,#inside .frame,#music .frame,#bird .frame,#irish .frame,#soup .frame,#clouds .frame,#etching .frame,#couple .frame,#bagpuss .frame,#meadow .meadowbox{background:transparent!important;padding:0!important;box-shadow:none!important}
+main.stage:not([id]) .frame::before,#view .frame::before,#meadow .frame::before,#bluebells .frame::before,#robin .frame::before,#finch .frame::before,#dog .frame::before,#hero .frame::before,#herroom .frame::before,#lady .frame::before,#inside .frame::before,#music .frame::before,#bird .frame::before,#irish .frame::before,#soup .frame::before,#clouds .frame::before,#etching .frame::before,#couple .frame::before,#bagpuss .frame::before,main.stage:not([id]) .frame::after,#view .frame::after,#meadow .frame::after,#bluebells .frame::after,#robin .frame::after,#finch .frame::after,#dog .frame::after,#hero .frame::after,#herroom .frame::after,#lady .frame::after,#inside .frame::after,#music .frame::after,#bird .frame::after,#irish .frame::after,#soup .frame::after,#clouds .frame::after,#etching .frame::after,#couple .frame::after,#bagpuss .frame::after{display:none!important}
+main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#finch .pic,#dog .pic,#hero .pic,#herroom .pic,#lady .pic,#inside .pic,#music .pic,#bird .pic,#irish .pic,#soup .pic,#clouds .pic,#etching .pic,#couple .pic,#bagpuss .pic,#meadow .meadowbox{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #meadow .meadowbox .fullpic{top:0!important;left:0!important;width:100%!important;height:100%!important}
 #meadow .meadowbox .mplaces{inset:0!important}
 #meadow .meadowbox .mgrass{left:0!important;right:0!important;bottom:0!important;height:47%!important}
+#robin .fullpic,#irish .fullpic,#bagpuss img,#finch .fullpic{padding:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#robin .fullhit{inset:clamp(24px,5vmin,48px)!important;width:calc(100% - 2 * clamp(24px,5vmin,48px))!important;height:calc(100% - 2 * clamp(24px,5vmin,48px))!important}
+#music .ttwrap{padding:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#clouds img,#etching img,#couple .cbox{box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#dog .dogbg,#inside .deskbg{display:none!important}
+#robin>.fullpic,#robin>.fullhit,#irish>.fullpic,#irish>button,#finch>.fullpic,#bagpuss>img,#clouds>img,#etching>img{position:absolute!important}
 </style>
 </head>
 <body>
@@ -2292,6 +2302,19 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   };
   const check = () => { if (location.hash === '#info') start(); };
   window.addEventListener('hashchange', check); check();
+}
+</script>
+<script>
+{
+  // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
+  const pages = ['main.stage:not([id])', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  pages.forEach(sel => {
+    const m = document.querySelector(sel); if (!m) return;
+    const im = m.querySelector('img'); if (!im) return;
+    const d = document.createElement('div'); d.className = 'dreambg'; d.setAttribute('aria-hidden', 'true');
+    d.style.backgroundImage = 'url(' + im.getAttribute('src') + ')';
+    m.prepend(d);
+  });
 }
 </script>
 </body>
