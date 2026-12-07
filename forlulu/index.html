@@ -458,7 +458,16 @@ body.on-info #logo{display:none}
 .vnfrieze{height:clamp(56px,9vh,88px);background:#5f6b3a url(vn_rabbits.jpg) left center / auto 100% repeat-x;border-block:4px solid #6d5a24;box-shadow:0 4px 10px -4px #0006}
 .vnrow{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,48px);padding:2vh 2vw;min-height:0}
 .vncol{height:94vh;aspect-ratio:180/586;flex:none;background:url(vn_birds.jpg) center / 100% 100% no-repeat;border:4px solid #6d5a24;box-shadow:0 10px 24px -10px #000a}
-.vncol.r{transform:scaleX(-1)}
+.vncol.r{transform:scaleX(-1);position:relative}
+.hallbird{position:absolute;left:4%;top:14%;width:40%;height:34%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:45%}
+.hallbird:focus-visible{outline:3px solid #fff8}
+#evening{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#evening > *:not(.dreambg){position:relative;z-index:1}
+#evening .frame{height:95svh!important;width:auto!important;aspect-ratio:1/1;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#evening .frame::before,#evening .frame::after{display:none!important}
+#evening .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#evening .pic img{object-fit:contain!important}
+@media (max-aspect-ratio:1/1){#evening .frame{width:95vw!important;height:auto!important}}
 #hall .frame.tall{height:94vh;width:auto;aspect-ratio:400/533}
 @media(max-width:760px){.vncol{display:none}#hall .frame.tall{height:auto;width:min(92vw,calc(78vh * 400 / 533))}}
 #music{background:#c6dff0;position:fixed;inset:0;overflow:auto;cursor:pointer}
@@ -714,6 +723,14 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="evening" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="eveningtime.jpg" draggable="false" alt="An old record sleeve titled Evening Time: three women in patterned dresses and a smiling man at an electric organ, outdoors among palm trees, by Jackie Mittoo and the Soul Vendors" width="600" height="600">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="rocket" hidden>
   <div class="frame">
     <div class="pic">
@@ -917,7 +934,7 @@ body.on-info #logo{display:none}
         <button class="hallbtn" id="sidedoor" type="button" aria-label="The door on the right"></button>
       </div>
     </div>
-    <div class="vncol r" aria-hidden="true"></div>
+    <div class="vncol r"><button class="hallbird" id="hallbird" type="button" aria-label="The bird at the top right: a record"></button></div>
   </div>
   <div class="vnfrieze bottom" aria-hidden="true"></div>
 </main>
@@ -1295,6 +1312,8 @@ body.on-info #logo{display:none}
   const galaxy = document.getElementById('galaxy');
   galaxy.addEventListener('click', e => { location.hash = e.target.closest('#nebula') ? 'view' : e.target.closest('#brightstar') ? 'rocket' : e.target.closest('.pic') ? 'stars' : 'view'; });
   document.getElementById('rocket').addEventListener('click', () => { location.hash = 'galaxy'; });
+  document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
+  document.getElementById('evening').addEventListener('click', () => { location.hash = 'hall'; });
   // keep the nebula pressable wherever the picture is trimmed
   const nebula = document.getElementById('nebula'), gpic = nebula.parentElement;
   const placeNebula = () => {
@@ -1355,7 +1374,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1385,6 +1404,7 @@ body.on-info #logo{display:none}
     document.getElementById('beechwood').hidden = v !== '#beechwood';
     document.getElementById('donegal').hidden = v !== '#donegal';
     document.getElementById('rocket').hidden = v !== '#rocket';
+    document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
     document.getElementById('candle').hidden = v !== '#candle';
     document.getElementById('recorder').hidden = v !== '#recorder';
@@ -2700,7 +2720,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
