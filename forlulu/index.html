@@ -386,6 +386,7 @@ body.on-info #logo{display:none}
 #meadow .meadowbox .fullpic{inset:auto;top:10px;left:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
 .mplaces{position:absolute;inset:10px}
 .mborder{position:absolute;inset:0;pointer-events:none}.mborder .place{pointer-events:auto}
+.xplaces{position:absolute!important;z-index:6!important;pointer-events:none}.xplaces .place{pointer-events:auto}
 #finch .fullpic,#meadow .fullpic{pointer-events:none;-webkit-user-drag:none;user-select:none}
 .frame.mouseframe{height:min(92svh,790px,calc(95vw * 507 / 385));width:auto;aspect-ratio:385/507}
 .frame.tall{width:min(95vw,calc(95svh * 400 / 533));height:auto;aspect-ratio:400/533}
@@ -2368,7 +2369,37 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     { id: 's_two',   stage: 'stars', box: 'starplaces', fx: .55, fy: .62, title: 'Among the stars', hint: 'Leave something among the stars: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 's_three', stage: 'stars', box: 'starplaces', fx: .8,  fy: .28, title: 'Among the stars', hint: 'Leave something among the stars: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'b_rightlow', stage: 'meadow', box: 'mborder', cx: '93.75vw', cy: '70%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    // One place at the end of each path, and two among the birds of paradise (spots as fractions of the picture)
+    { id: 'e_bagpuss', stage: 'bagpuss', box: 'xp_bagpuss', fx: 0.24, fy: 0.74, title: 'Beside Bagpuss', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_rocket', stage: 'rocket', box: 'xp_rocket', fx: 0.2, fy: 0.12, title: 'By the little moon', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_candle', stage: 'candle', box: 'xp_candle', fx: 0.5, fy: 0.8, title: 'By the candle', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_beech', stage: 'beechwood', box: 'xp_beechwood', fx: 0.3, fy: 0.86, title: 'In the beech wood', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_donegal', stage: 'donegal', box: 'xp_donegal', fx: 0.42, fy: 0.66, title: 'On the road through the valley', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_finch', stage: 'finch', box: 'xp_finch', fx: 0.2, fy: 0.52, title: 'By the goldfinch', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_soup', stage: 'soup', box: 'xp_soup', fx: 0.82, fy: 0.8, title: 'Beside the soup', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_beetles', stage: 'beetles', box: 'xp_beetles', fx: 0.78, fy: 0.24, title: 'Among the beetles', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_hero', stage: 'hero', box: 'xp_hero', fx: 0.82, fy: 0.8, title: 'In his dream', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_iris', stage: 'iris', box: 'xp_iris', fx: 0.5, fy: 0.5, title: 'Among the irises', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_pattern', stage: 'pattern', box: 'xp_pattern', fx: 0.5, fy: 0.5, title: 'In the pattern', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_couple', stage: 'couple', box: 'xp_couple', fx: 0.56, fy: 0.05, title: 'With Paul and Gisèle', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_bird1', stage: 'bird', box: 'xp_bird', fx: 0.3, fy: 0.3, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_bird2', stage: 'bird', box: 'xp_bird', fx: 0.72, fy: 0.68, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
   ];
+  // Each end page gets a layer laid exactly over its picture, so the spots stay on the picture at any size
+  const XPIC = { bagpuss: '#bagpuss > img', rocket: '#rocket .pic', candle: '#candle .pic', beechwood: '#beechwood .pic', donegal: '#donegal .pic', finch: '#finch .fullpic', soup: '#soup .pic', beetles: '#beetles', hero: '#hero .pic', iris: '#iris', pattern: '#pattern', couple: '#couple .cbox', bird: '#bird .pic' };
+  Object.entries(XPIC).forEach(([stage, sel]) => {
+    const sec = document.getElementById(stage), box = document.createElement('div');
+    box.className = 'xplaces'; box.id = 'xp_' + stage; sec.append(box);
+    const fit = () => {
+      const pic = document.querySelector(sel); if (!pic || sec.hidden) return;
+      const a = pic.getBoundingClientRect(), b = sec.getBoundingClientRect();
+      box.style.left = (a.left - b.left + sec.scrollLeft) + 'px'; box.style.top = (a.top - b.top + sec.scrollTop) + 'px';
+      box.style.width = a.width + 'px'; box.style.height = a.height + 'px';
+    };
+    new ResizeObserver(fit).observe(document.querySelector(sel));
+    window.addEventListener('hashchange', () => { if (location.hash === '#' + stage) { requestAnimationFrame(fit); setTimeout(fit, 400); setTimeout(fit, 1500); } });
+    window.addEventListener('resize', fit);
+  });
   const IW = 1250, IH = 1000;
   const wrap = document.getElementById('places'), rpic = wrap.parentElement;
   const panel = document.getElementById('placepanel'), list = document.getElementById('pplist');
@@ -2534,7 +2565,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       counts(); renderList();
     }, () => {});
   };
-  const check = () => { if (['#herroom', '#meadow', '#stars'].includes(location.hash)) start(); };
+  const check = () => { if (['#herroom', '#meadow', '#stars', '#bagpuss', '#rocket', '#candle', '#beechwood', '#donegal', '#finch', '#soup', '#beetles', '#hero', '#iris', '#pattern', '#couple', '#bird'].includes(location.hash)) start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
