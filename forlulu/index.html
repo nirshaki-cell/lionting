@@ -214,11 +214,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 .treehit{position:absolute;inset:0;width:100%;height:100%;z-index:3}
 #tree,#woods,#sky,#hills,#vgrass{cursor:pointer;pointer-events:all}
 .treehit{pointer-events:none}
-.sendlink{position:absolute;z-index:3;display:grid;place-items:center;padding:0;border:0;background:transparent;cursor:pointer;font:italic 500 16px/1 "Cormorant",Georgia,serif;letter-spacing:.04em;color:#3a4540;white-space:nowrap}
-.deskenv{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 70%;transform:perspective(420px) rotateX(52deg) rotateZ(-7deg);filter:drop-shadow(0 1.5px 1.5px rgba(70,45,35,.28))}
-.sendlink svg{display:block;transition:transform .25s}
-.sendlink:hover svg{transform:translateY(-2px) rotate(-1.5deg)}
-.sendlink:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #send{align-content:center}
 .sendform{display:grid;justify-items:center;gap:12px;width:100%}
 .paperwrap{position:relative;container-type:size;height:min(84svh,calc(95vw * 2210 / 1554));aspect-ratio:1554/2210;box-shadow:0 24px 60px -20px #000c}
@@ -630,60 +625,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
       <img src="bureau.webp" alt="A hand-painted writing bureau with its lid open, pink pigeonholes inside, and dark green drawers painted with leaves, flowers and red hearts" width="1282" height="1296">
       <span id="flowers"></span>
       <button class="drawer" id="drawer" type="button" aria-label="Open the small drawer"></button>
-      <svg class="deskenv" id="deskenv" viewBox="0 0 150 100" aria-hidden="true">
-        <defs>
-          <linearGradient id="envpaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#e8decd"/></linearGradient>
-          <linearGradient id="envflap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ebdd"/><stop offset="1" stop-color="#ece2d1"/></linearGradient>
-          <radialGradient id="envwax" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#b67066"/><stop offset="1" stop-color="#7f3f39"/></radialGradient>
-        </defs>
-        <rect x="5" y="8" width="140" height="86" rx="1.5" fill="url(#envpaper)" stroke="#cdbfa8" stroke-width=".6"/>
-        <path d="M5.5 93.5 L 62 56 M144.5 93.5 L 88 56" stroke="#ddd1bd" stroke-width=".8"/>
-        <path d="M6 9 L 75 58 L 144 9 Z" fill="#000" opacity=".05" transform="translate(0 1.5)"/>
-        <path d="M6 9 L 75 58 L 144 9 Z" fill="url(#envflap)" stroke="#d3c6b0" stroke-width=".6" stroke-linejoin="round"/>
-        <g fill="none" stroke="#7d8c3a" stroke-width=".85" stroke-linecap="round" opacity=".95">
-          <path d="M16 13 C 34 27, 52 40, 68 50"/>
-          <path d="M134 13 C 116 27, 98 40, 82 50"/>
-          <path d="M10 88 C 10 78, 14 74, 20 74 C 25 74, 26 79, 22 80 C 19 81, 18 78, 20 77"/>
-          <path d="M140 88 C 140 78, 136 74, 130 74 C 125 74, 124 79, 128 80 C 131 81, 132 78, 130 77"/>
-          <path d="M10 88 C 18 87, 26 85, 34 86"/>
-          <path d="M140 88 C 132 87, 124 85, 116 86"/>
-        </g>
-        <g fill="#a9b6cc" stroke="#7d8c3a" stroke-width=".3" opacity=".9">
-          <path d="M30 23.5 c 2 -2.5, 5.5 -2.5, 7 -.5 c -2.5 1.4, -5 1.6, -7 .5 z"/>
-          <path d="M120 23.5 c -2 -2.5, -5.5 -2.5, -7 -.5 c 2.5 1.4, 5 1.6, 7 .5 z"/>
-          <path d="M45 34.5 c 2 -2.5, 5.5 -2.5, 7 -.5 c -2.5 1.4, -5 1.6, -7 .5 z"/>
-          <path d="M105 34.5 c -2 -2.5, -5.5 -2.5, -7 -.5 c 2.5 1.4, 5 1.6, 7 .5 z"/>
-          <path d="M58 44.5 c 2 -2.5, 5.5 -2.5, 7 -.5 c -2.5 1.4, -5 1.6, -7 .5 z"/>
-          <path d="M92 44.5 c -2 -2.5, -5.5 -2.5, -7 -.5 c 2.5 1.4, 5 1.6, 7 .5 z"/>
-        </g>
-        <g fill="#c98f86" opacity=".9">
-          <path d="M34 86 c -1.2 -1.6, -1 -4, 0 -5 c 1 1, 1.2 3.4, 0 5 z"/>
-          <path d="M116 86 c -1.2 -1.6, -1 -4, 0 -5 c 1 1, 1.2 3.4, 0 5 z"/>
-        </g>
-        <circle cx="75" cy="56" r="6.5" fill="url(#envwax)"/>
-        <circle cx="75" cy="56" r="4" fill="none" stroke="#c98f86" stroke-width=".5" opacity=".7"/>
-      </svg>
-      <button class="sendlink" id="sendlink" type="button" aria-label="Send a letter">
-        <svg viewBox="0 0 320 48" width="100%" height="100%" aria-hidden="true">
-          <defs>
-            <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7a5a"/><stop offset=".45" stop-color="#2f4a35"/><stop offset="1" stop-color="#1c2c21"/></linearGradient>
-            <linearGradient id="gilt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2a6"/><stop offset=".5" stop-color="#c8a55a"/><stop offset="1" stop-color="#7a5f24"/></linearGradient>
-          </defs>
-          <g transform="rotate(-6 160 24)">
-            <ellipse cx="160" cy="36" rx="132" ry="5" fill="#000" opacity=".16"/>
-            <path d="M22 16 C 14 16, 10 20, 10 24 C 10 28, 14 32, 22 32 H 118 V 16 Z" fill="url(#barrel)" stroke="#16231a" stroke-width="1"/>
-            <rect x="30" y="12" width="56" height="5" rx="2" fill="url(#gilt)"/>
-            <path d="M30 14 H 90" stroke="#7a5f24" stroke-width=".6"/>
-            <rect x="110" y="15" width="10" height="18" rx="1.5" fill="url(#gilt)" stroke="#7a5f24" stroke-width=".6"/>
-            <path d="M120 17 H 236 C 244 17, 248 20, 250 24 C 248 28, 244 31, 236 31 H 120 Z" fill="url(#barrel)" stroke="#16231a" stroke-width="1"/>
-            <path d="M140 21 C 160 18, 200 18, 228 21" stroke="#8fae7e" stroke-width="1.4" fill="none" opacity=".7"/>
-            <rect x="236" y="18" width="8" height="12" rx="1.5" fill="url(#gilt)" stroke="#7a5f24" stroke-width=".6"/>
-            <path d="M244 19 C 268 20, 290 22, 308 24 C 290 26, 268 28, 244 29 Z" fill="url(#gilt)" stroke="#7a5f24" stroke-width=".8"/>
-            <path d="M262 24 H 304" stroke="#5a4518" stroke-width=".9"/>
-            <circle cx="262" cy="24" r="2" fill="#5a4518"/>
-          </g>
-        </svg>
-      </button>
     </div>
   </div>
 </main>
@@ -1142,20 +1083,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
   };
   const drawerObs = new ResizeObserver(placeDrawer);
 
-  // "Send a letter", lettered on the open writing flap
-  const sendLink = document.getElementById('sendlink');
-  sendLink.style.cursor = 'default'; sendLink.setAttribute('aria-hidden', 'true'); sendLink.tabIndex = -1;
-  const placeSendLink = () => {
-    const W = bpic.clientWidth, H = bpic.clientHeight, k = Math.max(W / BW, H / BH);
-    const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
-    sendLink.style.left = (ox + 655 * k) + 'px'; sendLink.style.top = (oy + 476 * k) + 'px';
-    sendLink.style.width = (160 * k) + 'px'; sendLink.style.height = (24 * k) + 'px';
-    const env = document.getElementById('deskenv');
-    env.style.left = (ox + 470 * k) + 'px'; env.style.top = (oy + 430 * k) + 'px';
-    env.style.width = (150 * k) + 'px'; env.style.height = (100 * k) + 'px';
-  };
-  const sendObs = new ResizeObserver(placeSendLink);
-  sendObs.observe(bpic);
   drawerObs.observe(bpic);
 
   // On the envelope: lilac leaves go back to the desk, the seal opens the letter
