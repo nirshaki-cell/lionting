@@ -73,10 +73,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #mouse .frame{background:transparent!important;padding:0!important;box-shadow:none!important}
 #mouse .frame::before,#mouse .frame::after{display:none!important}
 #mouse .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#galaxy{background:#1a1f36!important;overflow:hidden}
+#galaxy{background:#05070d!important;overflow:hidden}
 #galaxy > *:not(.dreambg){position:relative;z-index:1}
 #galaxy .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important;cursor:pointer}
 #galaxy .frame::before,#galaxy .frame::after{display:none!important}
+#galaxy .pic img{object-position:50% 60%}
 #galaxy .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #galaxy{cursor:pointer}
 @media (max-aspect-ratio:1/1){#galaxy .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
@@ -594,7 +595,7 @@ body.on-info #logo{display:none}
 <main class="stage" id="galaxy" hidden>
   <div class="frame">
     <div class="pic">
-      <img src="galaxy.jpg" draggable="false" alt="The Milky Way stretching across a deep blue and violet night sky, thick with stars" width="616" height="411">
+      <img src="galaxy.jpg" draggable="false" alt="A great spiral galaxy tilted across a black sky full of coloured stars, with a glowing red and orange nebula below it" width="1024" height="1024">
     </div>
   </div>
 </main>
