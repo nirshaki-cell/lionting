@@ -160,6 +160,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 #introread .dear:focus-visible,#introread .body:focus-visible{outline:2px solid #a9cbb0;outline-offset:4px}
 #introtext::placeholder{color:#7f9a86;font-style:italic}
 #introtext[readonly]{cursor:pointer}
+#introedit{position:absolute;right:28%;bottom:12%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #6f8f78;background:#eef4ee;color:#1f3326;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
+#introedit:hover{opacity:1}
+#introedit[hidden]{display:none}
+#introedit:focus-visible{outline:2px solid #1f3326;outline-offset:2px}
 #introst{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
 #welcome h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(34px,min(15vmin,12vw),200px)/1 "Smythe",Georgia,serif;letter-spacing:.05em;color:#a9cbb0;-webkit-text-stroke:.045em #1a2a1e;paint-order:stroke fill;cursor:pointer}
 #welcome h1:focus-visible{outline:2px solid #1a2a1e;outline-offset:.15em}
@@ -545,6 +549,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
     <div id="introread"><p class="dear" role="link" tabindex="0" aria-label="Back to the front page"></p><p class="body" role="link" tabindex="0" aria-label="On to the cottage"></p></div>
     <p id="introst" role="status"></p>
   </div>
+  <button id="introedit" type="button" hidden aria-label="Edit the introduction" title="Edit the introduction"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z M14 6 L18 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
 </main>
 
 <main class="stage" id="beetles" hidden role="img" aria-label="Cream Art Nouveau beetles with leafy flourishes, repeated in rows across a soft green page"></main>
@@ -2097,7 +2102,18 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     owner = user ? ((await user.isOwner()) ?? false) : false;
     if (!db) { showRead(BAKED_INTRO); return; }
     doc = db.doc('myletter/intro');
-    if (owner) { ta.readOnly = false; ta.hidden = false; rd.hidden = true; ta.placeholder = 'Write the introduction here…'; st.textContent = 'Only you can type here. It saves as you write.'; }
+    if (owner) {
+      ta.readOnly = false; ta.placeholder = 'Write the introduction here…';
+      const pen = document.getElementById('introedit'); pen.hidden = false;
+      const setEdit = on => {
+        ta.hidden = !on; rd.hidden = on;
+        pen.setAttribute('aria-label', on ? 'Finish editing' : 'Edit the introduction'); pen.title = pen.getAttribute('aria-label');
+        st.textContent = on ? 'Only you can type here. It saves as you write. Press the pen again when you’re done.' : '';
+        if (on) ta.focus(); else { clearTimeout(timer); save(); showRead(ta.value); }
+      };
+      pen.addEventListener('click', e => { e.stopPropagation(); setEdit(ta.hidden); });
+      window.addEventListener('hashchange', () => { if (location.hash !== '#intro' && !ta.hidden) setEdit(false); });
+    }
     doc.onSnapshot(snap => {
       const d = snap.exists ? (snap.data() || {}) : {};
       const v = typeof d.text === 'string' ? d.text : '';
