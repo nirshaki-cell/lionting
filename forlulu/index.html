@@ -269,6 +269,20 @@ body.on-info #logo{display:none}
 #irishfire:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #soup{background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat;cursor:pointer}
 #soup .frame{width:min(92vw,calc(86svh * 800 / 533));aspect-ratio:800/533;height:auto}
+.luluslot{position:absolute;z-index:3;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 2px 2px #0004)}
+.luluslot[hidden]{display:none}.luluslot svg{display:block;width:100%;height:100%}
+.luluslot:hover{filter:drop-shadow(0 0 6px #f3dc9c) drop-shadow(0 2px 2px #0004)}
+#fromlulu{position:fixed;inset:0;padding:0;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#1d3326,#0f1b14);cursor:pointer}
+#fromlulu[hidden]{display:none}
+#flcol{max-width:1100px;margin:0 auto;padding:6svh 20px 10svh;cursor:auto}
+#flcol h2{margin:0 0 4svh;text-align:center;font:400 clamp(28px,3vmin + 14px,46px)/1.2 "Smythe",Georgia,serif;color:#e6cf8f}
+#fllist{display:grid;gap:6svh}
+.flletter h3{margin:0 0 14px;text-align:center;font:italic 500 clamp(16px,1.2vmin + 10px,22px) "Cormorant",Georgia,serif;color:#d6e4d2}
+.flpages{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.flpages img{height:min(70svh,640px);max-width:92vw;width:auto;object-fit:contain;background:#f4efe4;box-shadow:0 0 30px 6px rgba(255,255,255,.18),0 20px 50px -20px #000;cursor:zoom-in}
+#flempty{text-align:center;font:italic clamp(16px,1.2vmin + 10px,21px)/1.6 "Cormorant",Georgia,serif;color:#d6e4d2}
+#flbig{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0b1410ee;cursor:zoom-out}
+#flbig[hidden]{display:none}#flbig img{max-width:96vw;max-height:96svh;object-fit:contain}
 .inkwell{position:absolute;z-index:3;display:block;cursor:pointer;filter:drop-shadow(0 2px 2px #0005)}
 .inkwell svg{display:block;width:100%;height:100%}
 .inkwell:hover{filter:drop-shadow(0 0 6px #f3dc9c) drop-shadow(0 2px 2px #0005)}
@@ -763,6 +777,15 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="fromlulu" hidden>
+  <div id="flcol">
+    <h2>Letters from Lulu</h2>
+    <div id="fllist"></div>
+    <p id="flempty" hidden>No letters here yet. When a letter comes through the inkwell, it will appear here.</p>
+  </div>
+  <div id="flbig" hidden><img alt=""></div>
+</main>
+
 <main class="stage" id="inside" hidden>
   <svg class="deskbg" id="deskbg" aria-hidden="true"></svg>
   <div class="frame bureau">
@@ -770,6 +793,9 @@ body.on-info #logo{display:none}
       <img src="bureau.webp" alt="A hand-painted writing bureau with its lid open, pink pigeonholes inside, and dark green drawers painted with leaves, flowers and red hearts" width="1282" height="1296">
       <span id="flowers"></span>
       <button class="drawer" id="drawer" type="button" aria-label="Open the small drawer"></button>
+      <button class="luluslot" id="luluslot" type="button" hidden aria-label="A letter from Lulu, tucked in the pigeonhole" title="Letters from Lulu">
+        <svg viewBox="0 0 40 60" aria-hidden="true"><path d="M8 58 L10 14 L30 10 L32 56 Z" fill="#fbf4e6" stroke="#8a7a66" stroke-width="1"/><path d="M10 14 L20 24 L30 10" fill="none" stroke="#8a7a66" stroke-width="1"/><circle cx="20" cy="26" r="3.2" fill="#b5524a"/></svg>
+      </button>
       <a class="inkwell" id="inkwell" href="https://drive.google.com/drive/folders/1COrKyBlwWYnF0EhtL3NXzGApvIuLEKLM" target="_blank" rel="noopener noreferrer" aria-label="The inkwell: send me photos of your letters (opens a shared folder)" title="Send me your letters">
         <svg viewBox="0 0 80 100" aria-hidden="true">
           <path d="M58 6 C 50 18, 44 34, 41 56" fill="none" stroke="#5b4a3a" stroke-width="1.6"/>
@@ -1092,7 +1118,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1111,6 +1137,7 @@ body.on-info #logo{display:none}
     document.getElementById('view').hidden = v !== '#view';
     document.getElementById('stars').hidden = v !== '#stars';
     document.getElementById('galaxy').hidden = v !== '#galaxy';
+    document.getElementById('fromlulu').hidden = v !== '#fromlulu';
     document.getElementById('etching').hidden = v !== '#etching';
     document.getElementById('clouds').hidden = v !== '#clouds';
     document.getElementById('couple').hidden = v !== '#couple';
@@ -1289,6 +1316,16 @@ body.on-info #logo{display:none}
     inkwell.style.width = (72 * k) + 'px'; inkwell.style.height = (90 * k) + 'px';
   };
   new ResizeObserver(placeInk).observe(bpic);
+  // A letter from Lulu tucked into the first pigeonhole opens the page of her letters (Claude version only)
+  const slot = document.getElementById('luluslot');
+  slot.addEventListener('click', e => { e.stopPropagation(); location.hash = 'fromlulu'; });
+  const placeSlot = () => {
+    const W = bpic.clientWidth, H = bpic.clientHeight, k = Math.max(W / BW, H / BH);
+    const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
+    slot.style.left = (ox + 318 * k) + 'px'; slot.style.top = (oy + 290 * k) + 'px';
+    slot.style.width = (52 * k) + 'px'; slot.style.height = (86 * k) + 'px';
+  };
+  new ResizeObserver(placeSlot).observe(bpic);
   const drawerObs = new ResizeObserver(placeDrawer);
 
   drawerObs.observe(bpic);
@@ -2397,6 +2434,43 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     d.style.backgroundImage = 'url(' + im.getAttribute('src') + ')';
     m.prepend(d);
   });
+}
+</script>
+<script>
+{
+  // Lulu's letters: photos added from the shared Drive folder by a scheduled task, kept in the "fromlulu" collection
+  const sec = document.getElementById('fromlulu'), list = document.getElementById('fllist'), empty = document.getElementById('flempty'), big = document.getElementById('flbig');
+  sec.addEventListener('click', e => { if (!e.target.closest('img') && !e.target.closest('#flbig')) location.hash = 'inside'; });
+  big.addEventListener('click', e => { e.stopPropagation(); big.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') big.hidden = true; });
+  const fmt = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
+  const src = id => /^[A-Za-z0-9_-]{8,64}$/.test(id) ? '/_blob/' + id : '';
+  const render = docs => {
+    list.textContent = '';
+    const letters = docs.map(d => d.data() || {}).filter(x => Array.isArray(x.photos) && x.photos.length)
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    empty.hidden = letters.length > 0;
+    letters.forEach(l => {
+      const box = document.createElement('section'); box.className = 'flletter';
+      const h = document.createElement('h3'); h.textContent = 'Her letter of ' + fmt(String(l.date || '')); box.append(h);
+      const pg = document.createElement('div'); pg.className = 'flpages';
+      l.photos.forEach((id, i) => {
+        const u = src(String(id)); if (!u) return;
+        const im = document.createElement('img'); im.src = u; im.loading = 'lazy';
+        im.alt = 'Lulu’s handwritten letter, page ' + (i + 1) + ' (press to see it larger)';
+        im.addEventListener('click', e => { e.stopPropagation(); big.querySelector('img').src = u; big.hidden = false; });
+        pg.append(im);
+      });
+      box.append(pg); list.append(box);
+    });
+  };
+  (async () => {
+    const use = n => { try { return window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
+    const db = await use('db');
+    if (!db) return;                                    // GitHub copy: her letters stay private to the Claude version
+    document.getElementById('luluslot').hidden = false;
+    db.collection('fromlulu').onSnapshot(snap => render(snap.docs), () => {});
+  })();
 }
 </script>
 </body>
