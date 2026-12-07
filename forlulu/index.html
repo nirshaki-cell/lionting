@@ -62,6 +62,8 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #meadow .meadowbox .fullpic{top:0!important;left:0!important;width:100%!important;height:100%!important}
 #meadow .meadowbox .mplaces{inset:0!important}
 #meadow .meadowbox .mgrass{left:0!important;right:0!important;bottom:0!important;height:47%!important}
+#bptrain{position:absolute!important;z-index:3;display:block;border-radius:30px;cursor:pointer}
+#bptrain:focus-visible{outline:3px solid #fff8}
 #robin .fullpic,#irish .fullpic,#bagpuss img,#finch .fullpic{padding:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #robin .fullhit{inset:clamp(24px,5vmin,48px)!important;width:calc(100% - 2 * clamp(24px,5vmin,48px))!important;height:calc(100% - 2 * clamp(24px,5vmin,48px))!important}
 #music .ttwrap{padding:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
@@ -851,6 +853,7 @@ body.on-info #logo{display:none}
 
 <main class="stage" id="bagpuss" hidden>
   <img src="bagpuss.jpg" draggable="false" alt="A large saggy cloth cat with pink and cream stripes lying on a dark cushion beside a toy train, in an old faded photograph" width="1200" height="800">
+  <a id="bptrain" href="https://www.youtube.com/watch?v=XCS6nnQWFSI&amp;list=PLLhOnau-tupR9j5yizKawnOF7fLkDKL4e" target="lulumusic" aria-label="The toy train: watch an episode on YouTube (opens in the music tab)"></a>
 </main>
 
 <main class="stage" id="welcome" hidden>
@@ -1251,7 +1254,19 @@ body.on-info #logo{display:none}
   document.getElementById('mouse').addEventListener('click', () => { location.hash = 'cottage'; });
   // The lock or the key on the mouse's door leads through to the cat; pressing the cat goes back to the mouse
   document.querySelectorAll('.mousebtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); location.hash = 'bagpuss'; }));
-  document.getElementById('bagpuss').addEventListener('click', () => { location.hash = 'mouse'; });
+  document.getElementById('bagpuss').addEventListener('click', e => { if (!e.target.closest('#bptrain')) location.hash = 'mouse'; });
+  // The toy train opens the episode in the shared music tab, which replaces any tune playing there
+  const bptrain = document.getElementById('bptrain'), bpimg = bptrain.previousElementSibling;
+  const placeTrain = () => {
+    const r = bpimg.getBoundingClientRect(), sr = bpimg.parentElement.getBoundingClientRect();
+    const cs = getComputedStyle(bpimg), pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0;
+    const W = r.width - 2 * pl, H = r.height - 2 * pt, k = Math.max(W / 1200, H / 800);
+    const ox = r.left - sr.left + pl + (W - 1200 * k) / 2, oy = r.top - sr.top + pt + (H - 800 * k) / 2;
+    bptrain.style.left = (ox + 730 * k) + 'px'; bptrain.style.top = (oy + 535 * k) + 'px';
+    bptrain.style.width = (370 * k) + 'px'; bptrain.style.height = (170 * k) + 'px';
+  };
+  new ResizeObserver(placeTrain).observe(bpimg);
+  window.addEventListener('hashchange', () => { if (location.hash === '#bagpuss') requestAnimationFrame(placeTrain); });
   document.getElementById('meadow').addEventListener('click', () => { location.hash = 'cottage'; });
   document.getElementById('finch').addEventListener('click', () => { location.hash = 'cottage'; });
   const woods = document.getElementById('woods');
