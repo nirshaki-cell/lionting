@@ -103,7 +103,17 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #treeinside .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important}
 #treeinside .frame::before,#treeinside .frame::after{display:none!important}
 #treeinside .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#treeinside .pic img{object-position:45% 50%}
+#treeinside .pic img{object-position:50% 50%}
+#treeinside .wpsvg{position:absolute;inset:0;width:100%;height:100%}
+#tilamp{fill:transparent;cursor:pointer}
+#tilamp:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
+#candle{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#candle > *:not(.dreambg){position:relative;z-index:1}
+#candle .frame{height:95svh!important;width:auto!important;aspect-ratio:503/609;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#candle .frame::before,#candle .frame::after{display:none!important}
+#candle .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#candle .pic img{object-fit:contain!important}
+@media (max-aspect-ratio:503/609){#candle .frame{width:95vw!important;height:auto!important}}
 @media (max-aspect-ratio:1/1){#treeinside .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 @media (max-aspect-ratio:1/1){#treehouse .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 @media (max-aspect-ratio:1/1){#woodpath .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
@@ -671,6 +681,15 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="treeinside.jpg" draggable="false" alt="Inside the tree house: a curved wooden room with round windows looking out on mossy branches, a bench piled with woven cushions, and a small wooden table with a lantern" width="1296" height="729">
+      <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/></svg>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="candle" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="candle.jpg" draggable="false" alt="A drawing of a young woman with loosely sketched hair and closed eyes, her face and shoulders lit warm gold by the candle she holds in both hands" width="503" height="609">
     </div>
   </div>
 </main>
@@ -1102,7 +1121,9 @@ body.on-info #logo{display:none}
   document.getElementById('wppath').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treehouse'; } });
   document.getElementById('treehouse').addEventListener('click', e => { location.hash = e.target.closest('#thhouse') ? 'treeinside' : 'woodpath'; });
   document.getElementById('thhouse').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treeinside'; } });
-  document.getElementById('treeinside').addEventListener('click', () => { location.hash = 'treehouse'; });
+  document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : 'treehouse'; });
+  document.getElementById('tilamp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'candle'; } });
+  document.getElementById('candle').addEventListener('click', () => { location.hash = 'treeinside'; });
   document.getElementById('iris').addEventListener('click', () => { location.hash = 'bluebells'; });
   document.getElementById('mouse').addEventListener('click', () => { location.hash = 'cottage'; });
   // The lock or the key on the mouse's door leads through to the cat; pressing the cat goes back to the mouse
@@ -1186,7 +1207,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#treehouse', '#treeinside', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#treehouse', '#treeinside', '#candle', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1214,6 +1235,7 @@ body.on-info #logo{display:none}
     document.getElementById('woodpath').hidden = v !== '#woodpath';
     document.getElementById('treehouse').hidden = v !== '#treehouse';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
+    document.getElementById('candle').hidden = v !== '#candle';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
     document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('welcome').hidden = v !== '';
@@ -2497,7 +2519,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#treehouse', '#treeinside', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
