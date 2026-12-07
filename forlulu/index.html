@@ -68,6 +68,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #clouds img,#etching img,#couple .cbox{box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #dog .dogbg,#inside .deskbg{display:none!important}
 #robin>.fullpic,#robin>.fullhit,#irish>.fullpic,#irish>button,#finch>.fullpic,#bagpuss>img,#clouds>img,#etching>img{position:absolute!important}
+#mouse{background:#e9efe6!important;overflow:hidden}
+#mouse > *:not(.dreambg){position:relative;z-index:1}
+#mouse .frame{background:transparent!important;padding:0!important;box-shadow:none!important}
+#mouse .frame::before,#mouse .frame::after{display:none!important}
+#mouse .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 </style>
 </head>
 <body>
@@ -2307,7 +2312,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
