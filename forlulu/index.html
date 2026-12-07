@@ -1624,10 +1624,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 
 <script>
 {
-  // Garden birdsong, made in the browser. Clear outside (the cottage and the view), soft and distant indoors.
+  // Garden birdsong, made in the browser. It sings clearly on every page.
   // Browsers only allow sound after the visitor presses something, so it starts on her first press.
   let ctx = null, master = null, bus = null, timer = null;
-  const outside = () => ['', '#cottage', '#view', '#bluebells', '#robin'].includes(location.hash);
   const R = (a, b) => a + Math.random() * (b - a);
 
   const init = () => {
@@ -1797,7 +1796,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const update = () => {
     if (!ctx) return;
     master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(outside() ? .3 : .07, ctx.currentTime, 1.2);
+    master.gain.setTargetAtTime(.3, ctx.currentTime, 1.2);
   };
 
   const wake = () => {
