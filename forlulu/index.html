@@ -105,7 +105,27 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #treeinside .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #treeinside .pic img{object-position:50% 50%}
 #treeinside .wpsvg{position:absolute;inset:0;width:100%;height:100%}
-#tilamp{fill:transparent;cursor:pointer}
+#tilamp,#tibox{fill:transparent;cursor:pointer}
+#tibox:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
+#recorder{position:fixed;inset:0;overflow:auto;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#f6ead4 0%,#e3c9a0 60%,#c9a476 100%)!important;display:grid;place-items:center}
+#recorder[hidden]{display:none}
+#reccol{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 16px;width:min(92vw,820px);cursor:default}
+#recsvg{width:min(86vw,108svh,760px);height:auto;cursor:pointer;filter:drop-shadow(0 18px 26px #5a3a1e55)}
+#recsvg:focus-visible{outline:3px solid #7d4a33;outline-offset:6px;border-radius:24px}
+#recorder .reel{transform-box:fill-box;transform-origin:center}
+#recorder.playing .reel{animation:reelspin 3.2s linear infinite}
+#recorder.playing #reelR{animation-duration:2.4s}
+#recorder.playing #reclight{fill:#d8492f}
+@keyframes reelspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#recorder.playing .reel{animation:none}}
+#reclist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#reclist li{display:flex;align-items:center;gap:6px}
+#reclist .recpick{font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;border:1px solid #7d4a33;background:#fbf4e6;color:#3a2418;cursor:pointer}
+#reclist .recpick[aria-pressed="true"]{background:#7d4a33;color:#fbf4e6}
+#reclist .sheetdel{position:static!important;font-size:12px;color:#7d4a33}
+#recsvg:focus{outline:none}
+#recctl .photolink{color:#5a3422!important;text-decoration-color:#5a342288}
+#recst{margin:0;min-height:1.3em;color:#3a2418;font-size:15px;text-align:center}
 #tilamp:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
 #candle{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #candle > *:not(.dreambg){position:relative;z-index:1}
@@ -681,7 +701,7 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="treeinside.jpg" draggable="false" alt="Inside the tree house: a curved wooden room with round windows looking out on mossy branches, a bench piled with woven cushions, and a small wooden table with a lantern" width="1296" height="729">
-      <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/></svg>
+      <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/><rect id="tibox" x="978" y="358" width="198" height="112" rx="8" role="button" tabindex="0" aria-label="The wooden box on the side table"/></svg>
     </div>
   </div>
 </main>
@@ -691,6 +711,58 @@ body.on-info #logo{display:none}
     <div class="pic">
       <img src="candle.jpg" draggable="false" alt="A drawing of a young woman with loosely sketched hair and closed eyes, her face and shoulders lit warm gold by the candle she holds in both hands" width="503" height="609">
     </div>
+  </div>
+</main>
+
+<main class="stage" id="recorder" hidden>
+  <div id="reccol">
+    <svg id="recsvg" viewBox="0 0 800 600" role="button" tabindex="0" aria-label="The tape recorder: press to play or pause a recording">
+      <defs>
+        <linearGradient id="rcase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3cf9c"/><stop offset="1" stop-color="#c9b077"/></linearGradient>
+        <radialGradient id="rtape" cx=".5" cy=".5" r=".5"><stop offset=".3" stop-color="#5a3a26"/><stop offset="1" stop-color="#7a5236"/></radialGradient>
+        <linearGradient id="rlid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b6247"/><stop offset="1" stop-color="#7d4a33"/></linearGradient>
+      </defs>
+      <path d="M300 60 Q300 34 326 34 L474 34 Q500 34 500 60 L500 78 L470 78 L470 60 L330 60 L330 78 L300 78 Z" fill="#4a3226"/>
+      <rect x="40" y="70" width="720" height="500" rx="46" fill="#4b443b"/>
+      <rect x="54" y="84" width="692" height="472" rx="36" fill="url(#rcase)"/>
+      <rect x="54" y="84" width="692" height="472" rx="36" fill="none" stroke="#fff6" stroke-width="2"/>
+      <g fill="#3d3229">
+        <rect x="78" y="200" width="30" height="5" rx="2"/><rect x="78" y="214" width="30" height="5" rx="2"/><rect x="78" y="228" width="30" height="5" rx="2"/><rect x="78" y="242" width="30" height="5" rx="2"/><rect x="78" y="256" width="30" height="5" rx="2"/><rect x="78" y="270" width="30" height="5" rx="2"/><rect x="78" y="284" width="30" height="5" rx="2"/><rect x="78" y="298" width="30" height="5" rx="2"/><rect x="78" y="312" width="30" height="5" rx="2"/><rect x="78" y="326" width="30" height="5" rx="2"/>
+        <rect x="692" y="200" width="30" height="5" rx="2"/><rect x="692" y="214" width="30" height="5" rx="2"/><rect x="692" y="228" width="30" height="5" rx="2"/><rect x="692" y="242" width="30" height="5" rx="2"/><rect x="692" y="256" width="30" height="5" rx="2"/><rect x="692" y="270" width="30" height="5" rx="2"/><rect x="692" y="284" width="30" height="5" rx="2"/><rect x="692" y="298" width="30" height="5" rx="2"/><rect x="692" y="312" width="30" height="5" rx="2"/><rect x="692" y="326" width="30" height="5" rx="2"/>
+      </g>
+      <path d="M290 118 L510 118 Q528 118 528 136 L528 236 Q528 262 502 262 L298 262 Q272 262 272 236 L272 136 Q272 118 290 118 Z" fill="url(#rlid)"/>
+      <rect x="276" y="186" width="248" height="6" fill="#3a2418"/>
+      <rect x="368" y="128" width="64" height="20" rx="4" fill="#d9d3c4" opacity=".85"/>
+      <circle cx="400" cy="160" r="7" fill="#c8a55a"/>
+      <g id="recknobs">
+        <circle cx="176" cy="150" r="34" fill="#efe6d2" stroke="#8f7f63" stroke-width="2"/><circle cx="176" cy="150" r="18" fill="#b39566"/><circle cx="176" cy="150" r="7" fill="#6e5636"/>
+        <circle cx="624" cy="150" r="34" fill="#efe6d2" stroke="#8f7f63" stroke-width="2"/><circle cx="624" cy="150" r="18" fill="#b39566"/><circle cx="624" cy="150" r="7" fill="#6e5636"/>
+        <rect x="230" y="200" width="22" height="22" rx="4" fill="#7d4a33"/><rect x="548" y="200" width="22" height="22" rx="4" fill="#7d4a33"/>
+        <circle id="reclight" cx="400" cy="290" r="9" fill="#6b5a3e"/>
+      </g>
+      <g id="reelL" class="reel">
+        <circle cx="240" cy="410" r="122" fill="#e9e3d3" fill-opacity=".55" stroke="#a59a83" stroke-width="2"/>
+        <circle cx="240" cy="410" r="82" fill="url(#rtape)"/>
+        <circle cx="240" cy="410" r="40" fill="#d7d0bf" stroke="#8f8673" stroke-width="2"/>
+        <path d="M240 410 L240 296 M240 410 L339 467 M240 410 L141 467" stroke="#d7d0bf" stroke-width="26" stroke-linecap="round" opacity=".7"/>
+        <path d="M240 400 L240 388 M249 415 L259 421 M231 415 L221 421" stroke="#4a3f33" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="240" cy="410" r="6" fill="#4a3f33"/>
+      </g>
+      <g id="reelR" class="reel">
+        <circle cx="560" cy="410" r="122" fill="#e9e3d3" fill-opacity=".55" stroke="#a59a83" stroke-width="2"/>
+        <circle cx="560" cy="410" r="66" fill="url(#rtape)"/>
+        <circle cx="560" cy="410" r="40" fill="#d7d0bf" stroke="#8f8673" stroke-width="2"/>
+        <path d="M560 410 L560 296 M560 410 L659 467 M560 410 L461 467" stroke="#d7d0bf" stroke-width="26" stroke-linecap="round" opacity=".7"/>
+        <path d="M560 400 L560 388 M569 415 L579 421 M551 415 L541 421" stroke="#4a3f33" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="560" cy="410" r="6" fill="#4a3f33"/>
+      </g>
+      <circle cx="400" cy="340" r="16" fill="#e6e0d0" stroke="#8f8673" stroke-width="2"/>
+      <rect x="368" y="520" width="64" height="14" rx="3" fill="#8f8673"/>
+    </svg>
+    <ol id="reclist" aria-label="Recordings"></ol>
+    <p id="recst" role="status"></p>
+    <div id="recctl" hidden><button class="photolink" type="button" id="recadd">add a recording</button><input type="file" id="recfile" accept="audio/*" multiple hidden></div>
+    <audio id="recaudio" preload="none"></audio>
   </div>
 </main>
 
@@ -1121,7 +1193,8 @@ body.on-info #logo{display:none}
   document.getElementById('wppath').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treehouse'; } });
   document.getElementById('treehouse').addEventListener('click', e => { location.hash = e.target.closest('#thhouse') ? 'treeinside' : 'woodpath'; });
   document.getElementById('thhouse').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treeinside'; } });
-  document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : 'treehouse'; });
+  document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : e.target.closest('#tibox') ? 'recorder' : 'treehouse'; });
+  document.getElementById('tibox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'recorder'; } });
   document.getElementById('tilamp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'candle'; } });
   document.getElementById('candle').addEventListener('click', () => { location.hash = 'treeinside'; });
   document.getElementById('iris').addEventListener('click', () => { location.hash = 'bluebells'; });
@@ -1207,7 +1280,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#treehouse', '#treeinside', '#candle', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1236,6 +1309,7 @@ body.on-info #logo{display:none}
     document.getElementById('treehouse').hidden = v !== '#treehouse';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
     document.getElementById('candle').hidden = v !== '#candle';
+    document.getElementById('recorder').hidden = v !== '#recorder';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
     document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('welcome').hidden = v !== '';
@@ -2564,6 +2638,89 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     document.getElementById('luluslot').hidden = false;
     db.collection('fromlulu').onSnapshot(snap => render(snap.docs), () => {});
   })();
+}
+</script>
+<script>
+{
+  // The tape recorder in the tree house: the owner adds recordings of his voice; she presses the recorder to hear them.
+  const sec = document.getElementById('recorder'), svg = document.getElementById('recsvg'), list = document.getElementById('reclist');
+  const st = document.getElementById('recst'), ctl = document.getElementById('recctl'), file = document.getElementById('recfile'), au = document.getElementById('recaudio');
+  let items = [], cur = 0, owner = false, doc = null, started = false;
+  const src = id => '/_blob/' + id;
+  const fmt = d => { try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+  const render = () => {
+    list.innerHTML = '';
+    items.forEach((it, i) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'recpick'; b.textContent = (it.title || ('Recording ' + (i + 1)));
+      b.setAttribute('aria-pressed', String(i === cur));
+      b.addEventListener('click', () => { cur = i; render(); play(); });
+      li.append(b);
+      if (owner) {
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'sheetdel'; del.textContent = 'remove';
+        let armed = false;
+        del.addEventListener('click', async () => {
+          if (!armed) { armed = true; del.textContent = 'press again to remove'; setTimeout(() => { armed = false; del.textContent = 'remove'; }, 4000); return; }
+          if (i === cur) stop();
+          items = items.filter((_, j) => j !== i); cur = Math.max(0, Math.min(cur, items.length - 1)); render(); await save();
+          const a = await useCap('assets'); if (a) a.delete(it.id).catch(() => {});
+        });
+        li.append(del);
+      }
+      list.append(li);
+    });
+    if (!items.length) st.textContent = owner ? 'Add a recording and she can play it here.' : (doc ? 'There’s nothing on the tape yet.' : 'Recordings play in the Claude version of our world.');
+  };
+  const stop = () => { au.pause(); sec.classList.remove('playing'); };
+  const play = () => {
+    const it = items[cur]; if (!it) { render(); return; }
+    if (au.dataset.id !== it.id) { au.src = src(it.id); au.dataset.id = it.id; }
+    au.play().then(() => { sec.classList.add('playing'); st.textContent = 'Playing: ' + (it.title || 'a recording') + '. Press the recorder to pause.'; })
+      .catch(() => { st.textContent = 'That recording couldn’t play just now.'; });
+  };
+  au.addEventListener('ended', () => { sec.classList.remove('playing'); if (cur < items.length - 1) { cur++; render(); st.textContent = 'Press the recorder to play the next one.'; } else st.textContent = ''; });
+  const toggle = () => { if (sec.classList.contains('playing')) { stop(); st.textContent = 'Paused.'; } else play(); };
+  svg.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  sec.addEventListener('click', e => { if (!e.target.closest('#reclist,#recctl,#recst')) { stop(); location.hash = 'treeinside'; } });
+  window.addEventListener('hashchange', () => { if (location.hash !== '#recorder') stop(); });
+  const save = async () => {
+    if (!owner || !doc) return;
+    try { await doc.set({ items, updatedAt: new Date().toISOString() }); st.textContent = 'Saved.'; }
+    catch (e) { st.textContent = 'Couldn’t save just now. Try again.'; }
+  };
+  document.getElementById('recadd').addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const files = [...file.files]; file.value = '';
+    if (!files.length) return;
+    const assets = await useCap('assets').catch(() => null);
+    if (!assets) { st.textContent = 'Recordings can’t be added here.'; return; }
+    for (let i = 0; i < files.length; i++) {
+      st.textContent = 'Adding recording ' + (i + 1) + ' of ' + files.length + '…';
+      try {
+        const f = files[i], r = await assets.upload(f, f.type ? undefined : { type: 'audio/mp4' });
+        items.push({ id: r.id, title: fmt(Date.now()), addedAt: new Date().toISOString() }); cur = items.length - 1; render();
+      } catch (e) { st.textContent = (e && e.code === 'too_large') ? 'That recording is too large. Try a shorter one.' : 'That recording couldn’t be added. Try again.'; return; }
+    }
+    await save();
+  });
+  const start = async () => {
+    if (started) return; started = true;
+    const db = await useCap('db').catch(() => null), user = await useCap('user').catch(() => null);
+    owner = user ? ((await user.isOwner()) ?? false) : false;
+    if (!db) { render(); return; }
+    doc = db.doc('myletter/recordings');
+    ctl.hidden = !owner;
+    doc.onSnapshot(snap => {
+      const d = snap.exists ? (snap.data() || {}) : {};
+      items = Array.isArray(d.items) ? d.items.filter(x => x && /^[A-Za-z0-9_-]{8,64}$/.test(x.id)) : [];
+      cur = Math.min(cur, Math.max(0, items.length - 1));
+      if (!items.length || st.textContent === 'Saved.') st.textContent = '';
+      render();
+    }, () => render());
+  };
+  const check = () => { if (location.hash === '#recorder') start(); };
+  window.addEventListener('hashchange', check); check();
 }
 </script>
 </body>
