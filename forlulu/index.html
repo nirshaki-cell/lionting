@@ -2530,9 +2530,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     { id: 'sideboard', x1: 1062, y1: 640, x2: 1222, y2: 900, title: 'The sideboard',   hint: 'Leave a keepsake: a picture or drawing, a note, a link, or all three.', kinds: ['text', 'link', 'pic'] },
     // The garden at the back (the meadow): spots in the picture, as percentages of it
     { id: 'g_willow', stage: 'meadow', box: 'mplaces', l: 22, t: 30, w: 26, h: 24, title: 'Under the willow', hint: 'Leave something under the big willow: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
-    { id: 'g_river',  stage: 'meadow', box: 'mplaces', l: 50, t: 44, w: 14, h: 9,  title: 'By the river',     hint: 'Leave something by the water: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'g_trees',  stage: 'meadow', box: 'mplaces', l: 70, t: 22, w: 24, h: 26, title: 'The far trees',    hint: 'Leave something among the far trees: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
-    { id: 'g_grass',  stage: 'meadow', box: 'mplaces', l: 25, t: 70, w: 50, h: 22, title: 'In the long grass', hint: 'Leave something in the grass: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     // Among the decorative birds in the border (centred in the margins either side)
     { id: 'b_lefttop',  stage: 'meadow', box: 'mborder', cx: '6.25vw',  cy: '30%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'b_leftlow',  stage: 'meadow', box: 'mborder', cx: '6.25vw',  cy: '70%', title: 'Among the birds', hint: 'Leave something among the birds: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
@@ -2557,9 +2555,13 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     { id: 'e_couple', stage: 'couple', box: 'xp_couple', fx: 0.56, fy: 0.05, title: 'With Paul and Gisèle', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'e_bird1', stage: 'bird', box: 'xp_bird', fx: 0.3, fy: 0.3, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'e_bird2', stage: 'bird', box: 'xp_bird', fx: 0.72, fy: 0.68, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    // The field beyond the back garden, the lighthouse and the tree house
+    { id: 'e_field', stage: 'fieldtrees', box: 'xp_fieldtrees', fx: 0.5, fy: 0.62, title: 'In the far field', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_lighthouse', stage: 'harbour', box: 'xp_harbour', fx: 0.865, fy: 0.56, title: 'At the lighthouse', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_treehouse', stage: 'treeinside', box: 'xp_treeinside', fx: 0.56, fy: 0.5, title: 'In the tree house', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
   ];
   // Each end page gets a layer laid exactly over its picture, so the spots stay on the picture at any size
-  const XPIC = { bagpuss: '#bagpuss > img', rocket: '#rocket .pic', candle: '#candle .pic', beechwood: '#beechwood .pic', donegal: '#donegal .pic', finch: '#finch .fullpic', soup: '#soup .pic', beetles: '#beetles', hero: '#hero .pic', iris: '#iris', pattern: '#pattern', couple: '#couple .cbox', bird: '#bird .pic' };
+  const XPIC = { bagpuss: '#bagpuss > img', rocket: '#rocket .pic', candle: '#candle .pic', beechwood: '#beechwood .pic', donegal: '#donegal .pic', finch: '#finch .fullpic', soup: '#soup .pic', beetles: '#beetles', hero: '#hero .pic', iris: '#iris', pattern: '#pattern', couple: '#couple .cbox', bird: '#bird .pic', fieldtrees: '#fieldtrees .pic', harbour: '#harbour .pic', treeinside: '#treeinside .pic' };
   Object.entries(XPIC).forEach(([stage, sel]) => {
     const sec = document.getElementById(stage), box = document.createElement('div');
     box.className = 'xplaces'; box.id = 'xp_' + stage; sec.append(box);
