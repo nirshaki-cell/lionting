@@ -182,6 +182,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #inforead br{display:block;content:"";margin:.55em 0}
 #infotext{flex:1;min-height:0!important}
 @media (max-aspect-ratio:1/1){#infocol{left:18%!important;right:18%!important;top:9%!important;bottom:9%!important}}
+
+/* A small warm glow around the pointer whenever it rests on something she can press (mouse and trackpad only) */
+#halo{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;pointer-events:none;z-index:2147483000;opacity:0;transform:scale(.6);transition:opacity .3s ease,transform .3s ease;background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,214,120,.55) 45%,rgba(255,214,120,0))}
+#halo.on{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){#halo{transition:none}}
 </style>
 </head>
 <body>
@@ -2978,6 +2983,29 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   };
   const check = () => { if (location.hash === '#recorder') start(); };
   window.addEventListener('hashchange', check); check();
+}
+</script>
+<script>
+{
+  // A small warm glow follows the pointer over anything pressable, so she can find the doors by exploring.
+  // The glowing places for leaving things keep their own look, so the glow stays off them.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const halo = document.createElement('div'); halo.id = 'halo'; halo.setAttribute('aria-hidden', 'true'); document.body.append(halo);
+    const HIT = 'button, a, [role="button"], .door';
+    const SKIP = '.place, #placepanel, input, textarea, select, label, [contenteditable="true"]';
+    let x = -100, y = -100, raf = 0;
+    const update = () => {
+      raf = 0;
+      halo.style.left = x + 'px'; halo.style.top = y + 'px';
+      const t = document.elementFromPoint(x, y);
+      const hit = t && t.closest(HIT);
+      halo.classList.toggle('on', !!(hit && !t.closest(SKIP) && !hit.closest(SKIP)));
+    };
+    document.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    document.addEventListener('mouseleave', () => halo.classList.remove('on'));
+    window.addEventListener('blur', () => halo.classList.remove('on'));
+    window.addEventListener('hashchange', () => { halo.classList.remove('on'); setTimeout(() => { if (!raf) raf = requestAnimationFrame(update); }, 700); });
+  }
 }
 </script>
 </body>
