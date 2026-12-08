@@ -310,6 +310,15 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #robinbranch{pointer-events:stroke;cursor:pointer}
 #robinbelly{pointer-events:all;cursor:pointer}
 #robinbelly:focus-visible{stroke:#fff6;stroke-width:6}
+#swallows{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#swallows > *:not(.dreambg){position:relative;z-index:1}
+#swallows .frame{height:min(88svh,calc(92vw * 1194 / 1588))!important;width:auto!important;aspect-ratio:1588/1194;background:transparent!important;padding:0!important;box-shadow:none!important}
+#swallows .frame::before,#swallows .frame::after{display:none!important}
+#swallows .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#swallows .pic img{object-fit:contain!important}
+#finchhit{position:absolute!important;z-index:2;pointer-events:none;overflow:hidden}
+#finchbird{fill:transparent;pointer-events:all;cursor:pointer}
+#finchbird:focus{outline:none}#finchbird:focus-visible{stroke:#fff8;stroke-width:8}
 #flying{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #flying > *:not(.dreambg){position:relative;z-index:1}
 #flying .frame{height:min(86svh,calc(92vw * 934 / 1314))!important;width:auto!important;aspect-ratio:1314/934;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -750,6 +759,7 @@ body.on-info #logo{display:none}
 
 <main class="stage" id="finch" hidden>
   <img class="fullpic" draggable="false" src="goldfinch.jpg" alt="A goldfinch with a red face and yellow wing bars perched on a lichen-covered blackthorn twig in bud, against a soft green background" width="2400" height="1440">
+  <svg id="finchhit" viewBox="0 0 2400 1440" preserveAspectRatio="xMidYMid slice"><polygon id="finchbird" points="900,300 1000,230 1120,250 1250,380 1420,560 1560,760 1700,1020 1660,1090 1540,1080 1400,900 1250,860 1080,800 1020,640 980,420" role="button" tabindex="0" aria-label="The goldfinch: swallows in the blossom"/></svg>
 </main>
 
 <main class="stage" id="meadow" hidden>
@@ -775,6 +785,14 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="bedroom.jpg" draggable="false" alt="An Art Nouveau bedroom with green and blue painted panels of flowers, a stained-glass window, a raspberry velvet chaise longue, a Tiffany lamp and a wooden bed with a purple embroidered cover" width="800" height="800">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="swallows" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="swallows.jpg" draggable="false" alt="A frieze of swallows flying through almond blossom: pale pink flowers and buds on dark branches against a soft blue-grey sky, above a wavy green and pink border" width="1588" height="1194">
     </div>
   </div>
 </main>
@@ -1418,7 +1436,18 @@ body.on-info #logo{display:none}
   document.getElementById('meadow').addEventListener('click', e => { location.hash = e.target.closest('#mleft') ? 'fieldtrees' : 'cottage'; });
   document.getElementById('mleft').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'fieldtrees'; } });
   document.getElementById('fieldtrees').addEventListener('click', () => { location.hash = 'meadow'; });
-  document.getElementById('finch').addEventListener('click', () => { location.hash = 'cottage'; });
+  document.getElementById('finch').addEventListener('click', e => { location.hash = e.target.closest('#finchbird') ? 'swallows' : 'cottage'; });
+  document.getElementById('finchbird').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'swallows'; } });
+  document.getElementById('swallows').addEventListener('click', () => { location.hash = 'finch'; });
+  // keep the goldfinch outline exactly over the photo, whatever its size
+  const finchImg = document.querySelector('#finch .fullpic'), finchHit = document.getElementById('finchhit');
+  const fitFinch = () => {
+    const a = finchImg.getBoundingClientRect(), b = finchImg.parentElement.getBoundingClientRect();
+    finchHit.style.left = (a.left - b.left) + 'px'; finchHit.style.top = (a.top - b.top) + 'px';
+    finchHit.style.width = a.width + 'px'; finchHit.style.height = a.height + 'px';
+  };
+  const finchObs = new ResizeObserver(fitFinch);
+  finchObs.observe(finchImg);
   const woods = document.getElementById('woods');
   woods.addEventListener('click', () => { location.hash = 'bluebells'; });
   woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
@@ -1514,7 +1543,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1552,6 +1581,7 @@ body.on-info #logo{display:none}
     document.getElementById('fieldtrees').hidden = v !== '#fieldtrees';
     document.getElementById('flyart').hidden = v !== '#flyart';
     document.getElementById('flying').hidden = v !== '#flying';
+    document.getElementById('swallows').hidden = v !== '#swallows';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
     document.getElementById('candle').hidden = v !== '#candle';
@@ -2878,7 +2908,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
