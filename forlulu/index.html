@@ -314,7 +314,15 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 .fullpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .fullhit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #robinbranch{pointer-events:stroke;cursor:pointer}
-#robinbelly{pointer-events:all;cursor:pointer}
+#robinbelly,#robintr{pointer-events:all;cursor:pointer}
+#robintr:focus-visible{stroke:#fff6;stroke-width:6}
+#poohpage{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#poohpage > *:not(.dreambg){position:relative;z-index:1}
+#poohpage .frame{height:92svh!important;width:auto!important;aspect-ratio:1100/1637;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#poohpage .frame::before,#poohpage .frame::after{display:none!important}
+#poohpage .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#poohpage .pic img{object-fit:contain!important}
+@media (max-aspect-ratio:1100/1637){#poohpage .frame{width:95vw!important;height:auto!important}}
 #robinbelly:focus-visible{stroke:#fff6;stroke-width:6}
 #swallows{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #swallows > *:not(.dreambg){position:relative;z-index:1}
@@ -761,6 +769,7 @@ body.on-info #logo{display:none}
     <a id="robineye" href="https://www.youtube.com/watch?v=uWMg20rP7OE&amp;list=RDuWMg20rP7OE&amp;start_radio=1" target="lulumusic" aria-label="The bird's eye: play a song on YouTube (opens in the music tab)">
       <circle cx="861" cy="281" r="42" fill="transparent"/>
     </a>
+    <rect id="robintr" x="960" y="0" width="960" height="540" fill="transparent" role="button" tabindex="0" aria-label="The top right of the woods: a page from a book"/>
     <ellipse id="robinbelly" cx="785" cy="572" rx="150" ry="88" fill="transparent" role="button" tabindex="0" aria-label="The robin's belly"/>
   </svg>
 </main>
@@ -828,6 +837,14 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="robinpanels.jpg" draggable="false" alt="Three Art Nouveau panels of birds: a long-tailed pheasant and its mate on a blossoming branch above water lilies, three white doves among sunflowers, and four green parakeets among pink slipper orchids" width="1314" height="934">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="poohpage" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="poohpage.jpg" draggable="false" alt="A page from a book in ancient Greek with an ink drawing of a great hollow tree with a door in its trunk, a boy standing at the door and a small bear walking towards him" width="1100" height="1637">
     </div>
   </div>
 </main>
@@ -1375,6 +1392,10 @@ body.on-info #logo{display:none}
   document.getElementById('beetles').addEventListener('click', () => { location.hash = beetlesFrom; });
   const rbelly = document.getElementById('robinbelly');
   rbelly.addEventListener('click', e => { e.stopPropagation(); location.hash = 'flying'; });
+  const rtr = document.getElementById('robintr');
+  rtr.addEventListener('click', e => { e.stopPropagation(); location.hash = 'poohpage'; });
+  rtr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'poohpage'; } });
+  document.getElementById('poohpage').addEventListener('click', () => { location.hash = 'robin'; });
   rbelly.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'flying'; } });
   document.getElementById('flying').addEventListener('click', () => { location.hash = 'robin'; });
   const rbranch = document.getElementById('robinbranch');
@@ -1580,7 +1601,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1618,6 +1639,7 @@ body.on-info #logo{display:none}
     document.getElementById('fieldtrees').hidden = v !== '#fieldtrees';
     document.getElementById('flyart').hidden = v !== '#flyart';
     document.getElementById('river').hidden = v !== '#river';
+    document.getElementById('poohpage').hidden = v !== '#poohpage';
     document.getElementById('flying').hidden = v !== '#flying';
     document.getElementById('swallows').hidden = v !== '#swallows';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
@@ -2984,7 +3006,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
