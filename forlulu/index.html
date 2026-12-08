@@ -274,6 +274,7 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 .artmat{display:block;width:100%;height:100%;padding:8%;background:#f6efdf;box-shadow:inset 0 2px 6px #0004}
 .frame .artmat img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:0 0 0 1px #0003;animation:none}
 .place.art:hover .artframe{filter:brightness(1.06)}
+#bird .place[data-plate]{display:none}#bird[data-turn="0"] .place[data-plate="0"],#bird[data-turn="1"] .place[data-plate="1"],#bird[data-turn="2"] .place[data-plate="2"],#bird[data-turn="3"] .place[data-plate="3"]{display:block}#bird .place[data-plate][hidden]{display:none}
 .place:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @keyframes glow{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.18);opacity:1}}
 .placepanel{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:#0f1b14b3}
@@ -1655,6 +1656,7 @@ body.on-info #logo{display:none}
   const showBird = (n, fade) => {
     birdTurn = ((n % (birdLayers.length + 1)) + birdLayers.length + 1) % (birdLayers.length + 1);
     try { localStorage.setItem('birdTurn', String(birdTurn)); } catch (e) {}
+    document.getElementById('bird').dataset.turn = birdTurn;
     birdLayers.forEach((im, i) => {
       if (!fade) im.style.transition = 'none';
       im.classList.toggle('on', birdTurn === i + 1);
@@ -2553,8 +2555,11 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     { id: 'e_iris', stage: 'iris', box: 'xp_iris', fx: 0.5, fy: 0.5, title: 'Among the irises', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'e_pattern', stage: 'pattern', box: 'xp_pattern', fx: 0.5, fy: 0.5, title: 'In the pattern', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'e_couple', stage: 'couple', box: 'xp_couple', fx: 0.56, fy: 0.05, title: 'With Paul and Gisèle', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
-    { id: 'e_bird1', stage: 'bird', box: 'xp_bird', fx: 0.3, fy: 0.3, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
-    { id: 'e_bird2', stage: 'bird', box: 'xp_bird', fx: 0.72, fy: 0.68, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    // One place on each bird of paradise plate, shown only while that plate is up
+    { id: 'e_bird1', stage: 'bird', box: 'xp_bird', plate: 0, fx: 0.8, fy: 0.55, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_bird2', stage: 'bird', box: 'xp_bird', plate: 1, fx: 0.88, fy: 0.7, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_bird3', stage: 'bird', box: 'xp_bird', plate: 2, fx: 0.22, fy: 0.72, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
+    { id: 'e_bird4', stage: 'bird', box: 'xp_bird', plate: 3, fx: 0.25, fy: 0.72, title: 'Among the birds of paradise', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     // The field beyond the back garden, the lighthouse and the tree house
     { id: 'e_field', stage: 'fieldtrees', box: 'xp_fieldtrees', fx: 0.5, fy: 0.62, title: 'In the far field', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
     { id: 'e_lighthouse', stage: 'harbour', box: 'xp_harbour', fx: 0.865, fy: 0.56, title: 'At the lighthouse', hint: 'Leave something here: a note, a picture or drawing, or a link.', kinds: ['text', 'pic', 'link'] },
@@ -2587,6 +2592,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   PLACES.forEach(p => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = p.art ? 'place art' : 'place'; b.hidden = true;
+    if (p.plate != null) b.dataset.plate = p.plate;
     b.setAttribute('aria-label', p.title + ': open');
     b.innerHTML = (p.art ? '<span class="artframe"><span class="artmat"><img alt="" hidden></span></span>' : '') + '<span class="count"></span>';
     b.addEventListener('click', e => { e.stopPropagation(); open(p, b); });
