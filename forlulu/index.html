@@ -63,7 +63,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #meadow .meadowbox .mplaces{inset:0!important}
 #meadow .meadowbox .mgrass{left:0!important;right:0!important;bottom:0!important;height:47%!important}
 #meadow .mleftsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#mleft{fill:transparent;pointer-events:all;cursor:pointer}
+#mleft,#mriver{fill:transparent;pointer-events:all;cursor:pointer}
+#mriver:focus-visible{stroke:#fff8;stroke-width:3}
+#river{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#river > *:not(.dreambg){position:relative;z-index:1}
+#river .frame{height:min(78svh,calc(90vw * 450 / 600))!important;width:auto!important;aspect-ratio:600/450;background:transparent!important;padding:0!important;box-shadow:none!important}
+#river .frame::before,#river .frame::after{display:none!important}
+#river .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #mleft:focus-visible{stroke:#fff8;stroke-width:3}
 #fieldtrees{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #fieldtrees > *:not(.dreambg){position:relative;z-index:1}
@@ -776,7 +782,7 @@ body.on-info #logo{display:none}
   <div class="meadowbox">
     <img class="fullpic" draggable="false" src="meadow.jpg" alt="A bright green meadow running down to a river lined with sunlit willows, under a dark stormy sky" width="640" height="480">
     <button class="mgrass" type="button" aria-label="The grass"></button>
-    <svg class="mleftsvg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice"><rect id="mleft" x="0" y="118" width="142" height="140" role="button" tabindex="0" aria-label="Left of the willow by the river: a field at sunset"/></svg>
+    <svg class="mleftsvg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice"><rect id="mleft" x="0" y="118" width="142" height="140" role="button" tabindex="0" aria-label="Left of the willow by the river: a field at sunset"/><polygon id="mriver" points="0,256 140,252 200,247 255,238 268,224 330,222 396,233 392,246 330,249 282,251 242,263 150,270 60,277 0,286" role="button" tabindex="0" aria-label="The river"/></svg>
     <div class="mplaces" id="mplaces"></div>
   </div>
   <div class="mborder" id="mborder"></div>
@@ -820,6 +826,14 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="robinpanels.jpg" draggable="false" alt="Three Art Nouveau panels of birds: a long-tailed pheasant and its mate on a blossoming branch above water lilies, three white doves among sunflowers, and four green parakeets among pink slipper orchids" width="1314" height="934">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="river" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="river.jpg" draggable="false" alt="A narrow river winding between grassy banks, reflecting the sky, with green fields, stone walls and round trees beyond under a lilac sky" width="1200" height="900">
     </div>
   </div>
 </main>
@@ -1452,7 +1466,9 @@ body.on-info #logo{display:none}
   };
   new ResizeObserver(placeTrain).observe(bpimg);
   window.addEventListener('hashchange', () => { if (location.hash === '#bagpuss') requestAnimationFrame(placeTrain); });
-  document.getElementById('meadow').addEventListener('click', e => { location.hash = e.target.closest('#mleft') ? 'fieldtrees' : 'cottage'; });
+  document.getElementById('meadow').addEventListener('click', e => { location.hash = e.target.closest('#mriver') ? 'river' : e.target.closest('#mleft') ? 'fieldtrees' : 'cottage'; });
+  document.getElementById('mriver').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'river'; } });
+  document.getElementById('river').addEventListener('click', () => { location.hash = 'meadow'; });
   document.getElementById('mleft').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'fieldtrees'; } });
   document.getElementById('fieldtrees').addEventListener('click', () => { location.hash = 'meadow'; });
   document.getElementById('finch').addEventListener('click', e => { location.hash = e.target.closest('#finchbird') ? 'swallows' : 'cottage'; });
@@ -1562,7 +1578,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1599,6 +1615,7 @@ body.on-info #logo{display:none}
     document.getElementById('harbour').hidden = v !== '#harbour';
     document.getElementById('fieldtrees').hidden = v !== '#fieldtrees';
     document.getElementById('flyart').hidden = v !== '#flyart';
+    document.getElementById('river').hidden = v !== '#river';
     document.getElementById('flying').hidden = v !== '#flying';
     document.getElementById('swallows').hidden = v !== '#swallows';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
@@ -2939,7 +2956,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
