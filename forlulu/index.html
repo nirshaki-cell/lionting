@@ -914,7 +914,7 @@ body.on-info #logo{display:none}
     <img src="couple.jpg" draggable="false" alt="A black and white photograph of a man in a tweed jacket and tie and a young woman in a dark blouse and long skirt, standing together and smiling at each other" width="460" height="666">
     <svg viewBox="0 0 460 666" preserveAspectRatio="none">
       <polygon class="tocottage" points="135,45 210,40 225,120 215,165 250,200 300,480 285,520 250,560 250,666 70,666 75,560 30,470 40,230 120,180 135,150" role="button" tabindex="0" aria-label="Paul: back to the cottage"/>
-      <polygon class="tocottage" points="330,120 400,115 425,170 440,240 460,270 460,666 265,666 280,560 300,420 300,300 345,240 330,200" role="button" tabindex="0" aria-label="Gisèle: back to the cottage"/>
+      <a href="https://harvardartmuseums.org/collections/person/22508" target="_blank" rel="noopener" aria-label="Gisèle: opens a page at the Harvard Art Museums in a new tab"><polygon class="tocottage gisele" points="330,120 400,115 425,170 440,240 460,270 460,666 265,666 280,560 300,420 300,300 345,240 330,200"/></a>
     </svg>
   </div>
 </main>
@@ -1373,7 +1373,7 @@ body.on-info #logo{display:none}
   // The clouds are the way through: the picture leads on to the etching, the space around it back to the hills
   document.getElementById('cloudsimg').addEventListener('click', e => { e.stopPropagation(); location.hash = 'etching'; });
   document.getElementById('clouds').addEventListener('click', () => { location.hash = 'view'; });
-  document.querySelectorAll('#couple .tocottage').forEach(pl => {
+  document.querySelectorAll('#couple .tocottage:not(.gisele)').forEach(pl => {
     pl.addEventListener('click', () => { location.hash = 'cottage'; });
     pl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
   });
