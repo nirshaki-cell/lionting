@@ -116,6 +116,7 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #treeinside .pic img{object-position:50% 50%}
 #treeinside .wpsvg{position:absolute;inset:0;width:100%;height:100%}
 #tilamp,#tibox{fill:transparent;cursor:pointer}
+.tilabel{position:absolute;transform:translate(-50%,-50%);font:400 clamp(11px,1.25vw,17px)/1 "Smythe",Georgia,serif;color:#4a2c18;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #f3d9b0,0 0 6px #f3d9b0aa;z-index:2}
 #tibox:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
 #recorder{position:fixed;inset:0;overflow:auto;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#f6ead4 0%,#e3c9a0 60%,#c9a476 100%)!important;display:grid;place-items:center}
 #recorder[hidden]{display:none}
@@ -808,6 +809,7 @@ body.on-info #logo{display:none}
     <div class="pic">
       <img src="treeinside.jpg" draggable="false" alt="Inside the tree house: a curved wooden room with round windows looking out on mossy branches, a bench piled with woven cushions, and a small wooden table with a lantern" width="1296" height="729">
       <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/><rect id="tibox" x="978" y="358" width="198" height="112" rx="8" role="button" tabindex="0" aria-label="The wooden box on the side table"/></svg>
+      <span class="tilabel" id="tilabel" aria-hidden="true">for Lulu</span>
     </div>
   </div>
 </main>
@@ -1305,6 +1307,13 @@ body.on-info #logo{display:none}
   document.getElementById('treehouse').addEventListener('click', e => { location.hash = e.target.closest('#thhouse') ? 'treeinside' : 'woodpath'; });
   document.getElementById('thhouse').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treeinside'; } });
   document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : e.target.closest('#tibox') ? 'recorder' : 'treehouse'; });
+  // "for Lulu" written small on the wooden box, kept on the box at any size
+  const tilabel = document.getElementById('tilabel'), tipic = tilabel.parentElement;
+  const placeTiLabel = () => {
+    const W = tipic.clientWidth, H = tipic.clientHeight, k = Math.max(W / 1296, H / 729);
+    tilabel.style.left = ((W - 1296 * k) / 2 + 1058 * k) + 'px'; tilabel.style.top = ((H - 729 * k) / 2 + 420 * k) + 'px';
+  };
+  new ResizeObserver(placeTiLabel).observe(tipic);
   document.getElementById('tibox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'recorder'; } });
   document.getElementById('tilamp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'candle'; } });
   document.getElementById('candle').addEventListener('click', () => { location.hash = 'treeinside'; });
