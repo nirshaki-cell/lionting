@@ -1357,9 +1357,9 @@ body.on-info #logo{display:none}
   // pressing the beetles goes back to wherever she came from
   let beetlesFrom = '#cottage';
   window.addEventListener('hashchange', e => { if (location.hash === '#beetles') { const h = new URL(e.oldURL).hash; if (h && h !== '#beetles') beetlesFrom = h; } });
-  // The front page: pressing anywhere opens the cottage
-  document.getElementById('welcome').addEventListener('click', () => { location.hash = 'cottage'; });
-  // Pressing the words "For Lulu" opens the introduction instead
+  // The front page: pressing anywhere opens the introduction first, so she always reads it before the cottage
+  document.getElementById('welcome').addEventListener('click', () => { location.hash = 'intro'; });
+  // Pressing the words "For Lulu" opens the introduction too
   const forlulu = document.getElementById('forlulu');
   forlulu.addEventListener('click', e => { e.stopPropagation(); location.hash = 'intro'; });
   forlulu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'intro'; } });
