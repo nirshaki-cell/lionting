@@ -410,6 +410,26 @@ body.on-info #logo{display:none}
 .luluslot:hover{filter:drop-shadow(0 0 6px #f3dc9c) drop-shadow(0 2px 2px #0004)}
 #fromlulu{position:fixed;inset:0;padding:0;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#1d3326,#0f1b14);cursor:pointer}
 #fromlulu[hidden]{display:none}
+#archive{position:fixed;inset:0;padding:0;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#1d3326,#0f1b14);cursor:pointer}
+#archive[hidden]{display:none}
+#arcol{max-width:900px;margin:0 auto;padding:6svh 20px 10svh;cursor:auto;color:#d6e4d2}
+#arcol h2{margin:0 0 1.2svh;text-align:center;font:400 clamp(28px,3vmin + 14px,46px)/1.2 "Smythe",Georgia,serif;color:#e6cf8f}
+.arnote{margin:0 0 4svh;text-align:center;font:italic 17px/1.4 "Cormorant",Georgia,serif;color:#b9cdb6}
+#arlist{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto}
+#arlist[hidden],#arread[hidden],.arnote[hidden]{display:none}
+.aritem{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:12px 18px;border-radius:10px;border:1px solid #3d5a44;background:rgba(255,255,255,.04);color:#e9f0e6;font:500 clamp(16px,1vmin + 11px,21px)/1.3 "Cormorant",Georgia,serif;cursor:pointer}
+.aritem:hover,.aritem:focus-visible{background:rgba(230,207,143,.12);outline:none;border-color:#e6cf8f}
+.aritem .who{font-style:italic;color:#e6cf8f;min-width:7.5em}
+.aritem .when{flex:1}
+.aritem .what{font-size:.85em;color:#a9bfa6}
+#artitle{margin:2svh 0 3svh;text-align:center;font:italic 500 clamp(18px,1.4vmin + 11px,26px) "Cormorant",Georgia,serif;color:#e6cf8f}
+.arpaper{white-space:pre-wrap;margin:0 auto 24px;max-width:680px;padding:clamp(20px,4vmin,44px);background:#f7f1e3;color:#2a2418;border-radius:4px;box-shadow:0 20px 50px -20px #000;font:clamp(17px,1.2vmin + 11px,22px)/1.6 "Cormorant",Georgia,serif;cursor:auto}
+.arphotos{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:0 0 24px}
+.arphotos img{height:min(70svh,640px);max-width:92vw;width:auto;object-fit:contain;background:#f4efe4;box-shadow:0 0 30px 6px rgba(255,255,255,.18),0 20px 50px -20px #000;cursor:zoom-in}
+.arback{display:block;margin:0 auto}
+#arbig{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0b1410ee;cursor:zoom-out}
+#arbig[hidden]{display:none}#arbig img{max-width:96vw;max-height:96svh;object-fit:contain}
+.flnav{text-align:center;margin:-2svh 0 3svh}
 #flcol{max-width:1100px;margin:0 auto;padding:6svh 20px 10svh;cursor:auto}
 #flcol h2{margin:0 0 4svh;text-align:center;font:400 clamp(28px,3vmin + 14px,46px)/1.2 "Smythe",Georgia,serif;color:#e6cf8f}
 #fllist{display:grid;gap:6svh}
@@ -1183,9 +1203,24 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="archive" hidden>
+  <div id="arcol">
+    <h2>Our letters</h2>
+    <p class="arnote" id="arnote">Every letter we have written to each other, newest first.</p>
+    <div id="arlist"></div>
+    <div id="arread" hidden>
+      <button class="photolink arback" type="button" id="arback">back to all our letters</button>
+      <h3 id="artitle"></h3>
+      <div id="arbody"></div>
+    </div>
+  </div>
+  <div id="arbig" hidden><img alt=""></div>
+</main>
+
 <main class="stage" id="fromlulu" hidden>
   <div id="flcol">
     <h2>Letters from Lulu</h2>
+    <p class="flnav"><button class="photolink" type="button" id="flarchive">all our letters, old and new</button></p>
     <div id="fllist"></div>
     <p id="flempty" hidden>No letters here yet. When a letter comes through the inkwell, it will appear here.</p>
   </div>
@@ -1299,7 +1334,9 @@ body.on-info #logo{display:none}
     <div id="moresheets" class="moresheets"></div>
     <div class="under" id="pagectl" hidden>
       <button class="photolink" type="button" id="addpage">add another page</button>
+      <button class="photolink" type="button" id="fileaway">put this letter away and start a new one</button>
     </div>
+    <p class="under"><button class="photolink" type="button" id="pagearchive">all our letters, old and new</button></p>
     <p class="status" id="mystatus" role="status" aria-live="polite"></p>
   </div>
   </div>
@@ -1608,7 +1645,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1628,6 +1665,7 @@ body.on-info #logo{display:none}
     document.getElementById('stars').hidden = v !== '#stars';
     document.getElementById('galaxy').hidden = v !== '#galaxy';
     document.getElementById('fromlulu').hidden = v !== '#fromlulu';
+    document.getElementById('archive').hidden = v !== '#archive';
     document.getElementById('etching').hidden = v !== '#etching';
     document.getElementById('clouds').hidden = v !== '#clouds';
     document.getElementById('couple').hidden = v !== '#couple';
@@ -2485,7 +2523,11 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const save = async () => {
     const pages = pagesNow(), key = JSON.stringify(pages);
     if (key === lastSaved || !doc) { st.textContent = owner ? 'Saved.' : ''; return; }
-    try { await doc.set({ pages, text: pages.join('\n\n'), photos, updatedAt: new Date().toISOString() }); lastSaved = key; st.textContent = 'Saved.'; }
+    try {
+      await doc.set({ pages, text: pages.join('\n\n'), photos, updatedAt: new Date().toISOString() }); lastSaved = key; st.textContent = 'Saved.';
+      // a quiet copy for each day you write, so no version of a letter is ever lost
+      db.doc('myletter/backup-' + new Date().toISOString().slice(0, 10)).set({ pages, text: pages.join('\n\n'), photos, savedAt: new Date().toISOString() }).catch(() => {});
+    }
     catch (e) { st.textContent = 'Couldn’t save just now. Keep this page open and try again.'; }
   };
   const queueSave = (ms = 1200) => { if (!owner) return; st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, ms); };
@@ -2499,6 +2541,26 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   };
   hook(first);
 
+  document.getElementById('pagearchive').addEventListener('click', e => { e.stopPropagation(); location.hash = 'archive'; });
+  // File the finished letter in "our letters" and give you a fresh page
+  const fileBtn = document.getElementById('fileaway');
+  let fileArmed = false;
+  fileBtn.addEventListener('click', async e => {
+    e.stopPropagation();
+    if (!owner || !doc) return;
+    if (!fileArmed) { fileArmed = true; fileBtn.textContent = 'press again to put it away (it will be kept in all our letters)'; setTimeout(() => { fileArmed = false; fileBtn.textContent = 'put this letter away and start a new one'; }, 5000); return; }
+    fileArmed = false; fileBtn.textContent = 'put this letter away and start a new one';
+    const pages = pagesNow();
+    if (!pages.join('').trim() && !photos.length) { st.textContent = 'There’s nothing on this letter to put away yet.'; return; }
+    const now = new Date().toISOString();
+    try {
+      await db.doc('myletter/past-' + now.replace(/[:.]/g, '-')).set({ pages, text: pages.join('\n\n'), photos, date: now.slice(0, 10), filedAt: now });
+      photos = []; renderPhotos();
+      await doc.set({ pages: [''], text: '', photos: [], updatedAt: now });
+      lastSaved = JSON.stringify(['']); render(['']);
+      st.textContent = 'Your letter is kept in all our letters. This page is ready for a new one.';
+    } catch (err) { st.textContent = 'Couldn’t put it away just now. Nothing was lost; try again.'; }
+  });
   document.getElementById('addpage').addEventListener('click', () => {
     const ta = addSheet('');
     ta.focus({ preventScroll: true });
@@ -3029,6 +3091,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const sec = document.getElementById('fromlulu'), list = document.getElementById('fllist'), empty = document.getElementById('flempty'), big = document.getElementById('flbig');
   sec.addEventListener('click', e => { if (!e.target.closest('img') && !e.target.closest('#flbig')) location.hash = 'inside'; });
   big.addEventListener('click', e => { e.stopPropagation(); big.hidden = true; });
+  document.getElementById('flarchive').addEventListener('click', e => { e.stopPropagation(); location.hash = 'archive'; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') big.hidden = true; });
   const fmt = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
   const src = id => /^[A-Za-z0-9_-]{8,64}$/.test(id) ? '/_blob/' + id : '';
@@ -3058,6 +3121,70 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     document.getElementById('luluslot').hidden = false;
     db.collection('fromlulu').onSnapshot(snap => render(snap.docs), () => {});
   })();
+}
+</script>
+<script>
+{
+  // All our letters: every letter I have filed away (plus the one in the drawer now) and every letter from Lulu, newest first
+  const sec = document.getElementById('archive'), list = document.getElementById('arlist'), note = document.getElementById('arnote');
+  const reader = document.getElementById('arread'), title = document.getElementById('artitle'), body = document.getElementById('arbody'), big = document.getElementById('arbig');
+  let from = '#inside', mine = [], hers = [], started = false;
+  window.addEventListener('hashchange', e => { if (location.hash === '#archive') { const h = new URL(e.oldURL).hash; if (h && h !== '#archive') from = h; } });
+  sec.addEventListener('click', e => { if (!e.target.closest('#arcol') && !e.target.closest('#arbig')) location.hash = from.replace(/^#/, ''); });
+  big.addEventListener('click', e => { e.stopPropagation(); big.hidden = true; });
+  const fmt = d => { try { return new Date(String(d).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return String(d); } };
+  const src = id => /^[A-Za-z0-9_-]{8,64}$/.test(String(id)) ? '/_blob/' + id : '';
+  const photosEl = ids => {
+    const w = document.createElement('div'); w.className = 'arphotos';
+    ids.forEach((id, i) => { const u = src(id); if (!u) return; const im = document.createElement('img'); im.src = u; im.loading = 'lazy'; im.alt = 'Handwritten page ' + (i + 1) + ' (press to see it larger)';
+      im.addEventListener('click', e => { e.stopPropagation(); big.querySelector('img').src = u; big.hidden = false; }); w.append(im); });
+    return w;
+  };
+  const open = it => {
+    title.textContent = (it.who === 'me' ? 'My letter of ' : 'Her letter of ') + fmt(it.date) + (it.current ? ' (the one in the drawer now)' : '');
+    body.textContent = '';
+    if (it.photos && it.photos.length) body.append(photosEl(it.photos));
+    (it.pages || []).filter(p => String(p).trim()).forEach(p => { const d = document.createElement('div'); d.className = 'arpaper'; d.textContent = p; body.append(d); });
+    list.hidden = true; note.hidden = true; reader.hidden = false; sec.scrollTo(0, 0);
+  };
+  const close = () => { reader.hidden = true; list.hidden = false; note.hidden = false; };
+  document.getElementById('arback').addEventListener('click', e => { e.stopPropagation(); close(); });
+  window.addEventListener('hashchange', () => { if (location.hash !== '#archive') { close(); big.hidden = true; } });
+  const render = () => {
+    const all = mine.concat(hers).sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.who === 'me' ? -1 : 1));
+    list.textContent = '';
+    if (!all.length) { const p = document.createElement('p'); p.className = 'arnote'; p.textContent = 'No letters yet.'; list.append(p); return; }
+    all.forEach(it => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'aritem';
+      const n = (it.photos || []).length, words = (it.pages || []).join(' ').trim().split(/\s+/).filter(Boolean).length;
+      b.innerHTML = '<span class="who"></span><span class="when"></span><span class="what"></span>';
+      b.querySelector('.who').textContent = it.who === 'me' ? 'From me' : 'From Lulu';
+      b.querySelector('.when').textContent = fmt(it.date) + (it.current ? ' · in the drawer now' : '');
+      b.querySelector('.what').textContent = [n ? n + (n === 1 ? ' photo' : ' photos') : '', words ? words + ' words' : ''].filter(Boolean).join(', ');
+      b.addEventListener('click', e => { e.stopPropagation(); open(it); });
+      list.append(b);
+    });
+  };
+  const start = async () => {
+    if (started) return; started = true;
+    const db = await useCap('db').catch(() => null);
+    if (!db) {
+      note.textContent = 'All our letters are kept in the Claude version of our world.'; return;
+    }
+    db.collection('myletter').onSnapshot(snap => {
+      mine = snap.docs.map(d => ({ id: d.id, d: d.data() || {} }))
+        .filter(x => x.id === 'current' || /^past-/.test(x.id))
+        .map(x => ({ who: 'me', date: x.d.date || x.d.updatedAt || x.d.filedAt || '', pages: Array.isArray(x.d.pages) ? x.d.pages.map(String) : (x.d.text ? [String(x.d.text)] : []), photos: Array.isArray(x.d.photos) ? x.d.photos : [], current: x.id === 'current' }))
+        .filter(x => x.pages.join('').trim() || x.photos.length);
+      render();
+    }, () => {});
+    db.collection('fromlulu').onSnapshot(snap => {
+      hers = snap.docs.map(d => d.data() || {}).filter(x => Array.isArray(x.photos) && x.photos.length).map(x => ({ who: 'lulu', date: x.date || '', photos: x.photos, pages: [] }));
+      render();
+    }, () => {});
+  };
+  const check = () => { if (location.hash === '#archive') start(); };
+  window.addEventListener('hashchange', check); check();
 }
 </script>
 <script>
