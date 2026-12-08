@@ -355,6 +355,8 @@ body.on-info #logo{display:none}
 #infotext[hidden],#inforead[hidden]{display:none}
 #infoedit{width:38px;height:38px;border-radius:50%;border:1px solid #6f8f78;background:#eef4ee;color:#1f3326;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.8}
 #infoedit[hidden]{display:none}
+#inforead.ownedit{cursor:text;outline:none;border-radius:6px;caret-color:#3d6b4c}
+#inforead.ownedit:focus{background:rgba(255,253,240,.55);box-shadow:0 0 0 2px #c9d6c8}
 #infost{margin:0;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
 #welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
 #welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
@@ -2906,7 +2908,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   requestAnimationFrame(placeLogo);
   const sec = document.getElementById('info'), col = document.getElementById('infocol');
   const rd = document.getElementById('inforead'), ta = document.getElementById('infotext'), pen = document.getElementById('infoedit'), st = document.getElementById('infost');
-  sec.addEventListener('click', e => { if (!col.contains(e.target) || e.target === rd || e.target === col.querySelector('img')) { if (ta.hidden) location.hash = infoFrom.replace(/^#/, ''); } });
+  sec.addEventListener('click', e => { if (owner && rd.contains(e.target)) return; if (!col.contains(e.target) || e.target === rd || e.target === col.querySelector('img')) { if (ta.hidden) location.hash = infoFrom.replace(/^#/, ''); } });
   let started = false, doc = null, owner = false, timer = null, last = null;
   const showInfo = text => {
     rd.textContent = '';
@@ -2917,6 +2919,10 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       rd.append(el);
     });
   };
+  // For the owner the guide itself is the page to write on: click anywhere in it to get a cursor
+  const readText = () => [...rd.childNodes].map(n => n.nodeName === 'BR' ? '' : n.textContent).join('\n').replace(/\u00a0/g, ' ');
+  rd.addEventListener('input', () => { ta.value = readText(); st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, 1200); });
+  rd.addEventListener('blur', () => { if (!owner) return; clearTimeout(timer); ta.value = readText(); save(); showInfo(ta.value); });
   const save = async () => {
     if (!owner || !doc || ta.value === last) return;
     const v = ta.value;
@@ -2939,14 +2945,18 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     owner = user ? ((await user.isOwner()) ?? false) : false;
     if (!db) { showInfo(BAKED_INFO); return; }
     doc = db.doc('myletter/info');
-    if (owner) { pen.hidden = false; ta.placeholder = 'Write the information here…'; }
+    if (owner) {
+      rd.contentEditable = 'plaintext-only'; if (rd.contentEditable !== 'plaintext-only') rd.contentEditable = 'true';
+      rd.classList.add('ownedit'); rd.setAttribute('aria-label', 'The welcome guide: click anywhere to type');
+      st.textContent = 'Click anywhere in the writing to type. It saves as you go.';
+    }
     doc.onSnapshot(snap => {
       const d = snap.exists ? (snap.data() || {}) : {};
       const v = typeof d.text === 'string' ? d.text : '';
       last = v;
       const shown = v.trim() ? v : BAKED_INFO;
       if (document.activeElement !== ta) ta.value = shown;
-      showInfo(shown);
+      if (document.activeElement !== rd) showInfo(shown);
     }, () => {});
   };
   const check = () => { if (location.hash === '#info') start(); };
