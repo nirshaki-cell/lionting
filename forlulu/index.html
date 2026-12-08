@@ -347,7 +347,7 @@ body.on-info #logo{display:none}
 #intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #introbox{position:absolute;left:30%;right:30%;top:13%;bottom:13%;display:flex;flex-direction:column;cursor:auto}
 #introtext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#1f3326;overflow:auto}
-#introread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#1f3326}
+#introread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(15px,1.75vmin + 5px,23px)/1.5 "Cormorant",Georgia,serif;color:#1f3326}
 #introread .dear{margin:0 0 1em;cursor:pointer;display:inline-block}
 #introread .body{margin:0;white-space:pre-wrap;cursor:pointer}
 #introread .dear:hover,#introread .body:hover{color:#3d6b4c}
@@ -2745,7 +2745,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // The introduction: only the owner can type; it saves as they write. Pressing the frame goes back to the front page.
-  const BAKED_INTRO = "Dear Lulu\n\nThis is a gift for you, and I for me also. I have decided to create us a little world, our little world. In it you will find  a house which I hope you will like, a garden, and forest, a pet dog, but most of all it has a place you can find my letters to you. Actually, its a potentially infinite little world, you can find all kinds of things in it, birds, mice, cats, and concepts. \nI have created little places that you can leave notes, links to things you like, maybe pieces of your art so that I to can learn from you. More than anything you can write to me also, and make me happy. \n";
+  const BAKED_INTRO = "Dear Lulu\n\nThis is a gift I have made that I would like to share with you. I have decided to create us a little world, our little world. In it you will find our house which I hope you will like. We have a garden, a forest, a pet dog, and music, but most of all it has a place you can find my letters to you. Actually, although its a little world its also an infinite one, you can find all kinds of things in it, birds, mice, cats, and a tree house in the forest. I've even left secret messages for you. Will you help build it with me?\nI have created little places that you can leave notes, links to things you like, maybe pieces of your art, so that I to can learn from you too. More than anything you can write to me also, and make me happy.\n\nWith Love\nNir\n";
   const sec = document.getElementById('intro'), ta = document.getElementById('introtext'), st = document.getElementById('introst');
   const rd = document.getElementById('introread'), dear = rd.querySelector('.dear'), body = rd.querySelector('.body');
   const showRead = text => {
