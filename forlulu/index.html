@@ -821,7 +821,7 @@ body.on-info #logo{display:none}
 <main class="stage" id="creation" hidden>
   <div class="frame">
     <div class="pic">
-      <a id="creationplay" href="https://www.youtube.com/watch?v=7oThRONRAa8&amp;list=PLpetjSwneoEG6OJSYVgZoZQhxiZUooc5M" target="lulumusic" rel="noopener" aria-label="The Studio One record: play it on YouTube (opens in the music tab)" style="display:block;width:100%;height:100%"><img src="creation.jpg" draggable="false" alt="The record sleeve of Creation by Lennie Hibbert: a smiling man at a vibraphone among tropical leaves by the sea, rays of light fanning up into a cloudy golden sky" width="449" height="445"></a>
+      <a id="creationplay" href="https://www.youtube.com/watch?v=7oThRONRAa8&amp;list=PLpetjSwneoEG6OJSYVgZoZQhxiZUooc5M" target="lulumusic" rel="noopener" aria-label="Creation by Lennie Hibbert: play it on YouTube" style="display:block;width:100%;height:100%"><img src="creation.jpg" draggable="false" alt="The record sleeve of Creation by Lennie Hibbert: a smiling man at a vibraphone among tropical leaves by the sea, rays of light fanning up into a cloudy golden sky" width="449" height="445"></a>
     </div>
   </div>
 </main>
@@ -3024,6 +3024,61 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     window.addEventListener('blur', () => halo.classList.remove('on'));
     window.addEventListener('hashchange', () => { halo.classList.remove('on'); setTimeout(() => { if (!raf) raf = requestAnimationFrame(update); }, 700); });
   }
+}
+</script>
+<style>
+/* One shared music player: whatever she presses last replaces what was playing */
+#jukebox{position:fixed;left:16px;bottom:16px;z-index:2147483100;width:min(240px,46vw);padding:7px;border-radius:6px;background:linear-gradient(160deg,#e6cf8f,#c8a55a 40%,#8a6a2c 70%,#e6cf8f);box-shadow:0 0 0 1px #000a,0 18px 40px -14px #000c;transition:width .35s ease;cursor:default}
+#jukebox[hidden]{display:none}
+#jukebox.big{width:min(720px,92vw)}
+#jukebox .screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:3px;overflow:hidden}
+#jukebox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#jukebox .jbtns{position:absolute;top:-14px;right:-14px;display:flex;gap:6px}
+#jukebox button{width:34px;height:34px;border-radius:50%;border:1px solid #6d5a24;background:#fdf7ec;color:#3b2f12;font:18px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 10px -4px #000a;display:grid;place-items:center;padding:0}
+#jukebox button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<div id="jukebox" hidden role="region" aria-label="Music player">
+  <div class="jbtns">
+    <button type="button" id="jbstop" aria-label="Stop the music">&times;</button>
+    <button type="button" id="jbsize" aria-label="Make the player bigger">&#x2922;</button>
+  </div>
+  <div class="screen"><iframe id="jbframe" title="Music" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</div>
+<script>
+{
+  // YouTube cuts its tabs off from the page that opened them, so a "music tab" can't be reused:
+  // every press would open another tab and the songs would pile up. Where the page may hold a
+  // YouTube player (GitHub, or a local copy), music plays here instead, one piece at a time.
+  // In the Claude version other sites' players are blocked, so the links open YouTube as before.
+  const canEmbed = /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  const box = document.getElementById('jukebox'), frame = document.getElementById('jbframe');
+  const sizeBtn = document.getElementById('jbsize');
+  const setBig = big => {
+    box.classList.toggle('big', big);
+    sizeBtn.setAttribute('aria-label', big ? 'Make the player smaller' : 'Make the player bigger');
+    sizeBtn.innerHTML = big ? '&#x2921;' : '&#x2922;';
+  };
+  const stopMusic = () => { frame.removeAttribute('src'); box.hidden = true; };
+  const playMusic = (href, watch) => {
+    let u; try { u = new URL(href); } catch (e) { return false; }
+    const v = u.searchParams.get('v'); if (!v) return false;
+    const q = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0' });
+    const list = u.searchParams.get('list'); if (list) q.set('list', list);
+    frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v) + '?' + q;
+    setBig(!!watch);
+    box.hidden = false;
+    return true;
+  };
+  if (canEmbed) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[target="lulumusic"]');
+      if (!a) return;
+      if (playMusic(a.href, a.id === 'bptrain')) e.preventDefault();
+    }, true);
+  }
+  box.addEventListener('click', e => e.stopPropagation());
+  document.getElementById('jbstop').addEventListener('click', stopMusic);
+  sizeBtn.addEventListener('click', () => setBig(!box.classList.contains('big')));
 }
 </script>
 </body>
