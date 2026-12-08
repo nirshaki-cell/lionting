@@ -813,7 +813,7 @@ body.on-info #logo{display:none}
 <main class="stage" id="pablo" hidden>
   <div class="frame">
     <div class="pic">
-      <img src="pablo.jpg" draggable="false" alt="The record sleeve of This is Augustus Pablo: a black and white photograph of a man in a cap and headphones playing a melodica at a studio microphone, the title in green" width="640" height="640">
+      <a id="pabloplay" href="https://www.youtube.com/watch?v=i0yhGp-chnc&amp;list=PLM9MNtLUf1g1NyfKMCj4D7VFbQXwQDg2l" target="lulumusic" rel="noopener" aria-label="This Is Augustus Pablo: play it on YouTube (opens in the music tab)" style="display:block;width:100%;height:100%"><img src="pablo.jpg" draggable="false" alt="The record sleeve of This is Augustus Pablo: a black and white photograph of a man in a cap and headphones playing a melodica at a studio microphone, the title in green" width="640" height="640"></a>
     </div>
   </div>
 </main>
@@ -829,7 +829,7 @@ body.on-info #logo{display:none}
 <main class="stage" id="astral" hidden>
   <div class="frame">
     <div class="pic">
-      <img src="astral.jpg" draggable="false" alt="The record sleeve of Astral Weeks by Van Morrison: a dreamy round photograph of a young man with long hair, overlaid with sunlit leaves, set in bright green on black" width="1027" height="1023">
+      <a id="astralplay" href="https://www.youtube.com/watch?v=JmZXtDbc2OE&amp;list=PLg8oXWXB7tNaFiYXG0zTYd10kps_GNc8t" target="lulumusic" rel="noopener" aria-label="Astral Weeks: play it on YouTube (opens in the music tab)" style="display:block;width:100%;height:100%"><img src="astral.jpg" draggable="false" alt="The record sleeve of Astral Weeks by Van Morrison: a dreamy round photograph of a young man with long hair, overlaid with sunlit leaves, set in bright green on black" width="1027" height="1023"></a>
     </div>
   </div>
 </main>
@@ -837,7 +837,7 @@ body.on-info #logo{display:none}
 <main class="stage" id="evening" hidden>
   <div class="frame">
     <div class="pic">
-      <img src="eveningtime.jpg" draggable="false" alt="An old record sleeve titled Evening Time: three women in patterned dresses and a smiling man at an electric organ, outdoors among palm trees, by Jackie Mittoo and the Soul Vendors" width="600" height="600">
+      <a id="eveningplay" href="https://www.youtube.com/watch?v=pIaUCaHYUfk&amp;list=PLDGKHD6y4Xc8" target="lulumusic" rel="noopener" aria-label="The Studio One record: play it on YouTube (opens in the music tab)" style="display:block;width:100%;height:100%"><img src="eveningtime.jpg" draggable="false" alt="An old record sleeve titled Evening Time: three women in patterned dresses and a smiling man at an electric organ, outdoors among palm trees, by Jackie Mittoo and the Soul Vendors" width="600" height="600"></a>
     </div>
   </div>
 </main>
@@ -1446,13 +1446,13 @@ body.on-info #logo{display:none}
   galaxy.addEventListener('click', e => { location.hash = e.target.closest('#nebula') ? 'view' : e.target.closest('#brightstar') ? 'rocket' : e.target.closest('.pic') ? 'stars' : 'view'; });
   document.getElementById('rocket').addEventListener('click', () => { location.hash = 'galaxy'; });
   document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
-  document.getElementById('evening').addEventListener('click', () => { location.hash = 'hall'; });
+  document.getElementById('evening').addEventListener('click', e => { if (!e.target.closest('#eveningplay')) location.hash = 'hall'; });
   document.getElementById('hallbird2').addEventListener('click', e => { e.stopPropagation(); location.hash = 'astral'; });
-  document.getElementById('astral').addEventListener('click', () => { location.hash = 'hall'; });
+  document.getElementById('astral').addEventListener('click', e => { if (!e.target.closest('#astralplay')) location.hash = 'hall'; });
   document.getElementById('hallbird3').addEventListener('click', e => { e.stopPropagation(); location.hash = 'creation'; });
   document.getElementById('creation').addEventListener('click', e => { if (!e.target.closest('#creationplay')) location.hash = 'hall'; });
   document.getElementById('hallbird4').addEventListener('click', e => { e.stopPropagation(); location.hash = 'pablo'; });
-  document.getElementById('pablo').addEventListener('click', () => { location.hash = 'hall'; });
+  document.getElementById('pablo').addEventListener('click', e => { if (!e.target.closest('#pabloplay')) location.hash = 'hall'; });
   // keep the nebula pressable wherever the picture is trimmed
   const nebula = document.getElementById('nebula'), gpic = nebula.parentElement;
   const placeNebula = () => {
