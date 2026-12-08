@@ -446,7 +446,12 @@ body.on-info #logo{display:none}
 .compose .pv{max-width:180px;max-height:140px;border:1px solid #d6c7ab}
 .compose .pv[hidden]{display:none}
 .treehit{position:absolute;inset:0;width:100%;height:100%;z-index:3}
-#tree,#woods,#sky,#hills,#vgrass,#farhill{cursor:pointer;pointer-events:all}
+#tree,#woods,#sky,#hills,#vgrass,#farhill,#vgrassmid{cursor:pointer;pointer-events:all}
+#flyart{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#flyart > *:not(.dreambg){position:relative;z-index:1}
+#flyart .frame{height:min(90svh,90vw)!important;width:auto!important;aspect-ratio:1/1;background:transparent!important;padding:0!important;box-shadow:none!important}
+#flyart .frame::before,#flyart .frame::after{display:none!important}
+#flyart .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #donegal{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #donegal > *:not(.dreambg){position:relative;z-index:1}
 #donegal .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -592,6 +597,7 @@ body.on-info #logo{display:none}
         <polygon id="sky" points="0,735 160,760 220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,220 1600,240 1100,260 900,340 700,390 660,550 560,570 420,490 200,390 0,330" fill="transparent" role="button" tabindex="0" aria-label="The sky: to the night sky"/>
         <polygon id="hills" points="220,850 400,800 550,765 760,820 1080,755 1380,825 1740,775 1950,805 2067,800 2067,860 1300,880 300,880" fill="transparent" role="button" tabindex="0" aria-label="The hills"/>
         <polygon id="vgrass" points="0,1150 600,1140 1200,1110 2067,1100 2067,1384 0,1384" fill="transparent" role="button" tabindex="0" aria-label="The grass"/>
+        <polygon id="vgrassmid" points="830,1112 1240,1108 1240,1384 830,1384" fill="transparent" role="button" tabindex="0" aria-label="A patch of grass in the middle: an insect drawing"/>
         <polygon id="woods" points="0,740 170,750 300,880 1300,880 2067,860 2067,1100 1200,1110 600,1140 0,1150" fill="transparent" role="button" tabindex="0" aria-label="Walk into the forest"/>
         <polygon id="farhill" points="200,880 230,850 330,815 430,790 520,768 580,768 680,800 790,830 810,885 520,890" fill="transparent" role="button" tabindex="0" aria-label="The hill on the far left"/>
         <polygon id="tree" points="0,0 2000,0 2000,210 1600,230 1100,250 900,330 700,380 660,540 560,560 420,480 200,380 0,320" fill="transparent" role="button" tabindex="0" aria-label="Back to the bench"/>
@@ -777,6 +783,14 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="piccolo.jpg" draggable="false" alt="A piccolo with a black body and gold keys and head joint, lying on a diagonal against white" width="969" height="552">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="flyart" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="flyart.jpg" draggable="false" alt="An Art Nouveau style drawing of a winged insect in teal and gold, its wings and body patterned with curling lines, on a cream ground of looping tendrils, signed Step Repeat" width="750" height="750">
     </div>
   </div>
 </main>
@@ -1300,6 +1314,10 @@ body.on-info #logo{display:none}
   document.querySelectorAll('.lawn, .mgrass').forEach(b => b.addEventListener('click', toBeetles));
   const vgrass = document.getElementById('vgrass');
   vgrass.addEventListener('click', toBeetles);
+  const vgmid = document.getElementById('vgrassmid');
+  vgmid.addEventListener('click', e => { e.stopPropagation(); location.hash = 'flyart'; });
+  vgmid.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'flyart'; } });
+  document.getElementById('flyart').addEventListener('click', () => { location.hash = 'view'; });
   vgrass.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'beetles'; } });
   document.getElementById('beetles').addEventListener('click', () => { location.hash = beetlesFrom; });
   const rbelly = document.getElementById('robinbelly');
@@ -1496,7 +1514,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#fieldtrees', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1532,6 +1550,7 @@ body.on-info #logo{display:none}
     document.getElementById('pablo').hidden = v !== '#pablo';
     document.getElementById('harbour').hidden = v !== '#harbour';
     document.getElementById('fieldtrees').hidden = v !== '#fieldtrees';
+    document.getElementById('flyart').hidden = v !== '#flyart';
     document.getElementById('flying').hidden = v !== '#flying';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
@@ -2855,7 +2874,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#fieldtrees', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#fieldtrees', '#flyart', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
