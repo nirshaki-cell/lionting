@@ -138,6 +138,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #recctl .photolink{color:#5a3422!important;text-decoration-color:#5a342288}
 #recst{margin:0;min-height:1.3em;color:#3a2418;font-size:15px;text-align:center}
 #tilamp:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
+#harbour{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#harbour > *:not(.dreambg){position:relative;z-index:1}
+#harbour .frame{height:95svh!important;width:auto!important;aspect-ratio:1141/1200;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#harbour .frame::before,#harbour .frame::after{display:none!important}
+#harbour .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#harbour .pic img{object-fit:contain!important}
+@media (max-aspect-ratio:1141/1200){#harbour .frame{width:95vw!important;height:auto!important}}
 #rocket{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #rocket > *:not(.dreambg){position:relative;z-index:1}
 #rocket .frame{height:95svh!important;width:auto!important;aspect-ratio:2/3;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -423,7 +430,10 @@ body.on-info #logo{display:none}
 #donegal .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important}
 #donegal .frame::before,#donegal .frame::after{display:none!important}
 #donegal .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#donegal .pic img{object-position:50% 55%}
+#donegal .pic img{object-position:50% 50%}
+#donegal .wpsvg{position:absolute;inset:0;width:100%;height:100%}
+#dghills{fill:transparent;cursor:pointer}
+#dghills:focus-visible{outline:none;stroke:#fff8;stroke-width:6}
 @media (max-aspect-ratio:1/1){#donegal .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 .treehit{pointer-events:none}
 #send{align-content:center}
@@ -739,6 +749,14 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="harbour" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="harbour.jpg" draggable="false" alt="An ink and watercolour painting of a sailing boat leaving a harbour under a grey sky, a lighthouse and houses on the stone pier, signed Honfleur 57" width="1141" height="1200">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="pablo" hidden>
   <div class="frame">
     <div class="pic">
@@ -783,6 +801,7 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="donegal.jpg" draggable="false" alt="A green valley between steep grassy hillsides, a narrow road winding down past grazing sheep towards distant fields and mountains, under heavy grey clouds" width="2048" height="1365">
+      <svg class="wpsvg" viewBox="0 0 2048 1365" preserveAspectRatio="xMidYMid slice"><rect id="dghills" x="820" y="615" width="560" height="175" rx="60" role="button" tabindex="0" aria-label="The distant hills"/></svg>
     </div>
   </div>
 </main>
@@ -1345,7 +1364,9 @@ body.on-info #logo{display:none}
   const farhill = document.getElementById('farhill');
   farhill.addEventListener('click', e => { e.stopPropagation(); location.hash = 'donegal'; });
   farhill.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'donegal'; } });
-  document.getElementById('donegal').addEventListener('click', () => { location.hash = 'view'; });
+  document.getElementById('donegal').addEventListener('click', e => { location.hash = e.target.closest('#dghills') ? 'harbour' : 'view'; });
+  document.getElementById('dghills').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'harbour'; } });
+  document.getElementById('harbour').addEventListener('click', () => { location.hash = 'donegal'; });
   const hills = document.getElementById('hills');
   hills.addEventListener('click', () => { location.hash = 'clouds'; });
   hills.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'clouds'; } });
@@ -1429,7 +1450,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1463,6 +1484,7 @@ body.on-info #logo{display:none}
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
     document.getElementById('pablo').hidden = v !== '#pablo';
+    document.getElementById('harbour').hidden = v !== '#harbour';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
     document.getElementById('candle').hidden = v !== '#candle';
@@ -2785,7 +2807,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
