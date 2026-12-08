@@ -299,11 +299,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #robinbelly:focus-visible{stroke:#fff6;stroke-width:6}
 #flying{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #flying > *:not(.dreambg){position:relative;z-index:1}
-#flying .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#flying .frame{height:min(68svh,calc(80vw * 495 / 619))!important;width:auto!important;aspect-ratio:619/495;background:transparent!important;padding:0!important;box-shadow:none!important}
 #flying .frame::before,#flying .frame::after{display:none!important}
 #flying .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #flying .pic img{object-position:50% 45%}
-@media (max-aspect-ratio:1/1){#flying .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
+
 #robineye circle{pointer-events:all;cursor:pointer}
 #robineye:focus-visible circle{stroke:#fff;stroke-width:4}
 #robinbranch:focus-visible path{stroke:#fff6}
