@@ -1010,7 +1010,7 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
-<main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page. Press the stars in the top half to play a tune"></div><div class="starplaces" id="starplaces"></div></main>
+<main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page. Press the stars in the top quarter to play a tune"></div><div class="starplaces" id="starplaces"></div></main>
 
 <main class="stage" id="clouds" hidden>
   <img id="cloudsimg" src="clouds.jpg" draggable="false" alt="An etching of billowing clouds drawn in fine brown lines across a stormy sky, signed and numbered 21/80 in pencil below" width="499" height="650">
@@ -1535,8 +1535,8 @@ body.on-info #logo{display:none}
   new ResizeObserver(placeNebula).observe(gpic);
   document.getElementById('stars').addEventListener('click', e => {
     const sky = document.getElementById('starsky'), r = sky.getBoundingClientRect();
-    if (e.target === sky && e.clientY < r.top + r.height / 2) {
-      // Top half of the stars: play the tune in the shared music tab, which replaces any tune already playing there.
+    if (e.target === sky && e.clientY < r.top + r.height / 4) {
+      // Top quarter of the stars: play the tune in the shared music tab, which replaces any tune already playing there.
       const a = document.createElement('a'); a.href = 'https://www.youtube.com/watch?v=LS5DikNAk9M'; a.target = 'lulumusic'; a.rel = 'noopener';
       document.body.append(a); a.click(); a.remove(); return;
     }
