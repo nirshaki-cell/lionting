@@ -2830,13 +2830,21 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // The introduction: only the owner can type; it saves as they write. Pressing the frame goes back to the front page.
-  const BAKED_INTRO = "Dear Lulu\n\nThis is a gift I have made that I would like to share with you. I have decided to create us a little world, our little world. In it you will find our house which I hope you will like. We have a garden, a forest, a pet dog, and music, but most of all it has a place you can find my letters to you. Actually, although its a little world its also an infinite one, you can find all kinds of things in it, birds, mice, cats, and a tree house in the forest. I've even left secret messages for you. Will you help build it with me?\nI have created little places that you can leave notes, links to things you like, maybe pieces of your art, so that I to can learn from you too. More than anything you can write to me also, and make me happy. To send me a letter click on the inkwell on the desk and upload the photo of your letter and it will go on the website where I can read it.\n\nWith Love\nNir\n";
+  const BAKED_INTRO = "Dear Lulu\n\nThis is a gift I have made that I would like to share with you. I have decided to create us a little world, *our little world*. In it you will find our house which I hope you will like. We have a garden, a forest, a pet dog, and music, but most of all it has a place you can find my letters to you. Actually, although its a little world its also an infinite one, you can find all kinds of things in it, birds, mice, cats, and a tree house in the forest. I've even left secret messages for you. Will you help build it with me?\nI have created little places that you can leave notes, links to things you like, maybe pieces of your art, so that I to can learn from you too. More than anything you can write to me also, and make me happy. To send me a letter click on the inkwell on the desk and upload the photo of your letter and it will go on the website where I can read it.\n\nWith Love\nNir\n";
   const sec = document.getElementById('intro'), ta = document.getElementById('introtext'), st = document.getElementById('introst');
   const rd = document.getElementById('introread'), dear = rd.querySelector('.dear'), body = rd.querySelector('.body');
+  // Words written between *stars* show in italics
+  const setRich = (el, str) => {
+    el.textContent = '';
+    str.split(/(\*[^*\n]+\*)/).forEach(part => {
+      if (/^\*[^*\n]+\*$/.test(part)) { const em = document.createElement('em'); em.textContent = part.slice(1, -1); el.append(em); }
+      else if (part) el.append(document.createTextNode(part));
+    });
+  };
   const showRead = text => {
     const t = String(text || '').replace(/^\s+/, ''), i = t.indexOf('\n');
     dear.textContent = i < 0 ? t : t.slice(0, i).trim();
-    body.textContent = i < 0 ? '' : t.slice(i + 1).replace(/^\s*\n/, '');
+    setRich(body, i < 0 ? '' : t.slice(i + 1).replace(/^\s*\n/, ''));
   };
   const go = (el, h) => {
     el.addEventListener('click', e => { e.stopPropagation(); location.hash = h; });
