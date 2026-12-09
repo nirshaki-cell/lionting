@@ -608,7 +608,14 @@ body.on-way #logo{display:none}
 #bedroom .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bedroom .pic img{object-position:50% 58%}
 #bedroom .bdsvg{position:absolute;z-index:2;pointer-events:none}
-#bddoors{fill:transparent;pointer-events:all;cursor:pointer}
+#bddoors,#bdbed{fill:transparent;pointer-events:all;cursor:pointer}
+#bdbed:focus{outline:none}#bdbed:focus-visible{stroke:#fff8;stroke-width:3}
+#venus{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#venus > *:not(.dreambg){position:relative;z-index:1}
+#venus .frame{height:min(85svh,calc(90vw*800/658))!important;width:auto!important;aspect-ratio:658/800;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#venus .frame::before,#venus .frame::after{display:none!important}
+#venus .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#venus .pic img{object-fit:contain!important}
 #bddoors:focus{outline:none}#bddoors:focus-visible{stroke:#fff8;stroke-width:3}
 #moonlady{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #moonlady > *:not(.dreambg){position:relative;z-index:1}
@@ -837,6 +844,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="venus" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="venus.jpg" draggable="false" alt="A black and white drawing titled Venus: a crowned woman with long dark hair in a pale gown embroidered with flowers, standing before a trellis of roses between two robed figures holding pan pipes on tall pedestals" width="658" height="800">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="mucha" hidden>
   <div class="frame">
     <div class="pic">
@@ -906,7 +921,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="bedroom.jpg" draggable="false" alt="An Art Nouveau bedroom with green and blue painted panels of flowers, a stained-glass window, a raspberry velvet chaise longue, a Tiffany lamp and a wooden bed with a purple embroidered cover" width="800" height="800">
-      <svg class="bdsvg" id="bdsvg" viewBox="0 0 800 800"><polygon id="bddoors" points="556,228 600,214 646,206 646,556 560,556" role="button" tabindex="0" aria-label="The doors"/></svg>
+      <svg class="bdsvg" id="bdsvg" viewBox="0 0 800 800"><polygon id="bddoors" points="556,228 600,214 646,206 646,556 560,556" role="button" tabindex="0" aria-label="The doors"/><polygon id="bdbed" points="366,545 470,548 590,556 700,522 728,418 800,400 800,800 562,800 548,650 376,700" role="button" tabindex="0" aria-label="The bed"/></svg>
     </div>
   </div>
 </main>
@@ -1764,7 +1779,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1774,6 +1789,7 @@ body.on-way #logo{display:none}
     document.getElementById('robin').hidden = v !== '#robin';
     document.getElementById('lady').hidden = v !== '#lady';
     document.getElementById('mucha').hidden = v !== '#mucha';
+    document.getElementById('venus').hidden = v !== '#venus';
     document.getElementById('herroom').hidden = v !== '#herroom';
     document.getElementById('reading').hidden = v !== '#reading';
     document.getElementById('bluebells').hidden = v !== '#bluebells';
@@ -1857,7 +1873,10 @@ body.on-way #logo{display:none}
     fr.style.width = fw + 'px'; fr.style.height = (173 * k) + 'px';
   };
   document.getElementById('farroom').addEventListener('click', e => { e.stopPropagation(); throughDoor(); });
-  document.getElementById('bedroom').addEventListener('click', e => { location.hash = e.target.closest('#bddoors') ? 'moonlady' : 'hall'; });
+  // The bedroom: the doors lead to the moon lady, the bed to Beardsley's Venus, everywhere else back to the hall
+  document.getElementById('bedroom').addEventListener('click', e => { location.hash = e.target.closest('#bddoors') ? 'moonlady' : e.target.closest('#bdbed') ? 'venus' : 'hall'; });
+  document.getElementById('bdbed').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'venus'; } });
+  document.getElementById('venus').addEventListener('click', () => { location.hash = 'bedroom'; });
   document.getElementById('bddoors').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'moonlady'; } });
   document.getElementById('moonlady').addEventListener('click', () => { location.hash = 'bedroom'; });
   // keep the doors pressable wherever the bedroom picture is trimmed (it is cropped from 58% down)
@@ -3218,7 +3237,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
