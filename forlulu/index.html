@@ -186,7 +186,6 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #bubble .frame::before,#bubble .frame::after{display:none!important}
 #bubble .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bubble .pic img{object-fit:contain!important}
-#bubble .pic{cursor:pointer}
 #kraken{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #kraken > *:not(.dreambg){position:relative;z-index:1}
 #kraken .frame{height:95svh!important;width:auto!important;aspect-ratio:960/1548;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -949,6 +948,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="harbour.jpg" draggable="false" alt="An ink and watercolour painting of a sailing boat leaving a harbour under a grey sky, a lighthouse and houses on the stone pier, signed Honfleur 57" width="1141" height="1200">
+      <button class="door" id="hboat" type="button" aria-label="The sailing boat" style="left:27%;top:43%;width:34%;height:48%"></button>
     </div>
   </div>
 </main>
@@ -1650,7 +1650,8 @@ body.on-way #logo{display:none}
   farhill.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'donegal'; } });
   document.getElementById('donegal').addEventListener('click', e => { location.hash = e.target.closest('#dghills') ? 'harbour' : 'view'; });
   document.getElementById('dghills').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'harbour'; } });
-  document.getElementById('harbour').addEventListener('click', () => { location.hash = 'donegal'; });
+  // The harbour: the sailing boat leads to the colossal octopus, everywhere else back to the Donegal hills
+  document.getElementById('harbour').addEventListener('click', e => { location.hash = e.target.closest('#hboat') ? 'kraken' : 'donegal'; });
   const hills = document.getElementById('hills');
   hills.addEventListener('click', () => { location.hash = 'clouds'; });
   hills.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'clouds'; } });
@@ -1670,9 +1671,8 @@ body.on-way #logo{display:none}
   document.getElementById('remnant').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'firestar' : 'stars'; });
   // The fiery star: its picture leads on to the glowing bubble, the space around it back to the exploded star
   document.getElementById('firestar').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'bubble' : 'remnant'; });
-  // The glowing bubble: its picture leads on to the colossal octopus, the space around it back to the fiery star
-  document.getElementById('bubble').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'kraken' : 'firestar'; });
-  document.getElementById('kraken').addEventListener('click', () => { location.hash = 'bubble'; });
+  document.getElementById('bubble').addEventListener('click', () => { location.hash = 'firestar'; });
+  document.getElementById('kraken').addEventListener('click', () => { location.hash = 'harbour'; });
   document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
   document.getElementById('evening').addEventListener('click', e => { if (!e.target.closest('#eveningplay')) location.hash = 'hall'; });
   document.getElementById('hallbird2').addEventListener('click', e => { e.stopPropagation(); location.hash = 'astral'; });
