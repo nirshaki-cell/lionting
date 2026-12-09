@@ -1129,7 +1129,7 @@ body.on-way #logo{display:none}
     <div class="waycards">
       <button class="waycard" type="button" data-go="cottage"><img src="cottage.jpg" alt="" width="728" height="546"><span>The cottage</span></button>
       <button class="waycard" type="button" data-go="treehouse"><img src="treehouse.jpg" alt="" width="1627" height="2560"><span>The tree house</span></button>
-      <button class="waycard" type="button" data-go="meadow"><img src="meadow.jpg" alt="" width="640" height="480"><span>The garden</span></button>
+      <button class="waycard" type="button" data-go="view"><img src="forest.jpg" alt="" width="2067" height="1384"><span>The view from the bench</span></button>
     </div>
     <button class="photolink waylink" type="button" id="wayguide">or read the welcome guide</button>
   </div>
@@ -3036,7 +3036,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const BAKED_INFO = "For Lulu\n\nAlmost everything here can be pressed. Wander, press whatever catches your eye, and see where it leads. To go back, press the space around a picture, or something near its edge. The open sky above the cottage takes you back to the very first page, and this little L always brings you here.\n\nFinding my letters\nThere is a letter waiting for you, to find it you have to go into the house and find a handsome writing desk. Look around and you should find it.\n\nWriting to me\nWhen you'd like to write back, write your letter on paper, then take a photograph of each page. On the writing desk there is a little blue inkwell. Press it, and a folder will open where you can add your photographs. I'll find them there. They will upload to the site every evening.\n\nLeaving things in the world\nHere and there you'll see tiny glowing lights: in the secret dining room, in the garden behind the cottage, and among the stars. Press one to leave me a note, a picture or drawing, or a link to something you love. I'll leave things for you there too.\nThese little lights only work when you visit the world through Claude.\n\nWith love";
   let infoFrom = '';
   window.addEventListener('hashchange', e => { if (location.hash === '#info') { const h = new URL(e.oldURL).hash; if (h !== '#info') infoFrom = h; } });
-  // The little L opens a page of three ways home: the cottage, the tree house and the garden (the welcome guide is one press further)
+  // The little L opens a page of three ways home: the cottage, the tree house and the view from the bench (the welcome guide is one press further)
   let wayFrom = '';
   window.addEventListener('hashchange', e => { if (location.hash === '#wayfind') { const h = new URL(e.oldURL).hash; if (h !== '#wayfind' && h !== '#info') wayFrom = h; } });
   document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#wayfind' && location.hash !== '#info') { wayFrom = location.hash; location.hash = 'wayfind'; } });
