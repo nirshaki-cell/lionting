@@ -361,6 +361,10 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 body.on-page #logo{bottom:76px;right:max(25px,calc(2vw + 9px))}
 body.on-info #logo{display:none}
 body.on-way #logo{display:none}
+/* small handwritten labels on the desk */
+.desklabel{font:400 clamp(10px,1.05vmin + 5px,16px)/1 "Smythe",Georgia,serif;color:#4a2c18;letter-spacing:.03em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fbf1df,0 0 6px #fbf1dfcc}
+#drawer .desklabel{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%)}
+#inklabel{position:absolute;transform:translate(-50%,-50%);z-index:3}
 #wayfind{position:fixed;inset:0;padding:0;overflow:hidden;cursor:pointer;background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat}
 #wayfind[hidden]{display:none}
 #waycol{position:absolute;left:24%;right:24%;top:12%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8svh;cursor:auto;overflow:auto}
@@ -1261,7 +1265,8 @@ body.on-way #logo{display:none}
     <div class="pic" id="bpic">
       <img src="bureau.webp" alt="A hand-painted writing bureau with its lid open, pink pigeonholes inside, and dark green drawers painted with leaves, flowers and red hearts" width="1282" height="1296">
       <span id="flowers"></span>
-      <button class="drawer" id="drawer" type="button" aria-label="Open the small drawer"></button>
+      <button class="drawer" id="drawer" type="button" aria-label="Open the small drawer: for Lulu"><span class="desklabel">for Lulu</span></button>
+      <span class="desklabel" id="inklabel" aria-hidden="true">for Nir</span>
       <button class="luluslot" id="luluslot" type="button" hidden aria-label="A letter from Lulu, lying on the desk" title="Letters from Lulu">
         <svg viewBox="0 0 120 50" aria-hidden="true"><path d="M16 4 L104 4 L117 46 L3 46 Z" fill="#fbf4e6" stroke="#8a7a66" stroke-width="1"/><path d="M16 4 L60 28 L104 4" fill="none" stroke="#8a7a66" stroke-width="1"/><path d="M3 46 L48 24 M117 46 L72 24" fill="none" stroke="#b9ab96" stroke-width=".8"/><ellipse cx="60" cy="28" rx="5.5" ry="3.6" fill="#b5524a"/></svg>
       </button>
@@ -1929,6 +1934,8 @@ body.on-way #logo{display:none}
     const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
     inkwell.style.left = (ox + 975 * k) + 'px'; inkwell.style.top = (oy + 395 * k) + 'px';
     inkwell.style.width = (72 * k) + 'px'; inkwell.style.height = (90 * k) + 'px';
+    const il = document.getElementById('inklabel');
+    il.style.left = (ox + 930 * k) + 'px'; il.style.top = (oy + 468 * k) + 'px';
   };
   new ResizeObserver(placeInk).observe(bpic);
   // A letter from Lulu tucked into the first pigeonhole opens the page of her letters (Claude version only)
