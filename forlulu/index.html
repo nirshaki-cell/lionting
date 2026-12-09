@@ -1711,7 +1711,15 @@ body.on-info #logo{display:none}
 
   // Hallway: the glass door at the end leads to the bureau
   const hpic = document.getElementById('hpic'), hdoor = document.getElementById('halldoor');
-  hdoor.addEventListener('click', () => { location.hash = 'inside'; });
+  // The doorway takes turns: once to the writing desk, then once to the bedroom beyond, so neither is missed
+  let doorTurn = 0;
+  try { doorTurn = +(localStorage.getItem('doorTurn') || 0) || 0; } catch (e) {}
+  const throughDoor = () => {
+    const to = doorTurn % 2 === 0 ? 'inside' : 'bedroom'; doorTurn++;
+    try { localStorage.setItem('doorTurn', String(doorTurn)); } catch (e) {}
+    location.hash = to;
+  };
+  hdoor.addEventListener('click', throughDoor);
   const placeHallDoor = () => {
     const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
     const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
@@ -1722,7 +1730,7 @@ body.on-info #logo{display:none}
     fr.style.left = (ox + 233 * k - fw / 2) + 'px'; fr.style.top = (oy + 205 * k) + 'px';
     fr.style.width = fw + 'px'; fr.style.height = (173 * k) + 'px';
   };
-  document.getElementById('farroom').addEventListener('click', e => { e.stopPropagation(); location.hash = 'bedroom'; });
+  document.getElementById('farroom').addEventListener('click', e => { e.stopPropagation(); throughDoor(); });
   document.getElementById('bedroom').addEventListener('click', e => { location.hash = e.target.closest('#bddoors') ? 'moonlady' : 'hall'; });
   document.getElementById('bddoors').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'moonlady'; } });
   document.getElementById('moonlady').addEventListener('click', () => { location.hash = 'bedroom'; });
