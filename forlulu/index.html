@@ -400,9 +400,9 @@ body.on-way #logo{display:none}
 #inklabel{position:absolute;transform:translate(-50%,-50%);z-index:3}
 #wayfind{position:fixed;inset:0;padding:0;overflow:hidden;cursor:pointer;background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat}
 #wayfind[hidden]{display:none}
-#waycol{position:absolute;left:24%;right:24%;top:12%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8svh;cursor:auto;overflow:auto}
+#waycol{position:absolute;left:24%;right:24%;top:12%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.8svh;cursor:auto;overflow:auto}
 #waycol h2{margin:0;text-align:center;font:400 clamp(24px,2.6vmin + 12px,42px)/1.2 "Smythe",Georgia,serif;color:#2c4a35}
-.waycards{display:grid;grid-template-columns:repeat(3,minmax(0,210px));gap:clamp(8px,1.6vmin,20px);justify-content:center;width:100%}
+.waycards{display:grid;grid-template-columns:repeat(3,minmax(0,min(210px,calc(35svh - 115px))));gap:clamp(8px,1.6vmin,20px);justify-content:center;width:100%}
 .waycard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 10px;border:1px solid #b9c9b0;border-radius:14px;background:rgba(255,253,246,.85);cursor:pointer;box-shadow:0 6px 18px rgba(40,60,40,.12);transition:transform .25s ease,box-shadow .25s ease}
 .waycard:hover,.waycard:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(40,60,40,.22);outline:none;border-color:#7d9c84}
 .waycard img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
@@ -1223,6 +1223,9 @@ body.on-way #logo{display:none}
       <button class="waycard" type="button" data-go="hall"><img src="hall.jpg" alt="" width="400" height="533"><span>The hallway</span></button>
       <button class="waycard" type="button" data-go="inside"><img src="bureau.webp" alt="" width="1282" height="1296"><span>The writing desk</span></button>
       <button class="waycard" type="button" data-go="meadow"><img src="meadow.jpg" alt="" width="640" height="480"><span>The garden</span></button>
+      <button class="waycard" type="button" data-go="galaxy"><img src="galaxy.jpg" alt="" width="1024" height="1024"><span>Space</span></button>
+      <button class="waycard" type="button" data-go="kraken"><img src="kraken.jpg" alt="" width="960" height="1548"><span>The sea kraken</span></button>
+      <button class="waycard" type="button" data-go="mucha"><img src="mucha2.jpg" alt="" width="500" height="640"><span>The Art Nouveau women</span></button>
     </div>
     <button class="photolink waylink" type="button" id="wayguide">or read the welcome guide</button>
   </div>
