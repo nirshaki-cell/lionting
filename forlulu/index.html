@@ -616,6 +616,12 @@ body.on-way #logo{display:none}
 #venus .frame::before,#venus .frame::after{display:none!important}
 #venus .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #venus .pic img{object-fit:contain!important}
+#kiss{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#kiss > *:not(.dreambg){position:relative;z-index:1}
+#kiss .frame{height:min(90svh,calc(92vw*1270/1013))!important;width:auto!important;aspect-ratio:1013/1270;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#kiss .frame::before,#kiss .frame::after{display:none!important}
+#kiss .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#kiss .pic img{object-fit:contain!important}
 #bddoors:focus{outline:none}#bddoors:focus-visible{stroke:#fff8;stroke-width:3}
 #moonlady{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #moonlady > *:not(.dreambg){position:relative;z-index:1}
@@ -848,6 +854,15 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="venus.jpg" draggable="false" alt="A black and white drawing titled Venus: a crowned woman with long dark hair in a pale gown embroidered with flowers, standing before a trellis of roses between two robed figures holding pan pipes on tall pedestals" width="658" height="800">
+      <button class="door" id="venusword" type="button" aria-label="The word Venus" style="left:16.5%;top:86.5%;width:19%;height:7%"></button>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="kiss" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="kiss.jpg" draggable="false" alt="A woodcut of two faces in profile meeting in a kiss, eyes closed, framed by great swirling ribbons of red, copper and brown hair against green" width="1013" height="1270">
     </div>
   </div>
 </main>
@@ -1782,7 +1797,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1793,6 +1808,7 @@ body.on-way #logo{display:none}
     document.getElementById('lady').hidden = v !== '#lady';
     document.getElementById('mucha').hidden = v !== '#mucha';
     document.getElementById('venus').hidden = v !== '#venus';
+    document.getElementById('kiss').hidden = v !== '#kiss';
     document.getElementById('herroom').hidden = v !== '#herroom';
     document.getElementById('reading').hidden = v !== '#reading';
     document.getElementById('bluebells').hidden = v !== '#bluebells';
@@ -1879,7 +1895,9 @@ body.on-way #logo{display:none}
   // The bedroom: the doors lead to the moon lady, the bed to Beardsley's Venus, everywhere else back to the hall
   document.getElementById('bedroom').addEventListener('click', e => { location.hash = e.target.closest('#bddoors') ? 'moonlady' : e.target.closest('#bdbed') ? 'venus' : 'hall'; });
   document.getElementById('bdbed').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'venus'; } });
-  document.getElementById('venus').addEventListener('click', () => { location.hash = 'bedroom'; });
+  // Venus: the word Venus leads to The Kiss, everywhere else back to the bedroom; The Kiss leads back to Venus
+  document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('#venusword') ? 'kiss' : 'bedroom'; });
+  document.getElementById('kiss').addEventListener('click', () => { location.hash = 'venus'; });
   document.getElementById('bddoors').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'moonlady'; } });
   document.getElementById('moonlady').addEventListener('click', () => { location.hash = 'bedroom'; });
   // keep the doors pressable wherever the bedroom picture is trimmed (it is cropped from 58% down)
@@ -3240,7 +3258,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
