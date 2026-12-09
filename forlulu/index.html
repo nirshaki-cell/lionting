@@ -186,6 +186,14 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #bubble .frame::before,#bubble .frame::after{display:none!important}
 #bubble .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bubble .pic img{object-fit:contain!important}
+#bubble .pic{cursor:pointer}
+#kraken{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#kraken > *:not(.dreambg){position:relative;z-index:1}
+#kraken .frame{height:95svh!important;width:auto!important;aspect-ratio:960/1548;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#kraken .frame::before,#kraken .frame::after{display:none!important}
+#kraken .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#kraken .pic img{object-fit:contain!important}
+@media (max-aspect-ratio:960/1548){#kraken .frame{width:95vw!important;height:auto!important}}
 #candle{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #candle > *:not(.dreambg){position:relative;z-index:1}
 #candle .frame{height:95svh!important;width:auto!important;aspect-ratio:503/609;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1005,6 +1013,13 @@ body.on-way #logo{display:none}
     </div>
   </div>
 </main>
+<main class="stage" id="kraken" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="kraken.jpg" draggable="false" alt="An old engraving titled Le Poulpe Colossal: a giant octopus rising from rough waves, its long arms wound round the masts and rigging of a three-masted sailing ship" width="960" height="1548">
+    </div>
+  </div>
+</main>
 
 <main class="stage" id="donegal" hidden>
   <div class="frame">
@@ -1655,7 +1670,9 @@ body.on-way #logo{display:none}
   document.getElementById('remnant').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'firestar' : 'stars'; });
   // The fiery star: its picture leads on to the glowing bubble, the space around it back to the exploded star
   document.getElementById('firestar').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'bubble' : 'remnant'; });
-  document.getElementById('bubble').addEventListener('click', () => { location.hash = 'firestar'; });
+  // The glowing bubble: its picture leads on to the colossal octopus, the space around it back to the fiery star
+  document.getElementById('bubble').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'kraken' : 'firestar'; });
+  document.getElementById('kraken').addEventListener('click', () => { location.hash = 'bubble'; });
   document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
   document.getElementById('evening').addEventListener('click', e => { if (!e.target.closest('#eveningplay')) location.hash = 'hall'; });
   document.getElementById('hallbird2').addEventListener('click', e => { e.stopPropagation(); location.hash = 'astral'; });
@@ -1726,7 +1743,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1760,6 +1777,7 @@ body.on-way #logo{display:none}
     document.getElementById('remnant').hidden = v !== '#remnant';
     document.getElementById('firestar').hidden = v !== '#firestar';
     document.getElementById('bubble').hidden = v !== '#bubble';
+    document.getElementById('kraken').hidden = v !== '#kraken';
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
@@ -3178,7 +3196,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
