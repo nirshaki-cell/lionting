@@ -360,6 +360,19 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #logo:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 body.on-page #logo{bottom:76px;right:max(25px,calc(2vw + 9px))}
 body.on-info #logo{display:none}
+body.on-way #logo{display:none}
+#wayfind{position:fixed;inset:0;padding:0;overflow:hidden;cursor:pointer;background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat}
+#wayfind[hidden]{display:none}
+#waycol{position:absolute;left:24%;right:24%;top:13%;bottom:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4svh;cursor:auto;overflow:auto}
+#waycol h2{margin:0;text-align:center;font:400 clamp(24px,2.6vmin + 12px,42px)/1.2 "Smythe",Georgia,serif;color:#2c4a35}
+.waycards{display:flex;gap:clamp(10px,2vmin,26px);justify-content:center;flex-wrap:wrap;width:100%}
+.waycard{flex:1 1 0;min-width:120px;max-width:230px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 10px 14px;border:1px solid #b9c9b0;border-radius:14px;background:rgba(255,253,246,.85);cursor:pointer;box-shadow:0 6px 18px rgba(40,60,40,.12);transition:transform .25s ease,box-shadow .25s ease}
+.waycard:hover,.waycard:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(40,60,40,.22);outline:none;border-color:#7d9c84}
+.waycard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.waycard span{font:italic 500 clamp(17px,1.3vmin + 11px,24px)/1.2 "Cormorant",Georgia,serif;color:#24412d}
+.waylink{color:#3d6b4c!important}
+@media (max-aspect-ratio:1/1){#waycol{left:14%;right:14%;top:9%;bottom:9%}#waycol h2{font-size:clamp(19px,5.4vw,26px)}.waycard{min-width:0;max-width:none;flex-basis:100%;flex-direction:row;padding:8px}.waycard img{width:42%}}
+@media (prefers-reduced-motion:reduce){.waycard{transition:none}}
 #info{position:fixed;inset:0;padding:0;overflow:auto;background:#fbf8f0;display:block;cursor:pointer}
 #info[hidden]{display:none}
 #infocol{position:relative;max-width:640px;margin:0 auto;padding:5svh 22px 8svh;display:grid;justify-items:center;gap:18px;cursor:auto}
@@ -1110,6 +1123,18 @@ body.on-info #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="wayfind" hidden>
+  <div id="waycol">
+    <h2>Where would you like to go?</h2>
+    <div class="waycards">
+      <button class="waycard" type="button" data-go="cottage"><img src="cottage.jpg" alt="" width="728" height="546"><span>The cottage</span></button>
+      <button class="waycard" type="button" data-go="treehouse"><img src="treehouse.jpg" alt="" width="1627" height="2560"><span>The tree house</span></button>
+      <button class="waycard" type="button" data-go="meadow"><img src="meadow.jpg" alt="" width="640" height="480"><span>The garden</span></button>
+    </div>
+    <button class="photolink waylink" type="button" id="wayguide">or read the welcome guide</button>
+  </div>
+</main>
+
 <main class="stage" id="info" hidden>
   <div id="infocol">
     <img src="logo_l_big.jpg" alt="An illuminated letter L in gold, wreathed in pink and blue flowers on a green panel" width="560" height="560">
@@ -1645,7 +1670,7 @@ body.on-info #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1696,6 +1721,8 @@ body.on-info #logo{display:none}
     document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('welcome').hidden = v !== '';
     document.getElementById('info').hidden = v !== '#info';
+    document.getElementById('wayfind').hidden = v !== '#wayfind';
+    document.body.classList.toggle('on-way', v === '#wayfind');
     document.body.classList.toggle('on-info', v === '#info');
     document.body.classList.toggle('on-page', v === '#page');
     document.getElementById('intro').hidden = v !== '#intro';
@@ -3009,7 +3036,14 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const BAKED_INFO = "For Lulu\n\nAlmost everything here can be pressed. Wander, press whatever catches your eye, and see where it leads. To go back, press the space around a picture, or something near its edge. The open sky above the cottage takes you back to the very first page, and this little L always brings you here.\n\nFinding my letters\nThere is a letter waiting for you, to find it you have to go into the house and find a handsome writing desk. Look around and you should find it.\n\nWriting to me\nWhen you'd like to write back, write your letter on paper, then take a photograph of each page. On the writing desk there is a little blue inkwell. Press it, and a folder will open where you can add your photographs. I'll find them there. They will upload to the site every evening.\n\nLeaving things in the world\nHere and there you'll see tiny glowing lights: in the secret dining room, in the garden behind the cottage, and among the stars. Press one to leave me a note, a picture or drawing, or a link to something you love. I'll leave things for you there too.\nThese little lights only work when you visit the world through Claude.\n\nWith love";
   let infoFrom = '';
   window.addEventListener('hashchange', e => { if (location.hash === '#info') { const h = new URL(e.oldURL).hash; if (h !== '#info') infoFrom = h; } });
-  document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#info') { infoFrom = location.hash; location.hash = 'info'; } });
+  // The little L opens a page of three ways home: the cottage, the tree house and the garden (the welcome guide is one press further)
+  let wayFrom = '';
+  window.addEventListener('hashchange', e => { if (location.hash === '#wayfind') { const h = new URL(e.oldURL).hash; if (h !== '#wayfind' && h !== '#info') wayFrom = h; } });
+  document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#wayfind' && location.hash !== '#info') { wayFrom = location.hash; location.hash = 'wayfind'; } });
+  const waySec = document.getElementById('wayfind');
+  waySec.querySelectorAll('.waycard').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); location.hash = b.dataset.go; }));
+  document.getElementById('wayguide').addEventListener('click', e => { e.stopPropagation(); infoFrom = '#wayfind'; location.hash = 'info'; });
+  waySec.addEventListener('click', e => { if (!e.target.closest('.waycard, #wayguide, #waycol h2')) location.hash = wayFrom.replace(/^#/, ''); });
   // On the cottage the little L sits inside the picture, down in the grass at the bottom right
   const logo = document.getElementById('logo'), cott = document.querySelector('.stage');
   const placeLogo = () => {
