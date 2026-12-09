@@ -166,6 +166,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #rocket .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #rocket .pic img{object-fit:contain!important}
 @media (max-aspect-ratio:2/3){#rocket .frame{width:95vw!important;height:auto!important}}
+#remnant{background:#05070d!important;overflow:hidden;cursor:pointer}
+#remnant > *:not(.dreambg){position:relative;z-index:1}
+#remnant .frame{height:min(78svh,90vw)!important;width:auto!important;aspect-ratio:1/1;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#remnant .frame::before,#remnant .frame::after{display:none!important}
+#remnant .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#remnant .pic img{object-fit:contain!important}
 #candle{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #candle > *:not(.dreambg){position:relative;z-index:1}
 #candle .frame{height:95svh!important;width:auto!important;aspect-ratio:503/609;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -964,6 +970,13 @@ body.on-way #logo{display:none}
     </div>
   </div>
 </main>
+<main class="stage" id="remnant" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="remnant.jpg" draggable="false" alt="A glowing cloud left by an exploded star, a ragged shell of gold and orange around a heart of green and deep blue, floating in a black sky thick with tiny stars" width="946" height="946">
+    </div>
+  </div>
+</main>
 
 <main class="stage" id="donegal" hidden>
   <div class="frame">
@@ -1071,7 +1084,7 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
-<main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page. Press the stars in the top quarter to play a tune"></div><div class="starplaces" id="starplaces"></div></main>
+<main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page. Press the stars in the top quarter to play a tune, or the bottom right quarter to see a glowing cloud left by an exploded star"></div><div class="starplaces" id="starplaces"></div></main>
 
 <main class="stage" id="clouds" hidden>
   <img id="cloudsimg" src="clouds.jpg" draggable="false" alt="An etching of billowing clouds drawn in fine brown lines across a stormy sky, signed and numbered 21/80 in pencil below" width="499" height="650">
@@ -1610,6 +1623,7 @@ body.on-way #logo{display:none}
   const galaxy = document.getElementById('galaxy');
   galaxy.addEventListener('click', e => { location.hash = e.target.closest('#nebula') ? 'view' : e.target.closest('#brightstar') ? 'rocket' : e.target.closest('.pic') ? 'stars' : 'view'; });
   document.getElementById('rocket').addEventListener('click', () => { location.hash = 'galaxy'; });
+  document.getElementById('remnant').addEventListener('click', () => { location.hash = 'stars'; });
   document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
   document.getElementById('evening').addEventListener('click', e => { if (!e.target.closest('#eveningplay')) location.hash = 'hall'; });
   document.getElementById('hallbird2').addEventListener('click', e => { e.stopPropagation(); location.hash = 'astral'; });
@@ -1638,6 +1652,8 @@ body.on-way #logo{display:none}
       const a = document.createElement('a'); a.href = 'https://www.youtube.com/watch?v=LS5DikNAk9M'; a.target = 'lulumusic'; a.rel = 'noopener';
       document.body.append(a); a.click(); a.remove(); return;
     }
+    // Bottom right quarter of the stars: the glowing cloud of an exploded star
+    if (e.target === sky && e.clientX > r.left + r.width / 2 && e.clientY > r.top + r.height / 2) { location.hash = 'remnant'; return; }
     location.hash = 'galaxy';
   });
   // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
@@ -1678,7 +1694,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1709,6 +1725,7 @@ body.on-way #logo{display:none}
     document.getElementById('beechwood').hidden = v !== '#beechwood';
     document.getElementById('donegal').hidden = v !== '#donegal';
     document.getElementById('rocket').hidden = v !== '#rocket';
+    document.getElementById('remnant').hidden = v !== '#remnant';
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
@@ -3127,7 +3144,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
