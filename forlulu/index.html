@@ -700,7 +700,7 @@ body.on-info #logo{display:none}
       <img src="bluebells.jpg" alt="A beech wood in spring, a narrow earth path winding between tall trunks through a carpet of bluebells under bright green leaves" width="1224" height="776">
       <button class="door" id="bbtrees" type="button" aria-label="Back to the cottage" style="left:0;top:0;width:55%;height:62%;border-radius:0"></button>
       <button class="door" id="bbright" type="button" aria-label="Deeper into the wood" style="left:55%;top:0;width:45%;height:62%;border-radius:0"></button>
-      <button class="door" id="bbflowers" type="button" aria-label="The bluebells" style="left:0;top:62%;width:100%;height:38%;border-radius:0"></button>
+      <button class="door" id="bbflowers" type="button" aria-label="The bluebells: into the wood" style="left:0;top:62%;width:100%;height:38%;border-radius:0"></button>
     </div>
   </div>
 </main>
@@ -830,7 +830,7 @@ body.on-info #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="woodpath.jpg" draggable="false" alt="A spring wood at sunset, an earth path winding between tall trunks over fallen leaves, with low sun shining through fresh green leaves" width="2400" height="1084">
-      <svg class="wpsvg" viewBox="0 0 2400 1084" preserveAspectRatio="xMidYMid slice"><rect id="wpleft" x="0" y="0" width="900" height="1084" role="button" tabindex="0" aria-label="Into the beech wood on the left"/><polygon id="wppath" points="790,690 885,690 990,840 1130,1084 550,1084 690,840" role="button" tabindex="0" aria-label="Follow the path to the tree house"/></svg>
+      <svg class="wpsvg" viewBox="0 0 2400 1084" preserveAspectRatio="xMidYMid slice"><rect id="wpleft" x="0" y="0" width="900" height="1084" role="button" tabindex="0" aria-label="Into the beech wood on the left"/><polygon id="wppath" points="900,520 2400,520 2400,1084 550,1084 690,840 790,690 900,690" role="button" tabindex="0" aria-label="Follow the path to the tree house"/></svg>
     </div>
   </div>
 </main>
@@ -1497,7 +1497,7 @@ body.on-info #logo{display:none}
   winObs.observe(pic);
   // The forest in the view leads into the bluebell wood
   document.getElementById('bbtrees').addEventListener('click', () => { location.hash = 'cottage'; });
-  document.getElementById('bbflowers').addEventListener('click', () => { location.hash = 'iris'; });
+  document.getElementById('bbflowers').addEventListener('click', () => { location.hash = 'woodpath'; });
   document.getElementById('bbright').addEventListener('click', () => { location.hash = 'woodpath'; });
   document.getElementById('woodpath').addEventListener('click', e => { location.hash = e.target.closest('#wppath') ? 'treehouse' : e.target.closest('#wpleft') ? 'beechwood' : 'bluebells'; });
   document.getElementById('wpleft').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'beechwood'; } });
