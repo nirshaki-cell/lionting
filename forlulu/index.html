@@ -564,6 +564,7 @@ body.on-way #logo{display:none}
 #couple .cbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(94svh,calc(94vw * 666 / 460));aspect-ratio:460/666}
 #couple .cbox img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
 #couple .cbox svg{position:absolute;inset:0;width:100%;height:100%}
+#couple{cursor:pointer}
 #couple polygon{fill:transparent;cursor:pointer;pointer-events:all}
 #couple polygon:focus-visible{outline:none;stroke:#f3dc9c;stroke-width:3}
 #etching{position:fixed;inset:0;padding:0;cursor:pointer;background:#d6d3cc}
@@ -1305,7 +1306,7 @@ body.on-way #logo{display:none}
   <div class="cbox">
     <img src="couple.jpg" draggable="false" alt="A black and white photograph of a man in a tweed jacket and tie and a young woman in a dark blouse and long skirt, standing together and smiling at each other" width="460" height="666">
     <svg viewBox="0 0 460 666" preserveAspectRatio="none">
-      <polygon class="tocottage" points="135,45 210,40 225,120 215,165 250,200 300,480 285,520 250,560 250,666 70,666 75,560 30,470 40,230 120,180 135,150" role="button" tabindex="0" aria-label="Paul: back to the cottage"/>
+      <a href="https://www.poetryfoundation.org/poems/57173/psalm-56d23a67be159" target="_blank" rel="noopener" aria-label="Paul Celan: opens his poem Psalm at the Poetry Foundation in a new tab"><polygon class="paul" points="135,45 210,40 225,120 215,165 250,200 300,480 285,520 250,560 250,666 70,666 75,560 30,470 40,230 120,180 135,150"/></a>
       <a href="https://harvardartmuseums.org/collections/person/22508" target="_blank" rel="noopener" aria-label="Gisèle: opens a page at the Harvard Art Museums in a new tab"><polygon class="tocottage gisele" points="330,120 400,115 425,170 440,240 460,270 460,666 265,666 280,560 300,420 300,300 345,240 330,200"/></a>
     </svg>
   </div>
@@ -1860,10 +1861,8 @@ body.on-way #logo{display:none}
   // The clouds are the way through: the picture leads on to the etching, the space around it back to the hills
   document.getElementById('cloudsimg').addEventListener('click', e => { e.stopPropagation(); location.hash = 'etching'; });
   document.getElementById('clouds').addEventListener('click', () => { location.hash = 'view'; });
-  document.querySelectorAll('#couple .tocottage:not(.gisele)').forEach(pl => {
-    pl.addEventListener('click', () => { location.hash = 'cottage'; });
-    pl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
-  });
+  // Paul and Gisèle: each opens a page of their own in a new tab; the space around the photograph goes back to the cottage
+  document.getElementById('couple').addEventListener('click', e => { if (!e.target.closest('.cbox') && !e.target.closest('.place')) location.hash = 'cottage'; });
   document.getElementById('etching').addEventListener('click', () => { location.hash = 'couple'; });
   // The night sky sits between the hills and the stars: its picture leads on to the stars, the space around it back to the hills
   const galaxy = document.getElementById('galaxy');
