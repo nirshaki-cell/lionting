@@ -673,6 +673,12 @@ body.on-way #logo{display:none}
 .vncol.r{transform:scaleX(-1);position:relative}
 .hallbird{position:absolute;left:4%;top:14%;width:40%;height:34%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:45%}
 .hallbird:focus-visible{outline:3px solid #fff8}
+#lampshade{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#lampshade > *:not(.dreambg){position:relative;z-index:1}
+#lampshade .frame{height:min(90svh,calc(92vw*1132/1400))!important;width:auto!important;aspect-ratio:1400/1132;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#lampshade .frame::before,#lampshade .frame::after{display:none!important}
+#lampshade .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#lampshade .pic img{object-fit:contain!important}
 #bedroom{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #bedroom > *:not(.dreambg){position:relative;z-index:1}
 #bedroom .frame{width:95vw!important;height:95svh!important;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1433,11 +1439,20 @@ body.on-way #logo{display:none}
         <button class="hallbtn" id="painting" type="button" aria-label="The painting: a bird of paradise" style="border-radius:2px"></button>
         <button class="hallbtn" id="horn" type="button" aria-label="The brass horn: go to the record player"></button>
         <button class="hallbtn" id="sidedoor" type="button" aria-label="The door on the right"></button>
+        <button class="hallbtn" id="chandelier" type="button" aria-label="The light bulbs on the chandelier" style="border-radius:40%"></button>
       </div>
     </div>
     <div class="vncol r"><button class="hallbird" id="hallbird" type="button" aria-label="The bird at the top right: a record"></button><button class="hallbird" id="hallbird2" type="button" aria-label="The lower bird on the right: a record" style="left:54%;top:57%;width:40%;height:33%"></button></div>
   </div>
   <div class="vnfrieze bottom" aria-hidden="true"></div>
+</main>
+
+<main class="stage" id="lampshade" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="lampshade.jpg" draggable="false" alt="A drum lampshade printed with Art Nouveau panels of women in flowing gowns, each under a Gothic arch of flowers, lit warmly on a dark wooden stand" width="1400" height="1132">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="music" hidden>
@@ -1967,8 +1982,9 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
+    document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
     document.getElementById('finch').hidden = v !== '#finch';
@@ -2177,11 +2193,17 @@ body.on-way #logo{display:none}
   // The rug leads back out to the cottage
   const rug = document.getElementById('rug');
   rug.addEventListener('click', () => { location.hash = 'cottage'; });
+  // The chandelier's bulbs lead to the Art Nouveau lampshade; the lampshade leads back to the hall
+  const chand = document.getElementById('chandelier');
+  chand.addEventListener('click', () => { location.hash = 'lampshade'; });
+  document.getElementById('lampshade').addEventListener('click', () => { location.hash = 'hall'; });
   const placeRug = () => {
     const W = hpic.clientWidth, H = hpic.clientHeight, k = Math.max(W / 400, H / 533);
     const ox = (W - 400 * k) / 2, oy = (H - 533 * k) / 2;
     rug.style.left = (ox + 165 * k) + 'px'; rug.style.top = (oy + 410 * k) + 'px';
     rug.style.width = (168 * k) + 'px'; rug.style.height = (123 * k) + 'px';
+    chand.style.left = (ox + 170 * k) + 'px'; chand.style.top = (oy + 100 * k) + 'px';
+    chand.style.width = (84 * k) + 'px'; chand.style.height = (72 * k) + 'px';
   };
   const rugObs = new ResizeObserver(placeRug);
   // The stack of books opens the page of poems and pictures left for her
@@ -3446,7 +3468,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
