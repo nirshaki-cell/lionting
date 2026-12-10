@@ -687,6 +687,9 @@ body.on-way #logo{display:none}
 #kiss .frame::before,#kiss .frame::after{display:none!important}
 #kiss .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #kiss .pic img{object-fit:contain!important}
+#kiss .pic{position:relative}
+#kisseye{position:absolute;z-index:3;left:50.3%;top:35.8%;width:11.4%;height:5.8%;border-radius:50%;cursor:pointer}
+#kisseye:focus-visible{outline:3px solid #fff8}
 #bddoors:focus{outline:none}#bddoors:focus-visible{stroke:#fff8;stroke-width:3}
 #moonlady{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #moonlady > *:not(.dreambg){position:relative;z-index:1}
@@ -928,6 +931,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="kiss.jpg" draggable="false" alt="A woodcut of two faces in profile meeting in a kiss, eyes closed, framed by great swirling ribbons of red, copper and brown hair against green" width="1013" height="1270">
+      <a id="kisseye" href="https://allpoetry.com/poem/8520011-Corona-by-Paul-Celan" target="_blank" rel="noopener" aria-label="The eye of the face on the right: opens Corona, by Paul Celan, in a new tab"></a>
     </div>
   </div>
 </main>
@@ -2052,7 +2056,7 @@ body.on-way #logo{display:none}
   document.getElementById('bdbed').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'venus'; } });
   // Venus: the word Venus leads to The Kiss, everywhere else back to the bedroom; The Kiss leads back to Venus
   document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('#venusword') ? 'kiss' : 'bedroom'; });
-  document.getElementById('kiss').addEventListener('click', () => { location.hash = 'venus'; });
+  document.getElementById('kiss').addEventListener('click', e => { if (!e.target.closest('#kisseye')) location.hash = 'venus'; });
   document.getElementById('bddoors').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'moonlady'; } });
   document.getElementById('moonlady').addEventListener('click', () => { location.hash = 'bedroom'; });
   // keep the doors pressable wherever the bedroom picture is trimmed (it is cropped from 58% down)
