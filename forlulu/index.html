@@ -532,26 +532,26 @@ body.on-way #logo{display:none}
 #inforead.ownedit{cursor:text;outline:none;border-radius:6px;caret-color:#3d6b4c}
 #inforead.ownedit:focus{background:rgba(255,253,240,.55);box-shadow:0 0 0 2px #c9d6c8}
 #infost{margin:0;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
-#welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
+#welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#f5edd9;z-index:5}
 #welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
-#intro{position:fixed;inset:0;padding:0;cursor:pointer;background:#fefefe;z-index:5}
+#intro{position:fixed;inset:0;padding:0;cursor:pointer;background:#f5edd9;z-index:5}
 #intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #introbox{position:absolute;left:30%;right:30%;top:13%;bottom:13%;display:flex;flex-direction:column;cursor:auto}
-#introtext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#1f3326;overflow:auto}
-#introread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#1f3326}
+#introtext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#4a3019;overflow:auto}
+#introread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#4a3019}
 #introread .dear{margin:0 0 1em;cursor:pointer;display:inline-block}
 #introread .body{margin:0;white-space:pre-wrap;cursor:pointer}
-#introread .dear:hover,#introread .body:hover{color:#3d6b4c}
-#introread .dear:focus-visible,#introread .body:focus-visible{outline:2px solid #a9cbb0;outline-offset:4px}
+#introread .dear:hover,#introread .body:hover{color:#a0521f}
+#introread .dear:focus-visible,#introread .body:focus-visible{outline:2px solid #e5ae51;outline-offset:4px}
 #introtext::placeholder{color:#7f9a86;font-style:italic}
 #introtext[readonly]{cursor:pointer}
-#introedit{position:absolute;right:28%;bottom:12%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #6f8f78;background:#eef4ee;color:#1f3326;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
+#introedit{position:absolute;right:28%;bottom:12%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #be9867;background:#f8f1e1;color:#4a3019;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
 #introedit:hover{opacity:1}
 #introedit[hidden]{display:none}
-#introedit:focus-visible{outline:2px solid #1f3326;outline-offset:2px}
-#introst{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
-#welcome h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(34px,min(15vmin,12vw),200px)/1 "Smythe",Georgia,serif;letter-spacing:.05em;color:#a9cbb0;-webkit-text-stroke:.045em #1a2a1e;paint-order:stroke fill;cursor:pointer}
-#welcome h1:focus-visible{outline:2px solid #1a2a1e;outline-offset:.15em}
+#introedit:focus-visible{outline:2px solid #4a3019;outline-offset:2px}
+#introst{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#8a6a45;min-height:1.2em}
+#welcome h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(34px,min(15vmin,12vw),200px)/1 "Smythe",Georgia,serif;letter-spacing:.05em;color:#e5ae51;-webkit-text-stroke:.045em #5a3b1c;paint-order:stroke fill;cursor:pointer}
+#welcome h1:focus-visible{outline:2px solid #5a3b1c;outline-offset:.15em}
 #beetles{position:fixed;inset:0;padding:0;cursor:pointer;background:#6e9c5a url(beetles.jpg) center / 600px auto repeat}
 .mgrass{position:absolute;left:10px;right:10px;bottom:10px;height:calc((100% - 20px) * .47);padding:0;border:0;background:transparent;cursor:pointer;z-index:1}
 .mousebtn{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:40%}
@@ -1429,12 +1429,12 @@ body.on-way #logo{display:none}
 </main>
 
 <main class="stage" id="welcome" hidden>
-  <img src="welcome.jpg" draggable="false" alt="An Art Nouveau frame of cream irises and sage-green stems" width="1461" height="807">
+  <img src="nouveauframe.jpg" draggable="false" alt="An Art Nouveau frame of looping bronze stems, pale gold leaves and small orange buds on cream" width="1920" height="1080">
   <h1 id="forlulu" role="link" tabindex="0">For Lulu</h1>
 </main>
 
 <main class="stage" id="intro" hidden>
-  <img src="welcome.jpg" draggable="false" alt="" width="1461" height="807">
+  <img src="nouveauframe.jpg" draggable="false" alt="" width="1920" height="1080">
   <div id="introbox">
     <textarea id="introtext" readonly aria-label="Introduction" hidden></textarea>
     <div id="introread"><p class="dear" role="link" tabindex="0" aria-label="Back to the front page"></p><p class="body" role="link" tabindex="0" aria-label="On to the cottage"></p></div>
