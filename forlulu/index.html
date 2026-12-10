@@ -253,6 +253,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #mucha .frame::before,#mucha .frame::after{display:none!important}
 #mucha .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #mucha .pic img{object-fit:contain!important}
+#mucha .pic{cursor:pointer}
+#balcony{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#balcony > *:not(.dreambg){position:relative;z-index:1}
+#balcony .frame{height:min(70svh,calc(90vw*433/235),560px)!important;width:auto!important;aspect-ratio:235/433;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#balcony .frame::before,#balcony .frame::after{display:none!important}
+#balcony .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#balcony .pic img{object-fit:contain!important}
 #kraken{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #kraken > *:not(.dreambg){position:relative;z-index:1}
 #kraken .frame{height:95svh!important;width:auto!important;aspect-ratio:960/1548;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -998,6 +1005,14 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="castle.jpg" draggable="false" alt="A stone castle on a small rocky island in a still loch, lit gold by low sun, an arched stone bridge to the left and purple mountains behind, its reflection glowing in the water" width="839" height="472">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="balcony" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="balcony.jpg" draggable="false" alt="A painting of two lovers embracing on a stone balcony: a young woman in a long white gown and a young man in a red cloak and green hose, a twisted column and climbing leaves beside them and a sunlit city beyond" width="235" height="433">
     </div>
   </div>
 </main>
@@ -1835,7 +1850,9 @@ body.on-way #logo{display:none}
   document.getElementById('ladyaround').addEventListener('click', () => { location.hash = 'cottage'; });
   // The flowers in the rose window behind her lead to Mucha's two women; that page leads back to her
   document.getElementById('ladywin').addEventListener('click', () => { location.hash = 'mucha'; });
-  document.getElementById('mucha').addEventListener('click', () => { location.hash = 'lady'; });
+  // Mucha's two women: the picture leads on to the lovers on the balcony, the space around it back to Ivy
+  document.getElementById('mucha').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'balcony' : 'lady'; });
+  document.getElementById('balcony').addEventListener('click', () => { location.hash = 'mucha'; });
   const win2Obs = new ResizeObserver(placeWin2);
   win2Obs.observe(pic);
   winObs.observe(pic);
@@ -2018,7 +2035,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2031,6 +2048,7 @@ body.on-way #logo{display:none}
     document.getElementById('robin').hidden = v !== '#robin';
     document.getElementById('lady').hidden = v !== '#lady';
     document.getElementById('mucha').hidden = v !== '#mucha';
+    document.getElementById('balcony').hidden = v !== '#balcony';
     document.getElementById('venus').hidden = v !== '#venus';
     document.getElementById('kiss').hidden = v !== '#kiss';
     document.getElementById('castle').hidden = v !== '#castle';
@@ -3507,7 +3525,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
