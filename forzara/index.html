@@ -1785,12 +1785,12 @@ body.on-way #logo{display:none}
   document.getElementById('rvwater').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'castle'; } });
   document.getElementById('castle').addEventListener('click', () => { location.hash = 'river'; });
   document.getElementById('mleft').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'fieldtrees'; } });
-  // The sunset field: its picture leads on to the misty valley, the space around it back to the garden
-  document.getElementById('fieldtrees').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'mistvalley' : 'meadow'; });
-  // The misty valley: its picture leads on to the old woman with the staff, the space around it back to the sunset field
-  document.getElementById('mistvalley').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'crone' : 'fieldtrees'; });
-  // The old woman: her picture leads on to the flying witches, the space around it back to the misty valley
-  document.getElementById('crone').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'witches' : 'mistvalley'; });
+  // The field trail: on each page, pressing the bottom half goes forward and the top half goes back
+  const trail = (id, back, fwd) => document.getElementById(id).addEventListener('click', e => { location.hash = e.clientY < innerHeight / 2 ? back : fwd; });
+  trail('fieldtrees', 'meadow', 'mistvalley');
+  trail('mistvalley', 'fieldtrees', 'crone');
+  trail('crone', 'mistvalley', 'witches');
+  // The witches are the end of the trail: anywhere goes back
   document.getElementById('witches').addEventListener('click', () => { location.hash = 'crone'; });
   document.getElementById('finch').addEventListener('click', e => { location.hash = e.target.closest('#finchbird') ? 'swallows' : 'cottage'; });
   document.getElementById('finchbird').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'swallows'; } });
