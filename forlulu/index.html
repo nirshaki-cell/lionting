@@ -197,6 +197,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #desert .frame::before,#desert .frame::after{display:none!important}
 #desert .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #desert .pic img{object-fit:contain!important}
+#desert .pic{position:relative}
+#desert .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
+#desert .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 .tilabel{position:absolute;transform:translate(-50%,-50%);font:400 clamp(11px,1.25vw,17px)/1 "Smythe",Georgia,serif;color:#4a2c18;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #f3d9b0,0 0 6px #f3d9b0aa;z-index:2}
 #tibox:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
 #recorder{position:fixed;inset:0;overflow:auto;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#f6ead4 0%,#e3c9a0 60%,#c9a476 100%)!important;display:grid;place-items:center}
@@ -1310,6 +1313,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="desert.jpg" draggable="false" alt="Deep orange sand dunes rolling under a pale blue sky, two tall weathered rock pillars and a great dark outcrop of stone, with two small green acacia trees casting shadows on the sand" width="1024" height="683">
+      <a class="piclink" href="https://www.youtube.com/watch?v=wJ_EfvGcGsM" target="lulumusic" rel="noopener" aria-label="The desert: plays a video on YouTube (opens in the music tab)"></a>
     </div>
   </div>
 </main>
@@ -1893,7 +1897,8 @@ body.on-way #logo{display:none}
   document.getElementById('tipillow').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'sleeper'; } });
   // The sleeping woman: her photograph leads on to the desert, the space around it back into the tree house; the desert leads back to her
   document.getElementById('sleeper').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'desert' : 'treeinside'; });
-  document.getElementById('desert').addEventListener('click', () => { location.hash = 'sleeper'; });
+  // The desert plays its video in the music tab (replacing any tune already playing); the space around it goes back to the sleeping woman
+  document.getElementById('desert').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'sleeper'; });
   // "for Lulu" written small on the wooden box, kept on the box at any size
   const tilabel = document.getElementById('tilabel'), tipic = tilabel.parentElement;
   const placeTiLabel = () => {
