@@ -235,6 +235,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #rocket .frame::before,#rocket .frame::after{display:none!important}
 #rocket .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #rocket .pic img{object-fit:contain!important}
+#rocket .pic{position:relative}
+#rocket .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
+#rocket .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 @media (max-aspect-ratio:2/3){#rocket .frame{width:95vw!important;height:auto!important}}
 #remnant{background:#05070d!important;overflow:hidden;cursor:pointer}
 #remnant > *:not(.dreambg){position:relative;z-index:1}
@@ -1237,6 +1240,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="rocket.jpg" draggable="false" alt="A painting in an old science-fiction style: a silver and orange rocket lifting off from a red desert, with a great ringed planet and a small moon in a green starry sky" width="708" height="1062">
+      <a class="piclink" href="https://www.youtube.com/watch?v=mvL7WfIrHmY&amp;list=RDmvL7WfIrHmY&amp;start_radio=1" target="lulumusic" rel="noopener" aria-label="The rocket: plays a song on YouTube (opens in the music tab)"></a>
     </div>
   </div>
 </main>
@@ -1992,7 +1996,8 @@ body.on-way #logo{display:none}
   // The night sky sits between the hills and the stars: its picture leads on to the stars, the space around it back to the hills
   const galaxy = document.getElementById('galaxy');
   galaxy.addEventListener('click', e => { location.hash = e.target.closest('#nebula') ? 'view' : e.target.closest('#brightstar') ? 'rocket' : e.target.closest('.pic') ? 'remnant' : 'view'; });
-  document.getElementById('rocket').addEventListener('click', () => { location.hash = 'galaxy'; });
+  // The rocket plays its song in the music tab; the space around it goes back to the galaxy
+  document.getElementById('rocket').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'galaxy'; });
   // The exploded star: its picture leads on to the fiery star, the dark space around it back to the stars
   document.getElementById('remnant').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'firestar' : 'galaxy'; });
   // The fiery star: its picture leads on to the glowing bubble, the space around it back to the exploded star
