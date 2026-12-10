@@ -85,6 +85,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #towerroom .frame::before,#towerroom .frame::after{display:none!important}
 #towerroom .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #towerroom .pic img{object-fit:contain!important}
+#archgarden{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#archgarden > *:not(.dreambg){position:relative;z-index:1}
+#archgarden .frame{height:min(92svh,calc(94vw*1280/1600))!important;width:auto!important;aspect-ratio:1600/1280;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#archgarden .frame::before,#archgarden .frame::after{display:none!important}
+#archgarden .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#archgarden .pic img{object-fit:contain!important}
 #river .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #mleft:focus-visible{stroke:#fff8;stroke-width:3}
 #fieldtrees{background:#e9efe6!important;overflow:hidden;cursor:pointer}
@@ -717,6 +723,7 @@ body.on-way #logo{display:none}
           <button class="door" id="window" type="button" aria-label="Look through the window"></button>
           <button class="door" id="window2" type="button" aria-label="Look through the small window"></button>
           <button class="door" id="tower" type="button" aria-label="The tower: go up into the tower room"></button>
+          <button class="door" id="benchgrass" type="button" aria-label="The grass behind the bench"></button>
         </div>
       </div>
       <svg class="plinth" viewBox="0 0 560 40" aria-hidden="true">
@@ -880,6 +887,14 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="kiss.jpg" draggable="false" alt="A woodcut of two faces in profile meeting in a kiss, eyes closed, framed by great swirling ribbons of red, copper and brown hair against green" width="1013" height="1270">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="archgarden" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="archgarden.jpg" draggable="false" alt="A curving green lawn leading through deep borders of ferns, hostas, hydrangeas and purple flowers to an old stone Gothic arch half hidden by climbing plants, under tall trees" width="1600" height="1280">
     </div>
   </div>
 </main>
@@ -1588,6 +1603,9 @@ body.on-way #logo{display:none}
   // The tower leads up into the tower room; the room leads back out to the house
   document.getElementById('tower').addEventListener('click', () => { location.hash = 'towerroom'; });
   document.getElementById('towerroom').addEventListener('click', () => { location.hash = 'cottage'; });
+  // The grass behind the bench leads to the garden with the stone arch; that page leads back to the house
+  document.getElementById('benchgrass').addEventListener('click', () => { location.hash = 'archgarden'; });
+  document.getElementById('archgarden').addEventListener('click', () => { location.hash = 'cottage'; });
   // Every patch of grass (cottage lawn, the meadow below the hills, the garden) leads to the beetles;
   // pressing the beetles goes back to wherever she came from
   let beetlesFrom = '#cottage';
@@ -1629,6 +1647,7 @@ body.on-way #logo{display:none}
     put(document.getElementById('righttrees'), 572, 205, 667, 470);
     put(document.getElementById('cottsky'), 470, 0, 667, 200);
     put(document.getElementById('tower'), 272, 15, 445, 245);
+    put(document.getElementById('benchgrass'), 0, 525, 125, 598);
     const lawns = document.querySelectorAll('.lawn');
     put(lawns[0], 0, 580, 245, 667); put(lawns[1], 0, 560, 30, 580); put(lawns[2], 560, 560, 667, 667);
   };
@@ -1838,7 +1857,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#towerroom', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#towerroom', '#archgarden', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1852,6 +1871,7 @@ body.on-way #logo{display:none}
     document.getElementById('kiss').hidden = v !== '#kiss';
     document.getElementById('castle').hidden = v !== '#castle';
     document.getElementById('towerroom').hidden = v !== '#towerroom';
+    document.getElementById('archgarden').hidden = v !== '#archgarden';
     document.getElementById('herroom').hidden = v !== '#herroom';
     document.getElementById('reading').hidden = v !== '#reading';
     document.getElementById('bluebells').hidden = v !== '#bluebells';
@@ -3301,7 +3321,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#towerroom', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#towerroom', '#archgarden', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
