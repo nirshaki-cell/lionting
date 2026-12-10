@@ -224,6 +224,7 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #bubble .frame::before,#bubble .frame::after{display:none!important}
 #bubble .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bubble .pic img{object-fit:contain!important}
+#bubble .pic{cursor:pointer}
 #mucha{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #mucha > *:not(.dreambg){position:relative;z-index:1}
 #mucha .frame{height:min(80svh,calc(90vw*640/500))!important;width:auto!important;aspect-ratio:500/640;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1286,7 +1287,7 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
-<main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page. Press the stars in the top quarter to play a tune, or the bottom right quarter to see a glowing cloud left by an exploded star"></div><div class="starplaces" id="starplaces"></div></main>
+<main class="stage" id="stars" hidden><div class="sky" id="starsky" role="img" aria-label="Gold stars and sparkles of many shapes scattered across a night-dark sky, covering the whole page. Press the stars in the top quarter to play a tune"></div><div class="starplaces" id="starplaces"></div></main>
 
 <main class="stage" id="clouds" hidden>
   <img id="cloudsimg" src="clouds.jpg" draggable="false" alt="An etching of billowing clouds drawn in fine brown lines across a stormy sky, signed and numbered 21/80 in pencil below" width="499" height="650">
@@ -1844,13 +1845,14 @@ body.on-way #logo{display:none}
   document.getElementById('etching').addEventListener('click', () => { location.hash = 'couple'; });
   // The night sky sits between the hills and the stars: its picture leads on to the stars, the space around it back to the hills
   const galaxy = document.getElementById('galaxy');
-  galaxy.addEventListener('click', e => { location.hash = e.target.closest('#nebula') ? 'view' : e.target.closest('#brightstar') ? 'rocket' : e.target.closest('.pic') ? 'stars' : 'view'; });
+  galaxy.addEventListener('click', e => { location.hash = e.target.closest('#nebula') ? 'view' : e.target.closest('#brightstar') ? 'rocket' : e.target.closest('.pic') ? 'remnant' : 'view'; });
   document.getElementById('rocket').addEventListener('click', () => { location.hash = 'galaxy'; });
   // The exploded star: its picture leads on to the fiery star, the dark space around it back to the stars
-  document.getElementById('remnant').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'firestar' : 'stars'; });
+  document.getElementById('remnant').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'firestar' : 'galaxy'; });
   // The fiery star: its picture leads on to the glowing bubble, the space around it back to the exploded star
   document.getElementById('firestar').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'bubble' : 'remnant'; });
-  document.getElementById('bubble').addEventListener('click', () => { location.hash = 'firestar'; });
+  // The glowing bubble: its picture leads on to the Art Nouveau stars at the end of the trail, the space around it back to the fiery star
+  document.getElementById('bubble').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'stars' : 'firestar'; });
   document.getElementById('kraken').addEventListener('click', () => { location.hash = 'harbour'; });
   document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
   document.getElementById('evening').addEventListener('click', e => { if (!e.target.closest('#eveningplay')) location.hash = 'hall'; });
@@ -1880,9 +1882,8 @@ body.on-way #logo{display:none}
       const a = document.createElement('a'); a.href = 'https://www.youtube.com/watch?v=LS5DikNAk9M'; a.target = 'lulumusic'; a.rel = 'noopener';
       document.body.append(a); a.click(); a.remove(); return;
     }
-    // Bottom right quarter of the stars: the glowing cloud of an exploded star
-    if (e.target === sky && e.clientX > r.left + r.width / 2 && e.clientY > r.top + r.height / 2) { location.hash = 'remnant'; return; }
-    location.hash = 'galaxy';
+    // The stars are the end of the space trail: anywhere else goes back to the glowing bubble
+    location.hash = 'bubble';
   });
   // A gentle, looping sparkle: some stars glow softly at their centres, each in its own time
   const starsky = document.getElementById('starsky');
