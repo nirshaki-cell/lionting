@@ -116,6 +116,14 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #witchst:empty{display:none}
 #bptrain{position:absolute!important;z-index:3;display:block;border-radius:30px;cursor:pointer}
 #bptrain:focus-visible{outline:3px solid #fff8}
+#bpeyes{position:absolute!important;z-index:3;display:block;border:0;padding:0;background:transparent;border-radius:40%;cursor:pointer}
+#bpeyes:focus-visible{outline:3px solid #fff8}
+#emily{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#emily > *:not(.dreambg){position:relative;z-index:1}
+#emily .frame{height:min(80svh,calc(92vw*675/1200))!important;width:auto!important;aspect-ratio:1200/675;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#emily .frame::before,#emily .frame::after{display:none!important}
+#emily .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#emily .pic img{object-fit:contain!important}
 #robin .fullpic,#irish .fullpic,#bagpuss img,#finch .fullpic{padding:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #robin .fullhit{inset:clamp(24px,5vmin,48px)!important;width:calc(100% - 2 * clamp(24px,5vmin,48px))!important;height:calc(100% - 2 * clamp(24px,5vmin,48px))!important}
 #music .ttwrap{padding:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
@@ -1316,6 +1324,15 @@ body.on-way #logo{display:none}
 <main class="stage" id="bagpuss" hidden>
   <img src="bagpuss.jpg" draggable="false" alt="A large saggy cloth cat with pink and cream stripes lying on a dark cushion beside a toy train, in an old faded photograph" width="1200" height="800">
   <a id="bptrain" href="https://www.youtube.com/watch?v=XCS6nnQWFSI&amp;list=PLLhOnau-tupR9j5yizKawnOF7fLkDKL4e" target="lulumusic" aria-label="The toy train: watch an episode on YouTube (opens in the music tab)"></a>
+  <button id="bpeyes" type="button" aria-label="Bagpuss's eyes"></button>
+</main>
+
+<main class="stage" id="emily" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="emily.jpg" draggable="false" alt="An old sepia photograph of a smiling girl with long dark hair, in a patterned smock, carrying a large wicker basket past a white-framed window" width="1200" height="675">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="welcome" hidden>
@@ -1778,7 +1795,9 @@ body.on-way #logo{display:none}
   document.getElementById('mouse').addEventListener('click', () => { location.hash = 'cottage'; });
   // The lock or the key on the mouse's door leads through to the cat; pressing the cat goes back to the mouse
   document.querySelectorAll('.mousebtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); location.hash = 'bagpuss'; }));
-  document.getElementById('bagpuss').addEventListener('click', e => { if (!e.target.closest('#bptrain')) location.hash = 'mouse'; });
+  // Bagpuss: his eyes lead to the photograph of the girl with the basket; the train plays an episode; anywhere else back to the mouse
+  document.getElementById('bagpuss').addEventListener('click', e => { if (e.target.closest('#bpeyes')) location.hash = 'emily'; else if (!e.target.closest('#bptrain')) location.hash = 'mouse'; });
+  document.getElementById('emily').addEventListener('click', () => { location.hash = 'bagpuss'; });
   // The toy train opens the episode in the shared music tab, which replaces any tune playing there
   const bptrain = document.getElementById('bptrain'), bpimg = bptrain.previousElementSibling;
   const placeTrain = () => {
@@ -1788,6 +1807,9 @@ body.on-way #logo{display:none}
     const ox = r.left - sr.left + pl + (W - 1200 * k) / 2, oy = r.top - sr.top + pt + (H - 800 * k) / 2;
     bptrain.style.left = (ox + 730 * k) + 'px'; bptrain.style.top = (oy + 535 * k) + 'px';
     bptrain.style.width = (370 * k) + 'px'; bptrain.style.height = (170 * k) + 'px';
+    const eyes = document.getElementById('bpeyes');
+    eyes.style.left = (ox + 352 * k) + 'px'; eyes.style.top = (oy + 270 * k) + 'px';
+    eyes.style.width = (145 * k) + 'px'; eyes.style.height = (78 * k) + 'px';
   };
   new ResizeObserver(placeTrain).observe(bpimg);
   window.addEventListener('hashchange', () => { if (location.hash === '#bagpuss') requestAnimationFrame(placeTrain); });
@@ -1923,7 +1945,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1984,6 +2006,7 @@ body.on-way #logo{display:none}
     document.getElementById('candle').hidden = v !== '#candle';
     document.getElementById('recorder').hidden = v !== '#recorder';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
+    document.getElementById('emily').hidden = v !== '#emily';
     document.getElementById('beetles').hidden = v !== '#beetles';
     document.getElementById('welcome').hidden = v !== '';
     document.getElementById('info').hidden = v !== '#info';
@@ -3392,7 +3415,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
