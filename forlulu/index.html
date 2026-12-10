@@ -408,6 +408,14 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #swallows .frame::before,#swallows .frame::after{display:none!important}
 #swallows .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #swallows .pic img{object-fit:contain!important}
+#swallows .swsvg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#swallows .swbird{fill:transparent;pointer-events:all;cursor:pointer}#swallows .swbird:focus{outline:none}#swallows .swbird:focus-visible{stroke:#fff8;stroke-width:4}
+#blossomhill{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#blossomhill > *:not(.dreambg){position:relative;z-index:1}
+#blossomhill .frame{height:min(72svh,calc(92vw*571/850))!important;width:auto!important;aspect-ratio:850/571;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#blossomhill .frame::before,#blossomhill .frame::after{display:none!important}
+#blossomhill .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#blossomhill .pic img{object-fit:contain!important}
 #finchhit{position:absolute!important;z-index:2;pointer-events:none;overflow:hidden}
 #finchbird{fill:transparent;pointer-events:all;cursor:pointer}
 #finchbird:focus{outline:none}#finchbird:focus-visible{stroke:#fff8;stroke-width:8}
@@ -1037,6 +1045,19 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="swallows.jpg" draggable="false" alt="A frieze of swallows flying through almond blossom: pale pink flowers and buds on dark branches against a soft blue-grey sky, above a wavy green and pink border" width="1588" height="1194">
+      <svg class="swsvg" viewBox="0 0 1588 1194" preserveAspectRatio="none">
+        <ellipse class="swbird" cx="195" cy="232" rx="150" ry="115" role="button" tabindex="0" aria-label="A swallow"/>
+        <ellipse class="swbird" cx="1340" cy="252" rx="150" ry="115" role="button" tabindex="0" aria-label="A swallow"/>
+        <ellipse class="swbird" cx="880" cy="782" rx="175" ry="135" role="button" tabindex="0" aria-label="A swallow"/>
+      </svg>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="blossomhill" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="blossomhill.jpg" draggable="false" alt="A Japanese woodblock print of cherry trees in blossom on a green hill above a bay at sunset, with people walking below, sailing boats on the water, pink clouds and a flight of birds" width="850" height="571">
     </div>
   </div>
 </main>
@@ -1784,7 +1805,10 @@ body.on-way #logo{display:none}
   // The witches are the end of the trail: the picture plays the witches recording (set up in its own script below); anywhere else goes back
   document.getElementById('finch').addEventListener('click', e => { location.hash = e.target.closest('#finchbird') ? 'swallows' : 'cottage'; });
   document.getElementById('finchbird').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'swallows'; } });
-  document.getElementById('swallows').addEventListener('click', () => { location.hash = 'finch'; });
+  // The swallows frieze: any of the three swallows leads to the Japanese print of cherry blossom; anywhere else back to the goldfinch
+  document.getElementById('swallows').addEventListener('click', e => { location.hash = e.target.closest('.swbird') ? 'blossomhill' : 'finch'; });
+  document.querySelectorAll('#swallows .swbird').forEach(b => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'blossomhill'; } }));
+  document.getElementById('blossomhill').addEventListener('click', () => { location.hash = 'swallows'; });
   // keep the goldfinch outline exactly over the photo, whatever its size
   const finchImg = document.querySelector('#finch .fullpic'), finchHit = document.getElementById('finchhit');
   const fitFinch = () => {
@@ -1898,7 +1922,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1952,6 +1976,7 @@ body.on-way #logo{display:none}
     document.getElementById('poohpage').hidden = v !== '#poohpage';
     document.getElementById('flying').hidden = v !== '#flying';
     document.getElementById('swallows').hidden = v !== '#swallows';
+    document.getElementById('blossomhill').hidden = v !== '#blossomhill';
     document.getElementById('bedroom').hidden = v !== '#bedroom';
     document.getElementById('moonlady').hidden = v !== '#moonlady';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
@@ -3366,7 +3391,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
