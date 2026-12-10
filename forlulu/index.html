@@ -446,7 +446,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #blossomhill .frame::before,#blossomhill .frame::after{display:none!important}
 #blossomhill .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #blossomhill .pic img{object-fit:contain!important}
-#blossomhill .pic{cursor:pointer}
+#blossomhill .pic{cursor:pointer;position:relative}
+#bhship{position:absolute;z-index:3;left:82.3%;top:43.6%;width:8.6%;height:17.6%;border:0;padding:0;background:transparent;border-radius:40%;cursor:pointer}
+#bhship:focus-visible{outline:3px solid #fff8}
 #sakuracanal{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #sakuracanal > *:not(.dreambg){position:relative;z-index:1}
 #sakuracanal .frame{height:min(88svh,calc(94vw*1067/1600))!important;width:auto!important;aspect-ratio:1600/1067;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1117,6 +1119,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="blossomhill.jpg" draggable="false" alt="A Japanese woodblock print of cherry trees in blossom on a green hill above a bay at sunset, with people walking below, sailing boats on the water, pink clouds and a flight of birds" width="850" height="571">
+      <button id="bhship" type="button" aria-label="The sailing ship: go to the harbour"></button>
     </div>
   </div>
 </main>
@@ -1921,7 +1924,7 @@ body.on-way #logo{display:none}
   document.getElementById('swallows').addEventListener('click', e => { location.hash = e.target.closest('.swbird') ? 'blossomhill' : 'finch'; });
   document.querySelectorAll('#swallows .swbird').forEach(b => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'blossomhill'; } }));
   // The Japanese print: its picture leads on to the canal under cherry blossom, the space around it back to the swallows
-  document.getElementById('blossomhill').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'sakuracanal' : 'swallows'; });
+  document.getElementById('blossomhill').addEventListener('click', e => { location.hash = e.target.closest('#bhship') ? 'harbour' : e.target.closest('.pic') ? 'sakuracanal' : 'swallows'; });
   // The canal photograph opens The Solitude of Night in a new tab; the space around it goes back to the print
   document.getElementById('sakuracanal').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'blossomhill'; });
   // keep the goldfinch outline exactly over the photo, whatever its size
