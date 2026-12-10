@@ -84,6 +84,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #fieldtrees .frame{height:min(78svh,calc(90vw * 459 / 612))!important;width:auto!important;aspect-ratio:612/459;background:transparent!important;padding:0!important;box-shadow:none!important}
 #fieldtrees .frame::before,#fieldtrees .frame::after{display:none!important}
 #fieldtrees .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#fieldtrees .pic{cursor:pointer}
+#mistvalley{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#mistvalley > *:not(.dreambg){position:relative;z-index:1}
+#mistvalley .frame{height:min(85svh,calc(94vw*713/1220))!important;width:auto!important;aspect-ratio:1220/713;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#mistvalley .frame::before,#mistvalley .frame::after{display:none!important}
+#mistvalley .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#mistvalley .pic img{object-fit:contain!important}
 #bptrain{position:absolute!important;z-index:3;display:block;border-radius:30px;cursor:pointer}
 #bptrain:focus-visible{outline:3px solid #fff8}
 #robin .fullpic,#irish .fullpic,#bagpuss img,#finch .fullpic{padding:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
@@ -871,6 +878,14 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="kiss.jpg" draggable="false" alt="A woodcut of two faces in profile meeting in a kiss, eyes closed, framed by great swirling ribbons of red, copper and brown hair against green" width="1013" height="1270">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="mistvalley" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="mistvalley.jpg" draggable="false" alt="A wooded valley at dawn, layer upon layer of trees fading into golden mist, a small church spire rising among them and a dark field in the foreground" width="1220" height="713">
     </div>
   </div>
 </main>
@@ -1700,7 +1715,9 @@ body.on-way #logo{display:none}
   document.getElementById('rvwater').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'castle'; } });
   document.getElementById('castle').addEventListener('click', () => { location.hash = 'river'; });
   document.getElementById('mleft').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'fieldtrees'; } });
-  document.getElementById('fieldtrees').addEventListener('click', () => { location.hash = 'meadow'; });
+  // The sunset field: its picture leads on to the misty valley, the space around it back to the garden
+  document.getElementById('fieldtrees').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'mistvalley' : 'meadow'; });
+  document.getElementById('mistvalley').addEventListener('click', () => { location.hash = 'fieldtrees'; });
   document.getElementById('finch').addEventListener('click', e => { location.hash = e.target.closest('#finchbird') ? 'swallows' : 'cottage'; });
   document.getElementById('finchbird').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'swallows'; } });
   document.getElementById('swallows').addEventListener('click', () => { location.hash = 'finch'; });
@@ -1817,7 +1834,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#mistvalley', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1830,6 +1847,7 @@ body.on-way #logo{display:none}
     document.getElementById('venus').hidden = v !== '#venus';
     document.getElementById('kiss').hidden = v !== '#kiss';
     document.getElementById('castle').hidden = v !== '#castle';
+    document.getElementById('mistvalley').hidden = v !== '#mistvalley';
     document.getElementById('herroom').hidden = v !== '#herroom';
     document.getElementById('reading').hidden = v !== '#reading';
     document.getElementById('bluebells').hidden = v !== '#bluebells';
@@ -3279,7 +3297,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#mistvalley', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
