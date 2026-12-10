@@ -423,6 +423,14 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #robinbranch:focus-visible path{stroke:#fff6}
 #hero{cursor:pointer}
 .frame.heroframe{width:min(95vw,95svh,560px);height:auto;aspect-ratio:1}
+#hero .pic{cursor:pointer}
+#puddy{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#puddy > *:not(.dreambg){position:relative;z-index:1}
+#puddy .frame{height:min(90svh,calc(90vw*4/3))!important;width:auto!important;aspect-ratio:3/4;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#puddy .frame::before,#puddy .frame::after{display:none!important}
+#puddy .pic{position:relative;border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#puddy .pic img{object-fit:contain!important}
+#puddyname{position:absolute;left:46%;top:87%;transform:translate(-50%,-50%);margin:0;font:400 clamp(26px,4.2vmin + 8px,64px)/1 "Smythe",Georgia,serif;color:#fff8ea;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #3a2418cc,0 0 14px #3a2418aa}
 #iris{position:fixed;inset:0;padding:0;cursor:pointer;background:#eae9e5 url(orchid.jpg) no-repeat center / contain}
 #mouse{cursor:pointer}
 #logo{position:fixed;right:10px;bottom:10px;z-index:30;width:30px;height:30px;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 1px 4px #0006;opacity:.92}
@@ -969,6 +977,15 @@ body.on-way #logo{display:none}
   <div class="frame heroframe">
     <div class="pic">
       <img src="herodog.jpg" alt="A painted white dog in a red cape, raising a sword with a blue and gold hilt" width="256" height="256">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="puddy" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="puddy.jpg" draggable="false" alt="Puddy, a fluffy brown tabby cat, resting his head sideways on the edge of a wooden box against a deep pink wall, one eye open" width="900" height="1200">
+      <p id="puddyname" aria-hidden="true">Puddy</p>
     </div>
   </div>
 </main>
@@ -1881,13 +1898,14 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
     document.getElementById('finch').hidden = v !== '#finch';
     document.getElementById('iris').hidden = v !== '#iris';
     document.getElementById('hero').hidden = v !== '#hero';
+    document.getElementById('puddy').hidden = v !== '#puddy';
     document.getElementById('robin').hidden = v !== '#robin';
     document.getElementById('lady').hidden = v !== '#lady';
     document.getElementById('mucha').hidden = v !== '#mucha';
@@ -2657,7 +2675,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   };
   new ResizeObserver(placeDog).observe(dogPic);
   // Anywhere on the hero page takes her back to the sleeping dog
-  document.getElementById('hero').addEventListener('click', () => { location.hash = 'dog'; });
+  // The hero dog: the painting leads to Puddy, the space around it back to the sleeping dog; Puddy leads back to the hero
+  document.getElementById('hero').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'puddy' : 'dog'; });
+  document.getElementById('puddy').addEventListener('click', () => { location.hash = 'hero'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
   // The blue around the picture also leads back out to the cottage
   document.getElementById('dog').addEventListener('click', e => { if (!e.target.closest('.frame')) location.hash = 'cottage'; });
@@ -3346,7 +3366,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
