@@ -176,7 +176,14 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #treeinside .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #treeinside .pic img{object-position:50% 50%}
 #treeinside .wpsvg{position:absolute;inset:0;width:100%;height:100%}
-#tilamp,#tibox{fill:transparent;cursor:pointer}
+#tilamp,#tibox,#tipillow{fill:transparent;cursor:pointer}
+#tipillow:focus{outline:none}#tipillow:focus-visible{stroke:#fff8;stroke-width:4}
+#sleeper{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#sleeper > *:not(.dreambg){position:relative;z-index:1}
+#sleeper .frame{height:min(82svh,calc(92vw*706/800))!important;width:auto!important;aspect-ratio:800/706;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#sleeper .frame::before,#sleeper .frame::after{display:none!important}
+#sleeper .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#sleeper .pic img{object-fit:contain!important}
 .tilabel{position:absolute;transform:translate(-50%,-50%);font:400 clamp(11px,1.25vw,17px)/1 "Smythe",Georgia,serif;color:#4a2c18;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #f3d9b0,0 0 6px #f3d9b0aa;z-index:2}
 #tibox:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
 #recorder{position:fixed;inset:0;overflow:auto;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#f6ead4 0%,#e3c9a0 60%,#c9a476 100%)!important;display:grid;place-items:center}
@@ -1225,8 +1232,16 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="treeinside.jpg" draggable="false" alt="Inside the tree house: a curved wooden room with round windows looking out on mossy branches, a bench piled with woven cushions, and a small wooden table with a lantern" width="1296" height="729">
-      <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/><rect id="tibox" x="978" y="358" width="198" height="112" rx="8" role="button" tabindex="0" aria-label="The wooden box on the side table"/></svg>
+      <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><polygon id="tipillow" points="640,385 690,350 842,362 830,420 790,535 700,532 634,505" role="button" tabindex="0" aria-label="The striped cushion"/><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/><rect id="tibox" x="978" y="358" width="198" height="112" rx="8" role="button" tabindex="0" aria-label="The wooden box on the side table"/></svg>
       <span class="tilabel" id="tilabel" aria-hidden="true">for Lulu</span>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="sleeper" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="sleeper.jpg" draggable="false" alt="An old black and white photograph of a young woman asleep on a draped divan, her head on a corded cushion, before patterned hangings with a paper fan, a water pipe on a carved table and a small stool beside her" width="800" height="706">
     </div>
   </div>
 </main>
@@ -1786,7 +1801,10 @@ body.on-way #logo{display:none}
   document.getElementById('wppath').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treehouse'; } });
   document.getElementById('treehouse').addEventListener('click', e => { location.hash = e.target.closest('#thhouse') ? 'treeinside' : 'woodpath'; });
   document.getElementById('thhouse').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treeinside'; } });
-  document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : e.target.closest('#tibox') ? 'recorder' : 'treehouse'; });
+  document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : e.target.closest('#tibox') ? 'recorder' : e.target.closest('#tipillow') ? 'sleeper' : 'treehouse'; });
+  document.getElementById('tipillow').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'sleeper'; } });
+  // The sleeping woman leads back into the tree house
+  document.getElementById('sleeper').addEventListener('click', () => { location.hash = 'treeinside'; });
   // "for Lulu" written small on the wooden box, kept on the box at any size
   const tilabel = document.getElementById('tilabel'), tipic = tilabel.parentElement;
   const placeTiLabel = () => {
@@ -1949,7 +1967,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -2007,6 +2025,7 @@ body.on-way #logo{display:none}
     document.getElementById('bedroom').hidden = v !== '#bedroom';
     document.getElementById('moonlady').hidden = v !== '#moonlady';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
+    document.getElementById('sleeper').hidden = v !== '#sleeper';
     document.getElementById('candle').hidden = v !== '#candle';
     document.getElementById('recorder').hidden = v !== '#recorder';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
@@ -3427,7 +3446,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
