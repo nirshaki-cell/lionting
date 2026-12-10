@@ -446,6 +446,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #sakuracanal .frame::before,#sakuracanal .frame::after{display:none!important}
 #sakuracanal .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #sakuracanal .pic img{object-fit:contain!important}
+#sakuracanal .pic{position:relative}
+#sakuracanal .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
+#sakuracanal .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 #finchhit{position:absolute!important;z-index:2;pointer-events:none;overflow:hidden}
 #finchbird{fill:transparent;pointer-events:all;cursor:pointer}
 #finchbird:focus{outline:none}#finchbird:focus-visible{stroke:#fff8;stroke-width:8}
@@ -1107,6 +1110,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="sakuracanal.jpg" draggable="false" alt="A narrow canal running under a long tunnel of white cherry blossom, ivy trailing down its stone walls and red and yellow paper lanterns strung along the railings" width="1600" height="1067">
+      <a class="piclink" href="https://www.poetryfoundation.org/poems/52535/the-solitude-of-night" target="_blank" rel="noopener" aria-label="The canal under cherry blossom: opens the poem The Solitude of Night at the Poetry Foundation in a new tab"></a>
     </div>
   </div>
 </main>
@@ -1901,7 +1905,8 @@ body.on-way #logo{display:none}
   document.querySelectorAll('#swallows .swbird').forEach(b => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'blossomhill'; } }));
   // The Japanese print: its picture leads on to the canal under cherry blossom, the space around it back to the swallows
   document.getElementById('blossomhill').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'sakuracanal' : 'swallows'; });
-  document.getElementById('sakuracanal').addEventListener('click', () => { location.hash = 'blossomhill'; });
+  // The canal photograph opens The Solitude of Night in a new tab; the space around it goes back to the print
+  document.getElementById('sakuracanal').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'blossomhill'; });
   // keep the goldfinch outline exactly over the photo, whatever its size
   const finchImg = document.querySelector('#finch .fullpic'), finchHit = document.getElementById('finchhit');
   const fitFinch = () => {
