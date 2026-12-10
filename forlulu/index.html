@@ -190,6 +190,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #sleeper .frame::before,#sleeper .frame::after{display:none!important}
 #sleeper .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #sleeper .pic img{object-fit:contain!important}
+#sleeper .pic{cursor:pointer}
+#desert{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#desert > *:not(.dreambg){position:relative;z-index:1}
+#desert .frame{height:min(85svh,calc(94vw*683/1024))!important;width:auto!important;aspect-ratio:1024/683;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#desert .frame::before,#desert .frame::after{display:none!important}
+#desert .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#desert .pic img{object-fit:contain!important}
 .tilabel{position:absolute;transform:translate(-50%,-50%);font:400 clamp(11px,1.25vw,17px)/1 "Smythe",Georgia,serif;color:#4a2c18;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #f3d9b0,0 0 6px #f3d9b0aa;z-index:2}
 #tibox:focus-visible{outline:none;stroke:#fff8;stroke-width:4}
 #recorder{position:fixed;inset:0;overflow:auto;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#f6ead4 0%,#e3c9a0 60%,#c9a476 100%)!important;display:grid;place-items:center}
@@ -1299,6 +1306,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="desert" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="desert.jpg" draggable="false" alt="Deep orange sand dunes rolling under a pale blue sky, two tall weathered rock pillars and a great dark outcrop of stone, with two small green acacia trees casting shadows on the sand" width="1024" height="683">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="candle" hidden>
   <div class="frame">
     <div class="pic">
@@ -1876,8 +1891,9 @@ body.on-way #logo{display:none}
   document.getElementById('thhouse').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treeinside'; } });
   document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : e.target.closest('#tibox') ? 'recorder' : e.target.closest('#tipillow') ? 'sleeper' : 'treehouse'; });
   document.getElementById('tipillow').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'sleeper'; } });
-  // The sleeping woman leads back into the tree house
-  document.getElementById('sleeper').addEventListener('click', () => { location.hash = 'treeinside'; });
+  // The sleeping woman: her photograph leads on to the desert, the space around it back into the tree house; the desert leads back to her
+  document.getElementById('sleeper').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'desert' : 'treeinside'; });
+  document.getElementById('desert').addEventListener('click', () => { location.hash = 'sleeper'; });
   // "for Lulu" written small on the wooden box, kept on the box at any size
   const tilabel = document.getElementById('tilabel'), tipic = tilabel.parentElement;
   const placeTiLabel = () => {
@@ -2043,7 +2059,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2106,6 +2122,7 @@ body.on-way #logo{display:none}
     document.getElementById('moonlady').hidden = v !== '#moonlady';
     document.getElementById('treeinside').hidden = v !== '#treeinside';
     document.getElementById('sleeper').hidden = v !== '#sleeper';
+    document.getElementById('desert').hidden = v !== '#desert';
     document.getElementById('candle').hidden = v !== '#candle';
     document.getElementById('recorder').hidden = v !== '#recorder';
     document.getElementById('bagpuss').hidden = v !== '#bagpuss';
@@ -3533,7 +3550,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
