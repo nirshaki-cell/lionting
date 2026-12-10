@@ -38,6 +38,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 /* ===== the six house-and-garden pictures share one frame size (4:3) ===== */
 .frame.bureau{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important;aspect-ratio:auto!important}
 @media (max-aspect-ratio:1/1){main.stage:not([id]) .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
+/* Zara's cottage is square: show the whole picture */
+main.stage:not([id]) .frame{width:min(95vw,95svh)!important;height:min(95vw,95svh)!important}
 #meadow .meadowbox{box-sizing:border-box!important;width:95vw!important;height:95svh!important;aspect-ratio:auto!important}
 #meadow .meadowbox .fullpic{object-fit:cover}
 
@@ -694,7 +696,7 @@ body.on-way #logo{display:none}
       <svg class="halo" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
       <div class="frame">
         <div class="pic">
-          <img src="cottage.jpg" alt="A thatched stone cottage under a silver birch, with a bench beside a cobbled path and green lawn all around" width="728" height="546">
+          <img src="cottage.jpg" alt="A small Gothic stone house with pointed gables and a tall turreted tower, wisteria climbing over its arched doorway, a wooden bench on the lawn, a gravel path and a tall pine under a blue sky" width="667" height="667">
           <button class="door lawn" type="button" aria-label="The grass"></button>
           <button class="door lawn" type="button" aria-label="The grass"></button>
           <button class="door lawn" type="button" aria-label="The grass"></button>
@@ -1249,7 +1251,7 @@ body.on-way #logo{display:none}
   <div id="waycol">
     <h2>Where would you like to go?</h2>
     <div class="waycards">
-      <button class="waycard" type="button" data-go="cottage"><img src="cottage.jpg" alt="" width="728" height="546"><span>The cottage</span></button>
+      <button class="waycard" type="button" data-go="cottage"><img src="cottage.jpg" alt="" width="667" height="667"><span>The cottage</span></button>
       <button class="waycard" type="button" data-go="treehouse"><img src="treehouse.jpg" alt="" width="1627" height="2560"><span>The tree house</span></button>
       <button class="waycard" type="button" data-go="view"><img src="forest.jpg" alt="" width="2067" height="1384"><span>The view from the bench</span></button>
       <button class="waycard" type="button" data-go="hall"><img src="hall.jpg" alt="" width="400" height="533"><span>The hallway</span></button>
@@ -1541,7 +1543,7 @@ body.on-way #logo{display:none}
 
   // Keep the door hotspot on the painted door, wherever the cover-fit crop lands
   const pic = document.querySelector('.pic'), door = document.getElementById('door');
-  const D = {x: .58, y: .555, w: .046, h: .135}, IW = 728, IH = 546;
+  const D = {x: .563, y: .625, w: .078, h: .148}, IW = 667, IH = 667;
   const placeDoor = () => {
     const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
     const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
@@ -1556,8 +1558,8 @@ body.on-way #logo{display:none}
   const placeBench = () => {
     const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
     const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
-    bench.style.left = (ox + 256 * k) + 'px'; bench.style.top = (oy + 344 * k) + 'px';
-    bench.style.width = (102 * k) + 'px'; bench.style.height = (62 * k) + 'px';
+    bench.style.left = (ox + 55 * k) + 'px'; bench.style.top = (oy + 582 * k) + 'px';
+    bench.style.width = (146 * k) + 'px'; bench.style.height = (84 * k) + 'px';
   };
   const benchObs = new ResizeObserver(placeBench);
   // The birch tree (trunk or branches) leads to the robin
@@ -1603,13 +1605,13 @@ body.on-way #logo{display:none}
     const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
     const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
     const put = (b, x1, y1, x2, y2) => { b.style.left = (ox + x1 * k) + 'px'; b.style.top = (oy + y1 * k) + 'px'; b.style.width = ((x2 - x1) * k) + 'px'; b.style.height = ((y2 - y1) * k) + 'px'; };
-    put(trunk, 92, 150, 165, 468); put(canopy, 0, 0, 620, 175);
-    put(document.getElementById('roof'), 205, 196, 488, 240);
-    put(document.getElementById('behind'), 0, 175, 172, 345);
-    put(document.getElementById('righttrees'), 548, 140, 728, 352);
-    put(document.getElementById('cottsky'), 600, 0, 728, 145);
+    put(trunk, 0, 330, 22, 520); put(canopy, 0, 0, 150, 330);
+    put(document.getElementById('roof'), 165, 190, 272, 330);
+    put(document.getElementById('behind'), 22, 330, 150, 470);
+    put(document.getElementById('righttrees'), 572, 205, 667, 470);
+    put(document.getElementById('cottsky'), 470, 0, 667, 200);
     const lawns = document.querySelectorAll('.lawn');
-    put(lawns[0], 0, 468, 728, 546); put(lawns[1], 165, 415, 728, 468); put(lawns[2], 548, 352, 728, 415);
+    put(lawns[0], 0, 580, 245, 667); put(lawns[1], 0, 560, 30, 580); put(lawns[2], 560, 560, 667, 667);
   };
   const treeObs = new ResizeObserver(placeTree);
   treeObs.observe(pic);
@@ -1619,8 +1621,8 @@ body.on-way #logo{display:none}
   const placeWin = () => {
     const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
     const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
-    win.style.left = (ox + 284 * k) + 'px'; win.style.top = (oy + 288 * k) + 'px';
-    win.style.width = (34 * k) + 'px'; win.style.height = (42 * k) + 'px';
+    win.style.left = (ox + 478 * k) + 'px'; win.style.top = (oy + 414 * k) + 'px';
+    win.style.width = (42 * k) + 'px'; win.style.height = (66 * k) + 'px';
   };
   const winObs = new ResizeObserver(placeWin);
   // The smaller window on the right opens the flower wallpaper
@@ -1629,8 +1631,8 @@ body.on-way #logo{display:none}
   const placeWin2 = () => {
     const W = pic.clientWidth, H = pic.clientHeight, k = Math.max(W / IW, H / IH);
     const ox = (W - IW * k) / 2, oy = (H - IH * k) / 2;
-    win2.style.left = (ox + 490 * k) + 'px'; win2.style.top = (oy + 313 * k) + 'px';
-    win2.style.width = (25 * k) + 'px'; win2.style.height = (30 * k) + 'px';
+    win2.style.left = (ox + 482 * k) + 'px'; win2.style.top = (oy + 306 * k) + 'px';
+    win2.style.width = (26 * k) + 'px'; win2.style.height = (48 * k) + 'px';
   };
   document.getElementById('pattern').addEventListener('click', () => { location.hash = 'cottage'; });
   // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
