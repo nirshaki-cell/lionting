@@ -27,6 +27,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 /* outdoors: plain deep green */
 #robin,#finch,#meadow,#dog,#bagpuss,#mouse,#view,#bluebells{background:radial-gradient(ellipse at 50% 40%,#1d3326 0%,#0f1b14 100%)!important}
 /* inside the house: the green beetle wallpaper */
+#reading{cursor:pointer}
 #inside,#irish,#soup,#music,#herroom,#reading{background:#b8bba8 url(vn_beetles.jpg) center / 150px auto repeat!important}
 #inside .deskbg{display:none}
 /* art and letters: cream paper inside the iris frame */
@@ -2171,6 +2172,7 @@ body.on-way #logo{display:none}
     try { localStorage.setItem('coverTurn', String(coverTurn)); } catch (e) {}
     const img = document.getElementById('readcover'); if (img) img.setAttribute('href', c[0]);
     const pan = document.querySelector('#reading .readpanel'); if (pan) pan.setAttribute('aria-label', 'An Art Nouveau panel with an arched alcove holding the book I am reading: ' + c[1]);
+    const bb = document.getElementById('rdbookbtn'); if (bb) bb.setAttribute('aria-label', c[0] === 'osip.jpg' ? 'Stone, by Osip Mandelstam: opens a page about him at the Poetry Foundation in a new tab' : 'Back to the hall');
     location.hash = 'reading';
   });
   const placeBooks = () => {
@@ -3013,8 +3015,15 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 {
   // Reading page: slender lily stems in the side margins either side of the book
   const bookBtn = document.getElementById('rdbookbtn');
-  bookBtn.addEventListener('click', () => { location.hash = 'hall'; });
-  bookBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'hall'; } });
+  // Mandelstam's Stone opens a page about him at the Poetry Foundation in a new tab; Heidegger's book goes back to the hall.
+  // Pressing anywhere off the book always goes back to the hall.
+  const pressBook = () => {
+    if (document.getElementById('readcover').getAttribute('href') === 'osip.jpg') { window.open('https://www.poetryfoundation.org/poets/osip-mandelstam', '_blank', 'noopener'); return; }
+    location.hash = 'hall';
+  };
+  bookBtn.addEventListener('click', e => { e.stopPropagation(); pressBook(); });
+  bookBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pressBook(); } });
+  document.getElementById('reading').addEventListener('click', e => { if (!e.target.closest('.place')) location.hash = 'hall'; });
   const stems = document.getElementById('rdstems');
   const lily = (x, y, r) => {
     let g = '';
