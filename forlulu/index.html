@@ -260,6 +260,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #balcony .frame::before,#balcony .frame::after{display:none!important}
 #balcony .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #balcony .pic img{object-fit:contain!important}
+#balcony .pic{position:relative}
+#balcony .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
+#balcony .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 #kraken{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #kraken > *:not(.dreambg){position:relative;z-index:1}
 #kraken .frame{height:95svh!important;width:auto!important;aspect-ratio:960/1548;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1015,6 +1018,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="balcony.jpg" draggable="false" alt="A painting of two lovers embracing on a stone balcony: a young woman in a long white gown and a young man in a red cloak and green hose, a twisted column and climbing leaves beside them and a sunlit city beyond" width="235" height="433">
+      <a class="piclink" href="https://www.poetryfoundation.org/poetrymagazine/poems/55418/where-does-such-tenderness-come-from" target="_blank" rel="noopener" aria-label="The lovers on the balcony: opens the poem Where Does Such Tenderness Come From? at the Poetry Foundation in a new tab"></a>
     </div>
   </div>
 </main>
@@ -1855,7 +1859,8 @@ body.on-way #logo{display:none}
   document.getElementById('ladywin').addEventListener('click', () => { location.hash = 'mucha'; });
   // Mucha's two women: the picture leads on to the lovers on the balcony, the space around it back to Ivy
   document.getElementById('mucha').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'balcony' : 'lady'; });
-  document.getElementById('balcony').addEventListener('click', () => { location.hash = 'mucha'; });
+  // The lovers open Where Does Such Tenderness Come From? in a new tab; the space around them goes back to the two women
+  document.getElementById('balcony').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'mucha'; });
   const win2Obs = new ResizeObserver(placeWin2);
   win2Obs.observe(pic);
   winObs.observe(pic);
