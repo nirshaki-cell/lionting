@@ -443,6 +443,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #poohpage .frame::before,#poohpage .frame::after{display:none!important}
 #poohpage .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #poohpage .pic img{object-fit:contain!important}
+#poohpage .pic{position:relative}
+#poohpage .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
+#poohpage .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 @media (max-aspect-ratio:1100/1637){#poohpage .frame{width:95vw!important;height:auto!important}}
 #robinbelly:focus-visible{stroke:#fff6;stroke-width:6}
 #swallows{background:#e9efe6!important;overflow:hidden;cursor:pointer}
@@ -748,9 +751,6 @@ body.on-way #logo{display:none}
 #moonlady .frame::before,#moonlady .frame::after{display:none!important}
 #moonlady .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #moonlady .pic img{object-fit:contain!important}
-#moonlady .pic{position:relative}
-#moonlady .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
-#moonlady .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 @media (max-aspect-ratio:1172/1758){#moonlady .frame{width:95vw!important;height:auto!important}}
 @media (max-aspect-ratio:1/1){#bedroom .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 #evening,#astral,#creation,#pablo{background:#e9efe6!important;overflow:hidden;cursor:pointer}
@@ -1106,7 +1106,6 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="moonlady.jpg" draggable="false" alt="An Art Nouveau poster of a red-haired woman in a flowing red dress sitting in a tree before a full moon, a small bird perched on her hand, framed by a circle of mosaic medallions and pale honesty plants" width="1172" height="1758">
-      <a class="piclink" href="https://www.youtube.com/watch?v=5R94DgGRg7w&amp;list=RD5R94DgGRg7w&amp;start_radio=1" target="lulumusic" rel="noopener" aria-label="The moon poster: plays a song on YouTube (opens in the music tab)"></a>
     </div>
   </div>
 </main>
@@ -1163,6 +1162,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="poohpage.jpg" draggable="false" alt="A page from a book in ancient Greek with an ink drawing of a great hollow tree with a door in its trunk, a boy standing at the door and a small bear walking towards him" width="1100" height="1637">
+      <a class="piclink" href="https://www.youtube.com/watch?v=5R94DgGRg7w&amp;list=RD5R94DgGRg7w&amp;start_radio=1" target="lulumusic" rel="noopener" aria-label="The book page: plays a song on YouTube (opens in the music tab)"></a>
     </div>
   </div>
 </main>
@@ -1822,7 +1822,8 @@ body.on-way #logo{display:none}
   const rtr = document.getElementById('robintr');
   rtr.addEventListener('click', e => { e.stopPropagation(); location.hash = 'poohpage'; });
   rtr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'poohpage'; } });
-  document.getElementById('poohpage').addEventListener('click', () => { location.hash = 'robin'; });
+  // The book page plays its song in the music tab; the space around it goes back to the robin
+  document.getElementById('poohpage').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'robin'; });
   rbelly.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'flying'; } });
   document.getElementById('flying').addEventListener('click', () => { location.hash = 'robin'; });
   const rbranch = document.getElementById('robinbranch');
@@ -2183,8 +2184,7 @@ body.on-way #logo{display:none}
   document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('#venusword') ? 'kiss' : 'bedroom'; });
   document.getElementById('kiss').addEventListener('click', e => { if (!e.target.closest('#kisseye')) location.hash = 'venus'; });
   document.getElementById('bddoors').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'moonlady'; } });
-  // The moon poster plays its song in the music tab; the space around it goes back to the bedroom
-  document.getElementById('moonlady').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'bedroom'; });
+  document.getElementById('moonlady').addEventListener('click', () => { location.hash = 'bedroom'; });
   // keep the doors pressable wherever the bedroom picture is trimmed (it is cropped from 58% down)
   const bdImg = document.querySelector('#bedroom .pic img'), bdSvg = document.getElementById('bdsvg');
   const fitDoors = () => {
