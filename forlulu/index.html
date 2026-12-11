@@ -567,6 +567,14 @@ body.on-way #logo{display:none}
 #irish{position:fixed;inset:0;padding:0;background:#3a3530}
 #irishstool{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:8px}
 #irishfire{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:8px}
+#irishcupboard{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:6px}
+#irishcupboard:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#skeleton{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#skeleton > *:not(.dreambg){position:relative;z-index:1}
+#skeleton .frame{height:min(90svh,calc(90vw*1390/919))!important;width:auto!important;aspect-ratio:919/1390;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#skeleton .frame::before,#skeleton .frame::after{display:none!important}
+#skeleton .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#skeleton .pic img{object-fit:contain!important}
 #irishfire:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #soup{background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat;cursor:pointer}
 #soup .frame{width:min(92vw,calc(86svh * 800 / 533));aspect-ratio:800/533;height:auto}
@@ -1436,6 +1444,15 @@ body.on-way #logo{display:none}
   <img class="fullpic" draggable="false" src="irish.jpg" alt="A whitewashed cottage room with a small wood-burning stove glowing in an old open hearth, an iron crane arm above it, a white stool, and a flowered armchair with a cushion that says Home" width="1200" height="800">
   <button id="irishstool" type="button" aria-label="The white stool: back to the hall"></button>
   <button id="irishfire" type="button" aria-label="The fire in the stove"></button>
+  <button id="irishcupboard" type="button" aria-label="The white cupboard"></button>
+</main>
+
+<main class="stage" id="skeleton" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="skeleton.jpg" draggable="false" alt="An old black and white woodcut of a skeleton wearing a crown of leaves, smoking a long pipe, holding an arrow in one hand and an hourglass in the other" width="919" height="1390">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="bagpuss" hidden>
@@ -2107,7 +2124,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2143,6 +2160,7 @@ body.on-way #logo{display:none}
     document.getElementById('clouds').hidden = v !== '#clouds';
     document.getElementById('couple').hidden = v !== '#couple';
     document.getElementById('irish').hidden = v !== '#irish';
+    document.getElementById('skeleton').hidden = v !== '#skeleton';
     document.getElementById('soup').hidden = v !== '#soup';
     document.getElementById('cake').hidden = v !== '#cake';
     document.getElementById('espresso').hidden = v !== '#espresso';
@@ -2244,6 +2262,10 @@ body.on-way #logo{display:none}
   // The fire in the stove leads to a bowl of soup; pressing the soup goes back to the stove room
   const ifire = document.getElementById('irishfire');
   ifire.addEventListener('click', () => { location.hash = 'soup'; });
+  // The white cupboard leads to the skeleton woodcut, which leads back to the room
+  const icup = document.getElementById('irishcupboard');
+  icup.addEventListener('click', () => { location.hash = 'skeleton'; });
+  document.getElementById('skeleton').addEventListener('click', () => { location.hash = 'irish'; });
   // The soup: the bowl leads to the chocolate cake; the rest of the photograph goes back to the Irish page; the cake leads back to the soup
   document.getElementById('soup').addEventListener('click', e => { location.hash = e.target.closest('#soupbowl') ? 'cake' : 'irish'; });
   // The cake: its picture leads on to the espresso, the space around it back to the soup; the espresso leads back to the cake
@@ -2261,6 +2283,8 @@ body.on-way #logo{display:none}
     istool.style.width = (244 * k) + 'px'; istool.style.height = (350 * k) + 'px';
     ifire.style.left = (ox + 555 * k) + 'px'; ifire.style.top = (oy + 495 * k) + 'px';
     ifire.style.width = (145 * k) + 'px'; ifire.style.height = (265 * k) + 'px';
+    icup.style.left = (ox + 22 * k) + 'px'; icup.style.top = (oy + 0 * k) + 'px';
+    icup.style.width = (192 * k) + 'px'; icup.style.height = (440 * k) + 'px';
   };
   new ResizeObserver(placeStool).observe(irish);
   const placeHorn = () => {
@@ -3604,7 +3628,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
