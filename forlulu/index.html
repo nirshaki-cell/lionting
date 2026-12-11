@@ -570,6 +570,15 @@ body.on-way #logo{display:none}
 #irishfire:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #soup{background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat;cursor:pointer}
 #soup .frame{width:min(92vw,calc(86svh * 800 / 533));aspect-ratio:800/533;height:auto}
+#soup .pic{position:relative}
+#soupbowl{position:absolute;z-index:3;left:12.5%;top:23.5%;width:60.6%;height:59%;border:0;padding:0;background:transparent;border-radius:50%;cursor:pointer}
+#soupbowl:focus-visible{outline:3px solid #fff8}
+#cake{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#cake > *:not(.dreambg){position:relative;z-index:1}
+#cake .frame{height:min(86svh,calc(94vw*900/1600))!important;width:auto!important;aspect-ratio:1600/900;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#cake .frame::before,#cake .frame::after{display:none!important}
+#cake .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#cake .pic img{object-fit:contain!important}
 .luluslot{position:absolute;z-index:3;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 2px 2px #0004)}
 .luluslot[hidden]{display:none}.luluslot svg{display:block;width:100%;height:100%}
 .luluslot:hover{filter:drop-shadow(0 0 6px #f3dc9c) drop-shadow(0 2px 2px #0004)}
@@ -1453,10 +1462,19 @@ body.on-way #logo{display:none}
 
 <main class="stage" id="beetles" hidden role="img" aria-label="Cream Art Nouveau beetles with leafy flourishes, repeated in rows across a soft green page"></main>
 
+<main class="stage" id="cake" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="cake.jpg" draggable="false" alt="A rich chocolate tart dusted with grated chocolate on a pale blue plate, one slice cut and pulled out, on a striped linen cloth" width="1600" height="900">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="soup" hidden>
   <div class="frame">
     <div class="pic">
       <img src="soup.jpg" draggable="false" alt="A stoneware bowl of clear chicken soup with meatballs, dumplings, carrot, leek and parsley, a spoon beside it on a linen napkin" width="800" height="533">
+      <button id="soupbowl" type="button" aria-label="The bowl of soup"></button>
     </div>
   </div>
 </main>
@@ -2074,7 +2092,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2111,6 +2129,7 @@ body.on-way #logo{display:none}
     document.getElementById('couple').hidden = v !== '#couple';
     document.getElementById('irish').hidden = v !== '#irish';
     document.getElementById('soup').hidden = v !== '#soup';
+    document.getElementById('cake').hidden = v !== '#cake';
     document.getElementById('woodpath').hidden = v !== '#woodpath';
     document.getElementById('treehouse').hidden = v !== '#treehouse';
     document.getElementById('beechwood').hidden = v !== '#beechwood';
@@ -2209,7 +2228,9 @@ body.on-way #logo{display:none}
   // The fire in the stove leads to a bowl of soup; pressing the soup goes back to the stove room
   const ifire = document.getElementById('irishfire');
   ifire.addEventListener('click', () => { location.hash = 'soup'; });
-  document.getElementById('soup').addEventListener('click', () => { location.hash = 'irish'; });
+  // The soup: the bowl leads to the chocolate cake; the rest of the photograph goes back to the Irish page; the cake leads back to the soup
+  document.getElementById('soup').addEventListener('click', e => { location.hash = e.target.closest('#soupbowl') ? 'cake' : 'irish'; });
+  document.getElementById('cake').addEventListener('click', () => { location.hash = 'soup'; });
   const placeStool = () => {
     const pic = irish.querySelector('.fullpic');
     const pad = parseFloat(getComputedStyle(pic).paddingLeft) || 0;
@@ -3565,7 +3586,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
