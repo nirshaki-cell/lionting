@@ -575,6 +575,12 @@ body.on-way #logo{display:none}
 #skeleton .frame::before,#skeleton .frame::after{display:none!important}
 #skeleton .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #skeleton .pic img{object-fit:contain!important}
+#grille{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#grille > *:not(.dreambg){position:relative;z-index:1}
+#grille .frame{height:min(90svh,calc(90vw*862/559))!important;width:auto!important;aspect-ratio:559/862;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#grille .frame::before,#grille .frame::after{display:none!important}
+#grille .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#grille .pic img{object-fit:contain!important}
 #irishfire:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #soup{background:#1f3a1c url(vn_birds.jpg) center / auto 420px repeat;cursor:pointer}
 #soup .frame{width:min(92vw,calc(86svh * 800 / 533));aspect-ratio:800/533;height:auto}
@@ -1574,6 +1580,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="grille" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="grille.jpg" draggable="false" alt="An old sepia photograph of a long-haired, bearded man seated barefoot on a wooden block, wrapped in a white cloth, with a square iron grille fixed around his neck" width="559" height="862">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="skeleton" hidden>
   <div class="frame">
     <div class="pic">
@@ -2267,7 +2281,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2304,6 +2318,7 @@ body.on-way #logo{display:none}
     document.getElementById('couple').hidden = v !== '#couple';
     document.getElementById('irish').hidden = v !== '#irish';
     document.getElementById('skeleton').hidden = v !== '#skeleton';
+    document.getElementById('grille').hidden = v !== '#grille';
     document.getElementById('martini').hidden = v !== '#martini';
     document.getElementById('brickwall').hidden = v !== '#brickwall';
     document.getElementById('lake').hidden = v !== '#lake';
@@ -2416,7 +2431,9 @@ body.on-way #logo{display:none}
   // The white cupboard leads to the skeleton woodcut, which leads back to the room
   const icup = document.getElementById('irishcupboard');
   icup.addEventListener('click', () => { location.hash = 'skeleton'; });
-  document.getElementById('skeleton').addEventListener('click', () => { location.hash = 'irish'; });
+  // The skeleton itself leads to the photograph of the man in the iron grille; the space around it goes back to the room
+  document.getElementById('skeleton').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'grille' : 'irish'; });
+  document.getElementById('grille').addEventListener('click', () => { location.hash = 'skeleton'; });
   // The soup: the bowl leads to the chocolate cake; the rest of the photograph goes back to the Irish page; the cake leads back to the soup
   document.getElementById('soup').addEventListener('click', e => { location.hash = e.target.closest('#soupbowl') ? 'cake' : 'irish'; });
   // The cake: its picture leads on to the espresso, the space around it back to the soup; the espresso leads back to the cake
@@ -3781,7 +3798,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
