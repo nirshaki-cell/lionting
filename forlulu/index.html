@@ -700,7 +700,13 @@ body.on-way #logo{display:none}
 .compose .pv{max-width:180px;max-height:140px;border:1px solid #d6c7ab}
 .compose .pv[hidden]{display:none}
 .treehit{position:absolute;inset:0;width:100%;height:100%;z-index:3}
-#tree,#woods,#sky,#hills,#vgrass,#farhill,#vgrassmid{cursor:pointer;pointer-events:all}
+#tree,#woods,#sky,#hills,#vgrass,#farhill,#vgrassmid,#vlake{cursor:pointer;pointer-events:all}
+#lake{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#lake > *:not(.dreambg){position:relative;z-index:1}
+#lake .frame{height:min(86svh,calc(94vw*700/1080))!important;width:auto!important;aspect-ratio:1080/700;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#lake .frame::before,#lake .frame::after{display:none!important}
+#lake .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#lake .pic img{object-fit:contain!important}
 #flyart{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #flyart > *:not(.dreambg){position:relative;z-index:1}
 #flyart .frame{height:min(90svh,90vw)!important;width:auto!important;aspect-ratio:1/1;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -886,6 +892,7 @@ body.on-way #logo{display:none}
         <polygon id="vgrassmid" points="830,1112 1240,1108 1240,1384 830,1384" fill="transparent" role="button" tabindex="0" aria-label="A patch of grass in the middle: an insect drawing"/>
         <polygon id="woods" points="0,740 170,750 300,880 1300,880 2067,860 2067,1100 1200,1110 600,1140 0,1150" fill="transparent" role="button" tabindex="0" aria-label="Walk into the forest"/>
         <polygon id="farhill" points="200,880 230,850 330,815 430,790 520,768 580,768 680,800 790,830 810,885 520,890" fill="transparent" role="button" tabindex="0" aria-label="The hill on the far left"/>
+        <polygon id="vlake" points="870,1098 930,1072 1060,1066 1150,1074 1190,1095 1185,1128 1000,1132 875,1124" fill="transparent" role="button" tabindex="0" aria-label="The lake in the forest"/>
         <polygon id="tree" points="0,0 2000,0 2000,210 1600,230 1100,250 900,330 700,380 660,540 560,560 420,480 200,380 0,320" fill="transparent" role="button" tabindex="0" aria-label="Back to the bench"/>
       </svg>
     </div>
@@ -1457,6 +1464,14 @@ body.on-way #logo{display:none}
   <button id="irishstool" type="button" aria-label="The white stool: back to the hall"></button>
   <button id="irishfire" type="button" aria-label="The fire in the stove"></button>
   <button id="irishcupboard" type="button" aria-label="The white cupboard"></button>
+</main>
+
+<main class="stage" id="lake" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="lake.jpg" draggable="false" alt="A lake among green fells under a big cloudy sky, a path winding along the shore past ferns and young trees, and a small wooded island in the water" width="1080" height="700">
+    </div>
+  </div>
 </main>
 
 <main class="stage" id="brickwall" hidden>
@@ -2052,6 +2067,11 @@ body.on-way #logo{display:none}
   const woods = document.getElementById('woods');
   woods.addEventListener('click', () => { location.hash = 'bluebells'; });
   woods.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'bluebells'; } });
+  // The little lake in the forest leads to the lake among the fells; pressing that goes back to the view
+  const vlake = document.getElementById('vlake');
+  vlake.addEventListener('click', e => { e.stopPropagation(); location.hash = 'lake'; });
+  vlake.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'lake'; } });
+  document.getElementById('lake').addEventListener('click', () => { location.hash = 'view'; });
   const sky = document.getElementById('sky');
   sky.addEventListener('click', () => { location.hash = 'galaxy'; });
   sky.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'galaxy'; } });
@@ -2152,7 +2172,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2191,6 +2211,7 @@ body.on-way #logo{display:none}
     document.getElementById('skeleton').hidden = v !== '#skeleton';
     document.getElementById('martini').hidden = v !== '#martini';
     document.getElementById('brickwall').hidden = v !== '#brickwall';
+    document.getElementById('lake').hidden = v !== '#lake';
     document.getElementById('soup').hidden = v !== '#soup';
     document.getElementById('cake').hidden = v !== '#cake';
     document.getElementById('espresso').hidden = v !== '#espresso';
@@ -3660,7 +3681,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
