@@ -708,6 +708,13 @@ body.on-way #logo{display:none}
 #lake .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #lake .pic img{object-fit:contain!important}
 #lake .pic{position:relative}
+#lakesky{position:absolute;inset:0;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 25.5%,92% 28.5%,85% 33.5%,75% 34.5%,60% 32.5%,45% 32.5%,30% 33%,20% 31%,15% 26.5%,8% 21.5%,0 19%)}
+#neptune{background:#000!important;overflow:hidden;cursor:pointer}
+#neptune > *:not(.dreambg){position:relative;z-index:1}
+#neptune .frame{height:min(97svh,calc(98vw*1080/1920))!important;width:auto!important;aspect-ratio:1920/1080;max-width:98vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#neptune .frame::before,#neptune .frame::after{display:none!important}
+#neptune .pic{border:0!important;background:transparent!important;box-shadow:none!important}
+#neptune .pic img{object-fit:contain!important}
 #lakepath{position:absolute;inset:0;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;clip-path:polygon(40.9% 47.6%,34% 49.8%,29.8% 50.9%,26.6% 52.6%,25.8% 56%,26.6% 59.6%,28.8% 63.5%,30.8% 67.4%,33.6% 65.2%,31.4% 61.6%,29.4% 58.4%,28.6% 56%,28.8% 54.9%,30.6% 53.7%,34.6% 52.6%,40.9% 50.4%)}
 #falconer{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #falconer > *:not(.dreambg){position:relative;z-index:1}
@@ -1488,6 +1495,14 @@ body.on-way #logo{display:none}
   <button id="irishcupboard" type="button" aria-label="The white cupboard"></button>
 </main>
 
+<main class="stage" id="neptune" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="neptune.jpg" draggable="false" alt="The planet Neptune, deep blue against black space, with a dark storm and wisps of white cloud" width="1920" height="1080">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="falconer" hidden>
   <div class="frame">
     <div class="pic">
@@ -1519,6 +1534,7 @@ body.on-way #logo{display:none}
       <button id="lakenear" type="button" aria-label="The nearest part of the lake"></button>
       <button id="lakeisle" type="button" aria-label="The trees on the island in the lake"></button>
       <button id="lakepath" type="button" aria-label="The footpath by the lake"></button>
+      <button id="lakesky" type="button" aria-label="The sky above the lake"></button>
     </div>
   </div>
 </main>
@@ -2121,7 +2137,9 @@ body.on-way #logo{display:none}
   vlake.addEventListener('click', e => { e.stopPropagation(); location.hash = 'lake'; });
   vlake.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'lake'; } });
   // On the lake page the nearest water leads to the two fishes; everywhere else goes back to the view. The fishes lead back to the lake
-  document.getElementById('lake').addEventListener('click', e => { location.hash = e.target.closest('#lakenear') ? 'fishes' : e.target.closest('#lakeisle') ? 'swans' : e.target.closest('#lakepath') ? 'falconer' : 'view'; });
+  document.getElementById('lake').addEventListener('click', e => { location.hash = e.target.closest('#lakenear') ? 'fishes' : e.target.closest('#lakeisle') ? 'swans' : e.target.closest('#lakepath') ? 'falconer' : e.target.closest('#lakesky') ? 'neptune' : 'view'; });
+  // The sky above the lake leads to Neptune, which leads back to the lake
+  document.getElementById('neptune').addEventListener('click', () => { location.hash = 'lake'; });
   // The footpath by the lake leads to the woman with the bird, who leads back to the lake
   document.getElementById('falconer').addEventListener('click', () => { location.hash = 'lake'; });
   // The trees on the island lead to the swans among the irises, which lead back to the lake
@@ -2227,7 +2245,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#woodpath', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2270,6 +2288,7 @@ body.on-way #logo{display:none}
     document.getElementById('fishes').hidden = v !== '#fishes';
     document.getElementById('swans').hidden = v !== '#swans';
     document.getElementById('falconer').hidden = v !== '#falconer';
+    document.getElementById('neptune').hidden = v !== '#neptune';
     document.getElementById('soup').hidden = v !== '#soup';
     document.getElementById('cake').hidden = v !== '#cake';
     document.getElementById('espresso').hidden = v !== '#espresso';
@@ -3739,7 +3758,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
