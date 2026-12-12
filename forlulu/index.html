@@ -377,6 +377,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #dog{position:fixed;inset:0;overflow:auto;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#b9cfe3 0%,#9bb8d4 55%,#7f9fc0 100%)}
 #dog .frame{z-index:1;cursor:default}
 #dog{cursor:pointer}
+#dogpillow{clip-path:polygon(0 0,100% 0,100% 42%,72% 40%,45% 58%,32% 88%,24% 100%,0 100%);border-radius:0}
+#lionflag{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#lionflag > *:not(.dreambg){position:relative;z-index:1}
+#lionflag .frame{height:min(80svh,calc(92vw*350/525))!important;width:auto!important;aspect-ratio:525/350;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#lionflag .frame::before,#lionflag .frame::after{display:none!important}
+#lionflag .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#lionflag .pic img{object-fit:contain!important}
 .dogbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .frame.small{width:min(95vw,981px);height:auto;aspect-ratio:480/270}
 #pattern{position:fixed;inset:0;padding:0;cursor:pointer;background:#0f1a2c url(pattern_tile.jpg) center top / auto 100% repeat}
@@ -951,6 +958,7 @@ body.on-way #logo{display:none}
       <button class="door" id="dogaround" type="button" aria-label="Back out to the cottage" style="inset:0;width:100%;height:100%;border-radius:0"></button>
       <button class="door" id="dogbtn" type="button" aria-label="Go through to her rooms" style="left:13.5%;top:24%;width:78%;height:63%;border-radius:50%"></button>
       <button class="door" id="doghead" type="button" aria-label="His head: see what he dreams of" style="left:60%;top:42%;width:32%;height:46%;border-radius:50%"></button>
+      <button class="door" id="dogpillow" type="button" aria-label="The cushion at the far left of the sofa"></button>
     </div>
   </div>
 </main>
@@ -1576,6 +1584,14 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="martini.jpg" draggable="false" alt="An espresso martini in a stemmed glass, its pale coffee foam topped with three coffee beans" width="468" height="654">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="lionflag" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="lionflag.jpg" draggable="false" alt="A flag in green, gold and red stripes with a crowned lion walking forward, carrying a staff topped with a cross and tied with ribbons" width="525" height="350">
     </div>
   </div>
 </main>
@@ -2281,7 +2297,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2319,6 +2335,7 @@ body.on-way #logo{display:none}
     document.getElementById('irish').hidden = v !== '#irish';
     document.getElementById('skeleton').hidden = v !== '#skeleton';
     document.getElementById('grille').hidden = v !== '#grille';
+    document.getElementById('lionflag').hidden = v !== '#lionflag';
     document.getElementById('martini').hidden = v !== '#martini';
     document.getElementById('brickwall').hidden = v !== '#brickwall';
     document.getElementById('lake').hidden = v !== '#lake';
@@ -3093,7 +3110,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const placeDog = () => {
     const W = dogPic.clientWidth, H = dogPic.clientHeight, k = Math.max(W / 480, H / 270);
     const ox = (W - 480 * k) / 2, oy = (H - 270 * k) / 2;
-    [['dogbtn', 64.8, 64.8, 374.4, 170.1], ['doghead', 288, 113.4, 153.6, 124.2]].forEach(([id, x, y, w, h]) => {
+    [['dogbtn', 64.8, 64.8, 374.4, 170.1], ['doghead', 288, 113.4, 153.6, 124.2], ['dogpillow', 0, 0, 235, 165]].forEach(([id, x, y, w, h]) => {
       const st = document.getElementById(id).style;
       st.left = (ox + x * k) + 'px'; st.top = (oy + y * k) + 'px'; st.width = (w * k) + 'px'; st.height = (h * k) + 'px';
     });
@@ -3104,6 +3121,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('hero').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'puddy' : 'dog'; });
   document.getElementById('puddy').addEventListener('click', () => { location.hash = 'hero'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
+  // The cushion at the far left of the sofa leads to the flag with the crowned lion, which leads back to the dog
+  document.getElementById('dogpillow').addEventListener('click', e => { e.stopPropagation(); location.hash = 'lionflag'; });
+  document.getElementById('lionflag').addEventListener('click', () => { location.hash = 'dog'; });
   // The blue around the picture also leads back out to the cottage
   document.getElementById('dog').addEventListener('click', e => { if (!e.target.closest('.frame')) location.hash = 'cottage'; });
   // In her room, the hanging lamp leads back to the dog
@@ -3798,7 +3818,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
