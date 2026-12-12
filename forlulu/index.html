@@ -182,7 +182,8 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #treeinside .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #treeinside .pic img{object-position:50% 50%}
 #treeinside .wpsvg{position:absolute;inset:0;width:100%;height:100%}
-#tilamp,#tibox,#tipillow{fill:transparent;cursor:pointer}
+#tilamp,#tibox,#tipillow,#tilion{fill:transparent;cursor:pointer}
+#tilion:focus{outline:none}#tilion:focus-visible{stroke:#fff8;stroke-width:4}
 #tipillow:focus{outline:none}#tipillow:focus-visible{stroke:#fff8;stroke-width:4}
 #sleeper{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #sleeper > *:not(.dreambg){position:relative;z-index:1}
@@ -377,7 +378,6 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #dog{position:fixed;inset:0;overflow:auto;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#b9cfe3 0%,#9bb8d4 55%,#7f9fc0 100%)}
 #dog .frame{z-index:1;cursor:default}
 #dog{cursor:pointer}
-#dogpillow{clip-path:polygon(0 0,100% 0,100% 42%,72% 40%,45% 58%,32% 88%,24% 100%,0 100%);border-radius:0}
 #lionflag{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #lionflag > *:not(.dreambg){position:relative;z-index:1}
 #lionflag .frame{height:min(80svh,calc(92vw*350/525))!important;width:auto!important;aspect-ratio:525/350;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -958,7 +958,6 @@ body.on-way #logo{display:none}
       <button class="door" id="dogaround" type="button" aria-label="Back out to the cottage" style="inset:0;width:100%;height:100%;border-radius:0"></button>
       <button class="door" id="dogbtn" type="button" aria-label="Go through to her rooms" style="left:13.5%;top:24%;width:78%;height:63%;border-radius:50%"></button>
       <button class="door" id="doghead" type="button" aria-label="His head: see what he dreams of" style="left:60%;top:42%;width:32%;height:46%;border-radius:50%"></button>
-      <button class="door" id="dogpillow" type="button" aria-label="The cushion at the far left of the sofa"></button>
     </div>
   </div>
 </main>
@@ -1398,7 +1397,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="treeinside.jpg" draggable="false" alt="Inside the tree house: a curved wooden room with round windows looking out on mossy branches, a bench piled with woven cushions, and a small wooden table with a lantern" width="1296" height="729">
-      <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><polygon id="tipillow" points="640,385 690,350 842,362 830,420 790,535 700,532 634,505" role="button" tabindex="0" aria-label="The striped cushion"/><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/><rect id="tibox" x="978" y="358" width="198" height="112" rx="8" role="button" tabindex="0" aria-label="The wooden box on the side table"/></svg>
+      <svg class="wpsvg" viewBox="0 0 1296 729" preserveAspectRatio="xMidYMid slice"><polygon id="tipillow" points="640,385 690,350 842,362 830,420 790,535 700,532 634,505" role="button" tabindex="0" aria-label="The striped cushion"/><polygon id="tilion" points="68,465 120,457 205,455 215,488 178,497 168,530 120,532 82,512" role="button" tabindex="0" aria-label="The cushion at the far left of the bench, under the window"/><rect id="tilamp" x="462" y="440" width="110" height="122" rx="30" role="button" tabindex="0" aria-label="The candle lantern"/><rect id="tibox" x="978" y="358" width="198" height="112" rx="8" role="button" tabindex="0" aria-label="The wooden box on the side table"/></svg>
       <span class="tilabel" id="tilabel" aria-hidden="true">for Lulu</span>
     </div>
   </div>
@@ -2109,7 +2108,8 @@ body.on-way #logo{display:none}
   document.getElementById('wppath').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treehouse'; } });
   document.getElementById('treehouse').addEventListener('click', e => { location.hash = e.target.closest('#thhouse') ? 'treeinside' : 'woodpath'; });
   document.getElementById('thhouse').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'treeinside'; } });
-  document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : e.target.closest('#tibox') ? 'recorder' : e.target.closest('#tipillow') ? 'sleeper' : 'treehouse'; });
+  document.getElementById('treeinside').addEventListener('click', e => { location.hash = e.target.closest('#tilamp') ? 'candle' : e.target.closest('#tibox') ? 'recorder' : e.target.closest('#tipillow') ? 'sleeper' : e.target.closest('#tilion') ? 'lionflag' : 'treehouse'; });
+  document.getElementById('tilion').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'lionflag'; } });
   document.getElementById('tipillow').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'sleeper'; } });
   // The sleeping woman: her photograph leads on to the desert, the space around it back into the tree house; the desert leads back to her
   document.getElementById('sleeper').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'desert' : 'treeinside'; });
@@ -3110,7 +3110,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const placeDog = () => {
     const W = dogPic.clientWidth, H = dogPic.clientHeight, k = Math.max(W / 480, H / 270);
     const ox = (W - 480 * k) / 2, oy = (H - 270 * k) / 2;
-    [['dogbtn', 64.8, 64.8, 374.4, 170.1], ['doghead', 288, 113.4, 153.6, 124.2], ['dogpillow', 0, 0, 235, 165]].forEach(([id, x, y, w, h]) => {
+    [['dogbtn', 64.8, 64.8, 374.4, 170.1], ['doghead', 288, 113.4, 153.6, 124.2]].forEach(([id, x, y, w, h]) => {
       const st = document.getElementById(id).style;
       st.left = (ox + x * k) + 'px'; st.top = (oy + y * k) + 'px'; st.width = (w * k) + 'px'; st.height = (h * k) + 'px';
     });
@@ -3121,9 +3121,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('hero').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'puddy' : 'dog'; });
   document.getElementById('puddy').addEventListener('click', () => { location.hash = 'hero'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
-  // The cushion at the far left of the sofa leads to the flag with the crowned lion, which leads back to the dog
-  document.getElementById('dogpillow').addEventListener('click', e => { e.stopPropagation(); location.hash = 'lionflag'; });
-  document.getElementById('lionflag').addEventListener('click', () => { location.hash = 'dog'; });
+  // The far-left cushion in the tree house leads to the flag with the crowned lion, which leads back to the tree house
+  document.getElementById('lionflag').addEventListener('click', () => { location.hash = 'treeinside'; });
   // The blue around the picture also leads back out to the cottage
   document.getElementById('dog').addEventListener('click', e => { if (!e.target.closest('.frame')) location.hash = 'cottage'; });
   // In her room, the hanging lamp leads back to the dog
