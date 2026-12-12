@@ -291,6 +291,13 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #assyrian .frame::before,#assyrian .frame::after{display:none!important}
 #assyrian .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #assyrian .pic img{object-fit:contain!important}
+#tiamat{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
+#tiamat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#tiamatbox{position:absolute;left:27%;right:27%;top:12%;bottom:12%;overflow:auto;padding:.4em .3em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#24402a}
+#tiamatbox h2{margin:0 0 .5em;font:600 1.6em/1.1 "Cormorant",Georgia,serif;letter-spacing:.04em;color:#24402a}
+#tiamatbox p{margin:0 0 .8em}
+#tiamatbox .tnote{font-style:italic;font-size:.85em;color:#3d5e43;margin-top:1.2em}
+@media (max-aspect-ratio:3/4){#tiamatbox{left:14%;right:14%;top:10%;bottom:10%}}
 @media (max-aspect-ratio:960/1548){#kraken .frame{width:95vw!important;height:auto!important}}
 #candle{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #candle > *:not(.dreambg){position:relative;z-index:1}
@@ -1595,6 +1602,18 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="tiamat" hidden>
+  <img src="nouveauframe.jpg" alt="" draggable="false">
+  <div id="tiamatbox">
+    <h2>Tiamat</h2>
+    <p>In the Babylonian story of creation, the <i>Enūma Eliš</i>, Tiamat is the salt sea, and before anything else there was only water. Her waters mixed with Apsu, the sweet water under the earth, and from them the first gods were born.</p>
+    <p>The young gods were noisy, and Apsu decided to destroy them, but he was killed first. Grieving and angry, Tiamat made an army of eleven monsters and sent them out under her new consort, Kingu.</p>
+    <p>Marduk, the god of Babylon, agreed to fight her. He trapped her with his winds, killed her with an arrow and split her body in two. One half became the sky and the other the earth. From her eyes flowed the Tigris and the Euphrates.</p>
+    <p>So the world in this story is made from the body of the sea.</p>
+    <p class="tnote">This carving was found at Nimrud and drawn by Austen Henry Layard in the 1850s. It was once thought to show Marduk fighting Tiamat. Today it is usually read as another battle: the god Ninurta, with a thunderbolt in each hand, chasing the bird-monster Anzû.</p>
+  </div>
+</main>
+
 <main class="stage" id="assyrian" hidden>
   <div class="frame">
     <div class="pic">
@@ -2245,7 +2264,9 @@ body.on-way #logo{display:none}
   document.getElementById('bubble').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'stars' : 'firestar'; });
   // The kraken itself leads to the Assyrian relief of the winged god and the monster; the space around it goes back to the harbour
   document.getElementById('kraken').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'assyrian' : 'harbour'; });
-  document.getElementById('assyrian').addEventListener('click', () => { location.hash = 'kraken'; });
+  // Pressing the carving opens the story of Tiamat; the space around it goes back to the kraken. The story leads back to the carving
+  document.getElementById('assyrian').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'tiamat' : 'kraken'; });
+  document.getElementById('tiamat').addEventListener('click', () => { location.hash = 'assyrian'; });
   document.getElementById('hallbird').addEventListener('click', e => { e.stopPropagation(); location.hash = 'evening'; });
   document.getElementById('evening').addEventListener('click', e => { if (!e.target.closest('#eveningplay')) location.hash = 'hall'; });
   document.getElementById('hallbird2').addEventListener('click', e => { e.stopPropagation(); location.hash = 'astral'; });
@@ -2315,7 +2336,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2375,6 +2396,7 @@ body.on-way #logo{display:none}
     document.getElementById('bubble').hidden = v !== '#bubble';
     document.getElementById('kraken').hidden = v !== '#kraken';
     document.getElementById('assyrian').hidden = v !== '#assyrian';
+    document.getElementById('tiamat').hidden = v !== '#tiamat';
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
