@@ -2775,6 +2775,8 @@ body.on-way #logo{display:none}
   fl.innerHTML = spots.map(() => '<button class="flower" type="button" aria-label="Back to the hallway"></button>').join('');
   const fbtns = [...fl.children];
   fbtns.forEach(b => b.addEventListener('click', () => { location.hash = 'hall'; }));
+  // Pressing anywhere on the desk, apart from the drawer, the inkwell and Lulu's letters, goes back to the hallway
+  bpic.addEventListener('click', e => { if (e.target.closest('#drawer, #inkwell, #luluslot, #inklabel, .flbtn')) return; location.hash = 'hall'; });
   const placeFlowers = () => {
     const W = bpic.clientWidth, H = bpic.clientHeight, k = Math.max(W / BW, H / BH);
     const ox = (W - BW * k) / 2, oy = (H - BH * k) / 2;
