@@ -3998,7 +3998,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const st = document.getElementById('recst'), ctl = document.getElementById('recctl'), file = document.getElementById('recfile'), au = document.getElementById('recaudio');
   let items = [], cur = 0, owner = false, doc = null, started = false;
   // On GitHub there is no storage, so the recordings are files beside the page
-  const BAKED_RECORDINGS = [{ id: 'rec1.m4a', title: '12 December 2026' }];
+  const BAKED_RECORDINGS = [{ id: 'rec2.m4a', title: '13 December 2026' }];
   const src = id => id.includes('.') ? id : '/_blob/' + id;
   const fmt = d => { try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
   const render = () => {
