@@ -691,6 +691,13 @@ body.on-way #logo{display:none}
 #martini .frame::before,#martini .frame::after{display:none!important}
 #martini .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #martini .pic img{object-fit:contain!important}
+#papua{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#papua > *:not(.dreambg){position:relative;z-index:1}
+#papua .frame{height:min(95svh,calc(97vw*1216/1621))!important;width:auto!important;aspect-ratio:1621/1216;max-width:97vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#papua .frame::before,#papua .frame::after{display:none!important}
+#papua .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#papua .pic img{object-fit:contain!important}
+#bird{cursor:pointer}
 #studioone{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #studioone > *:not(.dreambg){position:relative;z-index:1}
 #studioone .frame{height:min(80svh,calc(90vw*447/447))!important;width:auto!important;aspect-ratio:447/447;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1118,7 +1125,7 @@ body.on-way #logo{display:none}
       <img class="bird2" id="bird2" src="bird2.jpg" alt="A hand-coloured plate of two birds of paradise on a branch, one with a long cascade of golden plumes, titled Paradisea apoda" width="1200" height="1600">
       <img class="bird2" src="bird3.jpg" alt="A hand-coloured plate of two dark birds of paradise facing each other on a rock among ferns and palms, each with six long wire plumes tipped with small black flags, signed and dated March 1879" width="1200" height="1600">
       <img class="bird2" src="bird4.jpg" alt="A hand-coloured plate of a dark bird of paradise with a long curved bill and a long russet tail, perched on a crooked branch" width="1200" height="1600">
-      <button class="door" id="birdbtn" type="button" aria-label="Back to the hall" style="inset:0;width:100%;height:100%"></button>
+      <button class="door" id="birdbtn" type="button" aria-label="The bird of paradise: a map of Papua New Guinea, where they live" style="inset:0;width:100%;height:100%"></button>
     </div>
   </div>
 </main>
@@ -1738,6 +1745,14 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="shaolin.jpg" draggable="false" alt="The record cover of Shaolin Soul Episode 2: a black and white photograph of a young man in a leather jacket smoking in a doorway on a city street at night, with the title in yellow" width="447" height="447">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="papua" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="papua.jpg" draggable="false" alt="A hand-drawn map of Papua New Guinea in black ink with red lettering: the highlands and mountains, the Sepik river, New Britain, New Ireland and Bougainville, the Bismarck and Solomon seas and the Gulf of Papua, with a compass rose" width="1621" height="1216">
     </div>
   </div>
 </main>
@@ -2633,7 +2648,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#papua', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -2673,6 +2688,7 @@ body.on-way #logo{display:none}
     document.getElementById('lionflag').hidden = v !== '#lionflag';
     document.getElementById('martini').hidden = v !== '#martini';
     document.getElementById('studioone').hidden = v !== '#studioone';
+    document.getElementById('papua').hidden = v !== '#papua';
     document.getElementById('shaolin').hidden = v !== '#shaolin';
     document.getElementById('brickwall').hidden = v !== '#brickwall';
     document.getElementById('lake').hidden = v !== '#lake';
@@ -2894,7 +2910,10 @@ body.on-way #logo{display:none}
     painting.style.left = (ox + 267 * k) + 'px'; painting.style.top = (oy + 218 * k) + 'px';
     painting.style.width = (40 * k) + 'px'; painting.style.height = (124 * k) + 'px';
   };
-  document.getElementById('birdbtn').addEventListener('click', () => { location.hash = 'hall'; });
+  // Any of the birds of paradise leads to the map of Papua New Guinea; the space around the plate goes back to the hall. The map leads back to the birds
+  document.getElementById('birdbtn').addEventListener('click', e => { e.stopPropagation(); location.hash = 'papua'; });
+  document.getElementById('bird').addEventListener('click', e => { if (!e.target.closest('#birdbtn, .place')) location.hash = 'hall'; });
+  document.getElementById('papua').addEventListener('click', () => { location.hash = 'bird'; });
   // Every two minutes the next bird fades in
   setInterval(() => showBird(birdTurn + 1, true), 120000);
   const paintingObs = new ResizeObserver(placePainting);
@@ -4324,7 +4343,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#papua', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
