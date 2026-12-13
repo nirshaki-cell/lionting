@@ -315,6 +315,18 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #grotto .frame::before,#grotto .frame::after{display:none!important}
 #grotto .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #grotto .pic img{object-fit:contain!important}
+#gnote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
+#gnote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#gnotebox{position:absolute;left:30%;right:30%;top:13%;bottom:13%;display:flex;flex-direction:column;cursor:auto}
+#gnotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,2.1vmin + 6px,26px)/1.6 "Cormorant",Georgia,serif;color:#24402a;overflow:auto}
+#gnotetext::placeholder{color:#7f9a86;font-style:italic}
+#gnoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#24402a;white-space:pre-wrap;cursor:pointer}
+#gnoteedit{position:absolute;right:28%;bottom:12%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #628764;background:#eef6ee;color:#24402a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
+#gnoteedit:hover{opacity:1}
+#gnoteedit[hidden]{display:none}
+#gnoteedit:focus-visible{outline:2px solid #24402a;outline-offset:2px}
+#gnotest{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#5d7d61;min-height:1.2em}
+@media (max-aspect-ratio:3/4){#gnotebox{left:14%;right:14%;top:10%;bottom:10%}#gnoteedit{right:12%;bottom:9%}}
 #tiamat{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #tiamat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #tiamatbox{position:absolute;left:27%;right:27%;top:12%;bottom:12%;overflow:auto;padding:.4em .3em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#24402a}
@@ -1647,6 +1659,16 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="gnote" hidden>
+  <img src="nouveauframe.jpg" draggable="false" alt="">
+  <div id="gnotebox">
+    <textarea id="gnotetext" readonly aria-label="A message in the grotto" hidden></textarea>
+    <div id="gnoteread"></div>
+    <p id="gnotest" role="status" aria-live="polite"></p>
+  </div>
+  <button id="gnoteedit" type="button" aria-label="Write the message" title="Write the message" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button>
+</main>
+
 <main class="stage" id="grotto" hidden>
   <div class="frame">
     <div class="pic">
@@ -2426,7 +2448,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2492,6 +2514,7 @@ body.on-way #logo{display:none}
     document.getElementById('wisteria').hidden = v !== '#wisteria';
     document.getElementById('seacave').hidden = v !== '#seacave';
     document.getElementById('grotto').hidden = v !== '#grotto';
+    document.getElementById('gnote').hidden = v !== '#gnote';
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
@@ -3274,7 +3297,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('wisteria').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'seacave' : 'bonsai'; });
   // The sea cave leads on into the grotto; the space around it goes back to the maple. The grotto leads back to the sea cave
   document.getElementById('seacave').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'grotto' : 'wisteria'; });
-  document.getElementById('grotto').addEventListener('click', () => { location.hash = 'seacave'; });
+  // The grotto leads on to Nir's message; the space around it goes back to the sea cave
+  document.getElementById('grotto').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'gnote' : 'seacave'; });
   const placeLamp = () => {
     const W = rpic.clientWidth, H = rpic.clientHeight, k = Math.max(W / 1250, H / 1000);
     const ox = (W - 1250 * k) * .5, oy = (H - 1000 * k) * .55;
@@ -3875,6 +3899,63 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     }, () => {});
   };
   const check = () => { if (location.hash === '#intro') start(); };
+  window.addEventListener('hashchange', check); check();
+}
+</script>
+<script>
+{
+  // The message page after the grotto: only the owner can write in it (it saves as they type); everyone else reads it.
+  // On GitHub there is no storage, so the message is written into the page here.
+  const BAKED_GNOTE = "";
+  const sec = document.getElementById('gnote'), ta = document.getElementById('gnotetext'), st = document.getElementById('gnotest');
+  const rd = document.getElementById('gnoteread'), pen = document.getElementById('gnoteedit');
+  const setRich = (el, str) => {
+    el.textContent = '';
+    String(str || '').split(/(\*[^*\n]+\*)/).forEach(part => {
+      if (/^\*[^*\n]+\*$/.test(part)) { const em = document.createElement('em'); em.textContent = part.slice(1, -1); el.append(em); }
+      else if (part) el.append(document.createTextNode(part));
+    });
+  };
+  // Pressing the page (but not while writing) goes back to the grotto
+  sec.addEventListener('click', e => { if (e.target.closest('#gnoteedit') || (!ta.hidden && e.target === ta)) return; location.hash = 'grotto'; });
+  let started = false, doc = null, owner = false, timer = null, last = null;
+  const save = async () => {
+    if (!owner || !doc || ta.value === last) return;
+    const v = ta.value;
+    try { await doc.set({ text: v, updatedAt: new Date().toISOString() }); last = v; st.textContent = 'Saved.'; }
+    catch (e) { st.textContent = 'Couldn’t save just now. Keep typing and it will try again.'; }
+  };
+  ta.addEventListener('input', () => { if (!owner) return; st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, 1200); });
+  ta.addEventListener('blur', () => { if (owner) { clearTimeout(timer); save(); } });
+  const start = async () => {
+    if (started) return; started = true;
+    const use = n => { try { return window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
+    const db = await use('db');
+    const user = await use('user');
+    owner = user ? ((await user.isOwner()) ?? false) : false;
+    if (!db) { setRich(rd, BAKED_GNOTE); return; }
+    doc = db.doc('myletter/grottonote');
+    if (owner) {
+      ta.readOnly = false; ta.placeholder = 'Write your message here…';
+      pen.hidden = false;
+      const setEdit = on => {
+        ta.hidden = !on; rd.hidden = on;
+        pen.setAttribute('aria-label', on ? 'Finish writing' : 'Write the message'); pen.title = pen.getAttribute('aria-label');
+        st.textContent = on ? 'Only you can type here. It saves as you write. Press the pen again when you’re done.' : '';
+        if (on) ta.focus(); else { clearTimeout(timer); save(); setRich(rd, ta.value); }
+      };
+      pen.addEventListener('click', e => { e.stopPropagation(); setEdit(ta.hidden); });
+      window.addEventListener('hashchange', () => { if (location.hash !== '#gnote' && !ta.hidden) setEdit(false); });
+    }
+    doc.onSnapshot(snap => {
+      const d = snap.exists ? (snap.data() || {}) : {};
+      const v = typeof d.text === 'string' ? d.text : '';
+      last = v;
+      if (document.activeElement !== ta) ta.value = v;
+      setRich(rd, v);
+    }, () => {});
+  };
+  const check = () => { if (location.hash === '#gnote') start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
