@@ -406,6 +406,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #lionflag .frame::before,#lionflag .frame::after{display:none!important}
 #lionflag .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #lionflag .pic img{object-fit:contain!important}
+#lionflag .pic{position:relative}
+#lionflag .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
+#lionflag .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 .dogbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .frame.small{width:min(95vw,981px);height:auto;aspect-ratio:480/270}
 #pattern{position:fixed;inset:0;padding:0;cursor:pointer;background:#0f1a2c url(pattern_tile.jpg) center top / auto 100% repeat}
@@ -1642,6 +1645,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="lionflag.jpg" draggable="false" alt="A flag in green, gold and red stripes with a crowned lion walking forward, carrying a staff topped with a cross and tied with ribbons" width="525" height="350">
+      <a class="piclink" href="https://www.youtube.com/watch?v=D4nox3QOYvc&amp;list=RD1OOIDREsB9E&amp;index=12" target="lulumusic" rel="noopener" aria-label="The lion flag: plays a tune on YouTube (opens in the music tab)"></a>
     </div>
   </div>
 </main>
@@ -3184,7 +3188,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('puddy').addEventListener('click', () => { location.hash = 'hero'; });
   document.getElementById('dogaround').addEventListener('click', () => { location.hash = 'cottage'; });
   // The far-left cushion in the tree house leads to the flag with the crowned lion, which leads back to the tree house
-  document.getElementById('lionflag').addEventListener('click', () => { location.hash = 'treeinside'; });
+  // The flag itself plays a tune; the space around it goes back to the tree house
+  document.getElementById('lionflag').addEventListener('click', e => { if (e.target.closest('.piclink')) return; location.hash = 'treeinside'; });
   // The blue around the picture also leads back out to the cottage
   document.getElementById('dog').addEventListener('click', e => { if (!e.target.closest('.frame')) location.hash = 'cottage'; });
   // In her room, the hanging lamp leads back to the dog
