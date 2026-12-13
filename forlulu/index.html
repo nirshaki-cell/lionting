@@ -291,6 +291,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #assyrian .frame::before,#assyrian .frame::after{display:none!important}
 #assyrian .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #assyrian .pic img{object-fit:contain!important}
+#school{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#school > *:not(.dreambg){position:relative;z-index:1}
+#school .frame{height:min(80svh,calc(90vw*400/400))!important;width:auto!important;aspect-ratio:400/400;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#school .frame::before,#school .frame::after{display:none!important}
+#school .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#school .pic img{object-fit:contain!important}
 #bonsai{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #bonsai > *:not(.dreambg){position:relative;z-index:1}
 #bonsai .frame{height:min(95svh,calc(97vw*800/1200))!important;width:auto!important;aspect-ratio:1200/800;max-width:97vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1693,6 +1699,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="school" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="school.jpg" draggable="false" alt="Fitzjohn's Primary School in the snow: a Victorian stone building with tall Gothic windows and a little red-roofed turret, a bare birch tree in front and snow on the roofs and ground" width="400" height="400">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="bonsai" hidden>
   <div class="frame">
     <div class="pic">
@@ -2219,7 +2233,19 @@ body.on-way #logo{display:none}
     win2.style.left = (ox + 490 * k) + 'px'; win2.style.top = (oy + 313 * k) + 'px';
     win2.style.width = (25 * k) + 'px'; win2.style.height = (30 * k) + 'px';
   };
-  document.getElementById('pattern').addEventListener('click', () => { location.hash = 'cottage'; });
+  // The red flowers on the right-hand side of the wallpaper lead to Fitzjohn's Primary School in the snow; anywhere else goes back to the cottage.
+  // The wallpaper tile (1378 x 1086) fills the height and is centred, so each press is turned back into a place on the tile.
+  const patSec = document.getElementById('pattern');
+  const onPatFlower = e => {
+    const r = patSec.getBoundingClientRect(), H = r.height, T = H * 1378 / 1086, x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < r.width / 2) return false;
+    const tx = ((((x - (r.width / 2 - T / 2)) / T) % 1) + 1) % 1, ty = y / H;
+    return [[0.096, 0.16], [0.597, 0.16], [0.349, 0.66], [0.848, 0.66]].some(([cx, cy]) =>
+      [-1, 0, 1].some(k => { const dx = (tx - cx - k) / 0.11, dy = (ty - cy) / 0.13; return dx * dx + dy * dy <= 1; }));
+  };
+  patSec.addEventListener('click', e => { location.hash = onPatFlower(e) ? 'school' : 'cottage'; });
+  patSec.addEventListener('mousemove', e => { patSec.style.cursor = onPatFlower(e) ? 'pointer' : ''; });
+  document.getElementById('school').addEventListener('click', () => { location.hash = 'pattern'; });
   // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
   document.getElementById('ladybtn').addEventListener('click', () => { location.hash = 'pattern'; });
   // keep the round portrait's pressable area on the circle as the crop changes
@@ -2448,7 +2474,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2511,6 +2537,7 @@ body.on-way #logo{display:none}
     document.getElementById('tiamat').hidden = v !== '#tiamat';
     document.getElementById('farmroad').hidden = v !== '#farmroad';
     document.getElementById('bonsai').hidden = v !== '#bonsai';
+    document.getElementById('school').hidden = v !== '#school';
     document.getElementById('wisteria').hidden = v !== '#wisteria';
     document.getElementById('seacave').hidden = v !== '#seacave';
     document.getElementById('grotto').hidden = v !== '#grotto';
@@ -4047,7 +4074,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
