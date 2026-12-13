@@ -309,6 +309,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #seacave .frame::before,#seacave .frame::after{display:none!important}
 #seacave .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #seacave .pic img{object-fit:contain!important}
+#grotto{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#grotto > *:not(.dreambg){position:relative;z-index:1}
+#grotto .frame{height:min(95svh,calc(95vw*1100/1100))!important;width:auto!important;aspect-ratio:1100/1100;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#grotto .frame::before,#grotto .frame::after{display:none!important}
+#grotto .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#grotto .pic img{object-fit:contain!important}
 #tiamat{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #tiamat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #tiamatbox{position:absolute;left:27%;right:27%;top:12%;bottom:12%;overflow:auto;padding:.4em .3em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#24402a}
@@ -1641,6 +1647,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="grotto" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="grotto.jpg" draggable="false" alt="Inside a dark sea grotto, a narrow channel of glowing green water runs between wet rock ledges towards a bright opening at the far end" width="1100" height="1100">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="seacave" hidden>
   <div class="frame">
     <div class="pic">
@@ -2412,7 +2426,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2477,6 +2491,7 @@ body.on-way #logo{display:none}
     document.getElementById('bonsai').hidden = v !== '#bonsai';
     document.getElementById('wisteria').hidden = v !== '#wisteria';
     document.getElementById('seacave').hidden = v !== '#seacave';
+    document.getElementById('grotto').hidden = v !== '#grotto';
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
@@ -3257,7 +3272,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('bonsai').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'wisteria' : 'herroom'; });
   // The red maple leads on to the sea cave; the space around it goes back to the magenta bonsai. The cave leads back to the maple
   document.getElementById('wisteria').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'seacave' : 'bonsai'; });
-  document.getElementById('seacave').addEventListener('click', () => { location.hash = 'wisteria'; });
+  // The sea cave leads on into the grotto; the space around it goes back to the maple. The grotto leads back to the sea cave
+  document.getElementById('seacave').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'grotto' : 'wisteria'; });
+  document.getElementById('grotto').addEventListener('click', () => { location.hash = 'seacave'; });
   const placeLamp = () => {
     const W = rpic.clientWidth, H = rpic.clientHeight, k = Math.max(W / 1250, H / 1000);
     const ox = (W - 1250 * k) * .5, oy = (H - 1000 * k) * .55;
@@ -3949,7 +3966,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
