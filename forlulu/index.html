@@ -896,7 +896,14 @@ body.on-way #logo{display:none}
 #bedroom .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bedroom .pic img{object-position:50% 58%}
 #bedroom .bdsvg{position:absolute;z-index:2;pointer-events:none}
-#bddoors,#bdbed{fill:transparent;pointer-events:all;cursor:pointer}
+#bddoors,#bdbed,#bdmirror{fill:transparent;pointer-events:all;cursor:pointer}
+#bdmirror:focus{outline:none}#bdmirror:focus-visible{stroke:#fff8;stroke-width:3}
+#vanity{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#vanity > *:not(.dreambg){position:relative;z-index:1}
+#vanity .frame{height:min(95svh,calc(94vw*1400/980))!important;width:auto!important;aspect-ratio:980/1400;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#vanity .frame::before,#vanity .frame::after{display:none!important}
+#vanity .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#vanity .pic img{object-fit:contain!important}
 #bdbed:focus{outline:none}#bdbed:focus-visible{stroke:#fff8;stroke-width:3}
 #venus{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #venus > *:not(.dreambg){position:relative;z-index:1}
@@ -1295,7 +1302,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="bedroom.jpg" draggable="false" alt="An Art Nouveau bedroom with green and blue painted panels of flowers, a stained-glass window, a raspberry velvet chaise longue, a Tiffany lamp and a wooden bed with a purple embroidered cover" width="800" height="800">
-      <svg class="bdsvg" id="bdsvg" viewBox="0 0 800 800"><polygon id="bddoors" points="556,228 600,214 646,206 646,556 560,556" role="button" tabindex="0" aria-label="The doors"/><polygon id="bdbed" points="366,545 470,548 590,556 700,522 728,418 800,400 800,800 562,800 548,650 376,700" role="button" tabindex="0" aria-label="The bed"/></svg>
+      <svg class="bdsvg" id="bdsvg" viewBox="0 0 800 800"><polygon id="bddoors" points="556,228 600,214 646,206 646,556 560,556" role="button" tabindex="0" aria-label="The doors"/><polygon id="bdmirror" points="0,335 40,326 78,334 82,358 118,366 126,470 0,472" role="button" tabindex="0" aria-label="The mirror on the dressing table"/><polygon id="bdbed" points="366,545 470,548 590,556 700,522 728,418 800,400 800,800 562,800 548,650 376,700" role="button" tabindex="0" aria-label="The bed"/></svg>
     </div>
   </div>
 </main>
@@ -1701,6 +1708,14 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="maple.jpg" draggable="false" alt="A Japanese maple bonsai in brilliant red autumn leaves, in a shallow stone-coloured tray with moss and fallen leaves, against a whitewashed brick wall" width="1400" height="1400">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="vanity" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="vanity.jpg" draggable="false" alt="A painting of a young woman in a pink satin gown leaning to kiss her own reflection in a tall gilded mirror, in a room with blue damask walls and a vase of flowers on a gilt table" width="980" height="1400">
     </div>
   </div>
 </main>
@@ -2476,7 +2491,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2540,6 +2555,7 @@ body.on-way #logo{display:none}
     document.getElementById('farmroad').hidden = v !== '#farmroad';
     document.getElementById('bonsai').hidden = v !== '#bonsai';
     document.getElementById('school').hidden = v !== '#school';
+    document.getElementById('vanity').hidden = v !== '#vanity';
     document.getElementById('wisteria').hidden = v !== '#wisteria';
     document.getElementById('seacave').hidden = v !== '#seacave';
     document.getElementById('grotto').hidden = v !== '#grotto';
@@ -2607,7 +2623,10 @@ body.on-way #logo{display:none}
   };
   document.getElementById('farroom').addEventListener('click', e => { e.stopPropagation(); throughDoor(); });
   // The bedroom: the doors lead to the moon lady, the bed to Beardsley's Venus, everywhere else back to the hall
-  document.getElementById('bedroom').addEventListener('click', e => { location.hash = e.target.closest('#bddoors') ? 'moonlady' : e.target.closest('#bdbed') ? 'venus' : 'hall'; });
+  document.getElementById('bedroom').addEventListener('click', e => { location.hash = e.target.closest('#bddoors') ? 'moonlady' : e.target.closest('#bdbed') ? 'venus' : e.target.closest('#bdmirror') ? 'vanity' : 'hall'; });
+  // The mirror on the dressing table leads to the woman kissing her reflection, which leads back to the bedroom
+  document.getElementById('bdmirror').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'vanity'; } });
+  document.getElementById('vanity').addEventListener('click', () => { location.hash = 'bedroom'; });
   document.getElementById('bdbed').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'venus'; } });
   // Venus: the word Venus leads to The Kiss, everywhere else back to the bedroom; The Kiss leads back to Venus
   document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('#venusword') ? 'kiss' : 'bedroom'; });
@@ -4078,7 +4097,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
