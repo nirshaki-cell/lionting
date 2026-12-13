@@ -297,6 +297,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #school .frame::before,#school .frame::after{display:none!important}
 #school .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #school .pic img{object-fit:contain!important}
+#school .pic{position:relative}
+#school .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
+#school .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 #bonsai{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #bonsai > *:not(.dreambg){position:relative;z-index:1}
 #bonsai .frame{height:min(95svh,calc(97vw*800/1200))!important;width:auto!important;aspect-ratio:1200/800;max-width:97vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1703,6 +1706,7 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="school.jpg" draggable="false" alt="Fitzjohn's Primary School in the snow: a Victorian stone building with tall Gothic windows and a little red-roofed turret, a bare birch tree in front and snow on the roofs and ground" width="400" height="400">
+      <a class="piclink" href="https://www.theguardian.com/books/article/2024/jul/07/sandy-brownjohn-obituary" target="_blank" rel="noopener" aria-label="The school: opens Sandy Brownjohn's obituary in The Guardian in a new tab"></a>
     </div>
   </div>
 </main>
@@ -2245,7 +2249,8 @@ body.on-way #logo{display:none}
   };
   patSec.addEventListener('click', e => { location.hash = onPatFlower(e) ? 'school' : 'cottage'; });
   patSec.addEventListener('mousemove', e => { patSec.style.cursor = onPatFlower(e) ? 'pointer' : ''; });
-  document.getElementById('school').addEventListener('click', () => { location.hash = 'pattern'; });
+  // The school photo opens Sandy Brownjohn's obituary in The Guardian; the space around it goes back to the flowers
+  document.getElementById('school').addEventListener('click', e => { if (e.target.closest('.piclink')) return; location.hash = 'pattern'; });
   // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
   document.getElementById('ladybtn').addEventListener('click', () => { location.hash = 'pattern'; });
   // keep the round portrait's pressable area on the circle as the crop changes
