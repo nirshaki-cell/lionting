@@ -921,6 +921,12 @@ body.on-way #logo{display:none}
 #beingtime .frame::before,#beingtime .frame::after{display:none!important}
 #beingtime .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #beingtime .pic img{object-fit:contain!important}
+#hut{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#hut > *:not(.dreambg){position:relative;z-index:1}
+#hut .frame{height:min(95svh,calc(96vw*602/920))!important;width:auto!important;aspect-ratio:920/602;max-width:96vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#hut .frame::before,#hut .frame::after{display:none!important}
+#hut .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#hut .pic img{object-fit:contain!important}
 #spaniel{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #spaniel > *:not(.dreambg){position:relative;z-index:1}
 #spaniel .frame{height:min(97svh,calc(98vw*559/940))!important;width:auto!important;aspect-ratio:940/559;max-width:98vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1741,6 +1747,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="hut" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="hut.jpg" draggable="false" alt="A black and white photograph of Martin Heidegger as an old man in a hat and suit, holding a walking stick, standing on the grass before the open door of his wooden-shingled hut" width="920" height="602">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="beingtime" hidden>
   <div class="frame">
     <div class="pic">
@@ -2557,7 +2571,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -2626,6 +2640,7 @@ body.on-way #logo{display:none}
     document.getElementById('spaniel').hidden = v !== '#spaniel';
     document.getElementById('benjamin').hidden = v !== '#benjamin';
     document.getElementById('beingtime').hidden = v !== '#beingtime';
+    document.getElementById('hut').hidden = v !== '#hut';
     document.getElementById('wisteria').hidden = v !== '#wisteria';
     document.getElementById('seacave').hidden = v !== '#seacave';
     document.getElementById('grotto').hidden = v !== '#grotto';
@@ -2828,7 +2843,9 @@ body.on-way #logo{display:none}
   // The globe light leads to Walter Benjamin's Berlin Childhood, which leads back to the room
   // Berlin Childhood leads on to Being and Time; the space around it goes back to the room. Being and Time leads back to Berlin Childhood
   document.getElementById('benjamin').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'beingtime' : 'doorway'; });
-  document.getElementById('beingtime').addEventListener('click', () => { location.hash = 'benjamin'; });
+  // Being and Time leads on to the photograph of Heidegger at his hut; the space around it goes back to Berlin Childhood. The hut leads back to Being and Time
+  document.getElementById('beingtime').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'hut' : 'benjamin'; });
+  document.getElementById('hut').addEventListener('click', () => { location.hash = 'beingtime'; });
   document.getElementById('spaniel').addEventListener('click', () => { location.hash = 'doorway'; });
   document.getElementById('lampshade').addEventListener('click', () => { location.hash = 'hall'; });
   const placeRug = () => {
@@ -4179,7 +4196,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
