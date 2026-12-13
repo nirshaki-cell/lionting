@@ -297,6 +297,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #school .pic{position:relative}
 #school .piclink{position:absolute;inset:0;z-index:2;cursor:pointer}
 #school .piclink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
+#rose{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;background:#fbe4e0!important;overflow:hidden}
+#rose[hidden]{display:none!important}
+#rose iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#roseback{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;z-index:2}
+#roseback:focus-visible{outline:3px solid #24402a;outline-offset:-6px}
 #bonsai{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #bonsai > *:not(.dreambg){position:relative;z-index:1}
 #bonsai .frame{height:min(95svh,calc(97vw*800/1200))!important;width:auto!important;aspect-ratio:1200/800;max-width:97vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1831,6 +1836,11 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="rose" hidden>
+  <iframe src="rose.html" title="A rose growing from a seed into full bloom" loading="lazy" tabindex="-1"></iframe>
+  <button id="roseback" type="button" aria-label="Back to the message"></button>
+</main>
+
 <main class="stage" id="bonsai" hidden>
   <div class="frame">
     <div class="pic">
@@ -2365,6 +2375,8 @@ body.on-way #logo{display:none}
   // The school photo opens Sandy Brownjohn's obituary in The Guardian; the note and the space around it go back to the woman in the window
   // (not to the flowers, which would only lead straight back here)
   document.getElementById('school').addEventListener('click', e => { if (e.target.closest('.piclink')) return; location.hash = 'lady'; });
+  // The rose growing from a seed: pressing anywhere goes back to the message after Heidegger's hut
+  document.getElementById('roseback').addEventListener('click', () => { location.hash = 'hnote'; });
   // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
   document.getElementById('ladybtn').addEventListener('click', () => { location.hash = 'pattern'; });
   // keep the round portrait's pressable area on the circle as the crop changes
@@ -2593,7 +2605,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -2657,6 +2669,7 @@ body.on-way #logo{display:none}
     document.getElementById('tornado').hidden = v !== '#tornado';
     document.getElementById('bonsai').hidden = v !== '#bonsai';
     document.getElementById('school').hidden = v !== '#school';
+    document.getElementById('rose').hidden = v !== '#rose';
     document.getElementById('vanity').hidden = v !== '#vanity';
     document.getElementById('doorway').hidden = v !== '#doorway';
     document.getElementById('spaniel').hidden = v !== '#spaniel';
@@ -4146,8 +4159,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       else if (part) el.append(document.createTextNode(part));
     });
   };
-  // Pressing the page (but not while writing) goes back to the hut
-  sec.addEventListener('click', e => { if (e.target.closest('#hnoteedit') || (!ta.hidden && e.target === ta)) return; location.hash = 'hut'; });
+  // Pressing the message opens the rose growing from a seed; pressing the rest of the page (but not while writing) goes back to the hut
+  sec.addEventListener('click', e => { if (e.target.closest('#hnoteedit') || (!ta.hidden && e.target === ta)) return; location.hash = (!rd.hidden && e.target.closest('#hnoteread') && rd.textContent.trim()) ? 'rose' : 'hut'; });
   let started = false, doc = null, owner = false, timer = null, last = null;
   const save = async () => {
     if (!owner || !doc || ta.value === last) return;
@@ -4557,7 +4570,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 L12 4 L21 11.5 M5.5 9.6 V20 H18.5 V9.6 M10 20 V14.5 H14 V20" fill="none" stroke="#3d6b4c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lost? Back to the cottage</span>';
   document.body.append(btn);
   // Pages where lingering is natural, or where home is already in reach
-  const CALM = ['', '#welcome', '#intro', '#cottage', '#info', '#front', '#letter', '#page', '#fromlulu', '#recorder', '#inside'];
+  const CALM = ['', '#welcome', '#rose', '#intro', '#cottage', '#info', '#front', '#letter', '#page', '#fromlulu', '#recorder', '#inside'];
   const LINGER = 45000, MISSES = 3;
   let timer = 0, misses = 0;
   const hide = () => { btn.classList.remove('on'); btn.tabIndex = -1; };

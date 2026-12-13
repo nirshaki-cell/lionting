@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From seed to rose</title>
+<meta name="claude:search" content="A looping animation of a rose growing from a seed into full bloom, shown as a cross-section of the earth with roots below and the stem, leaves, bud and opening petals above. No text or controls, just the plant and the soil on a plain background. A plant life-cycle time-lapse.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbe4e0,#1c1320);--ink:light-dark(#2a1420,#f6e7ea);--soft:light-dark(#6b4a55,#c9adb6);--sky1:light-dark(#fde9dc,#2a1a33);--sky2:light-dark(#f6c9c9,#140d1a);--soil:light-dark(#6b4430,#3a2419);--soil2:light-dark(#4e3022,#26170f);--rose:#d42645;--leaf:#3f8a3a;--leafd:#2a6427;}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font:500 clamp(32px,6vw,50px)/1.05 Fraunces,Georgia,serif;margin:0}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100vh;display:grid;place-items:center;padding:16px}
+.stage{width:100%;display:grid;place-items:center}
+svg#art{width:100%;max-width:520px;height:auto;max-height:94vh;display:block;overflow:visible}
+</style>
+<main>
+  <div class="stage">
+    <svg id="art" viewBox="0 0 400 600" role="img" aria-label="Animated rose growing from a seed to a full bloom">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky1)"/>
+        </linearGradient>
+        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--soil)"/><stop offset="1" style="stop-color:var(--soil2)"/>
+        </linearGradient>
+        <linearGradient id="pet" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#7a0b24"/><stop offset=".55" stop-color="#c81d3e"/><stop offset="1" stop-color="#ec4a5f"/>
+        </linearGradient>
+        <linearGradient id="petIn" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#5c0619"/><stop offset="1" stop-color="#b3173a"/>
+        </linearGradient>
+      </defs>
+            <rect x="-2000" y="430" width="4400" height="170" fill="url(#soil)"/><rect x="-2000" y="430" width="4400" height="7" fill="#5a8a3c" opacity=".85"/>
+      <path d="M-400 430 Q-340 422 -280 430 T-160 429 T0 430 Q60 422 120 430 T240 429 T400 430 T640 429 T800 430 V438 H-400Z" fill="#5a8a3c" opacity=".85"/>
+      <g fill="#000" opacity=".18">
+        <ellipse cx="60" cy="480" rx="9" ry="5"/><ellipse cx="330" cy="500" rx="12" ry="6"/><ellipse cx="120" cy="560" rx="7" ry="4"/><ellipse cx="290" cy="565" rx="8" ry="4"/><ellipse cx="350" cy="455" rx="5" ry="3"/>
+      </g>
+      <g id="roots" fill="none" stroke="#e9d8c0" stroke-linecap="round"></g>
+      <path id="stem" fill="none" stroke="#3f8a3a" stroke-width="6" stroke-linecap="round"/>
+      <g id="thorns" fill="#7a4a2a"></g>
+      <g id="leaves"></g>
+      <g id="seed">
+        <ellipse id="seedL" rx="11" ry="14" fill="#a5733f" stroke="#6b4626" stroke-width="2"/>
+        <ellipse id="seedR" rx="11" ry="14" fill="#a5733f" stroke="#6b4626" stroke-width="2"/>
+      </g>
+      <g id="flower">
+        <g id="sepals" fill="#3f8a3a"></g>
+        <g id="petals"></g>
+        <path id="swirl" fill="none" stroke="#4a0414" stroke-width="2" stroke-linecap="round" d="M0,0 c3,-1 4,3 1,5 c-5,3 -9,-3 -6,-8 c4,-6 13,-4 14,4"/>
+      </g>
+      <g id="bud">
+        <path d="M0,6 C-15,0 -13,-24 0,-34 C13,-24 15,0 0,6Z" fill="#c81d3e"/>
+        <path d="M0,6 C-16,-2 -14,-18 -3,-30 C-6,-14 -4,-4 0,6Z M0,6 C16,-2 14,-18 3,-30 C6,-14 4,-4 0,6Z M0,6 C-8,-6 -6,-16 0,-22 C6,-16 8,-6 0,6Z" fill="#3f8a3a"/>
+      </g>
+    </svg>
+  </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+const clamp=x=>Math.max(0,Math.min(1,x)), ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+const DUR=16000;
+
+
+/* roots */
+const ROOTS=['M200,478 C198,505 204,530 199,575','M200,490 C188,505 172,512 160,530','M200,500 C214,512 228,518 240,540','M199,530 C190,545 182,548 176,565','M201,548 C210,556 218,560 222,580'];
+const roots=ROOTS.map((d,i)=>{const p=mk('path',{d,'stroke-width':i?1.8:3},$('roots'));const L=p.getTotalLength();p.style.strokeDasharray=L;return {p,L,a:.07+i*.03}});
+
+/* leaves */
+const leafSpots=[{f:.13,side:-1,cot:1},{f:.13,side:1,cot:1},{f:.34,side:-1},{f:.48,side:1},{f:.62,side:-1},{f:.75,side:1}];
+const leaflet=(x,y,rot,s,par)=>mk('path',{d:'M0,0 Q10,-8 22,0 Q10,8 0,0Z',transform:`translate(${x},${y}) rotate(${rot}) scale(${s})`,fill:'#3f8a3a',stroke:'#2a6427','stroke-width':.8},par);
+leafSpots.forEach(l=>{
+  l.g=mk('g',{},$('leaves'));
+  if(l.cot){mk('ellipse',{cx:9,cy:0,rx:10,ry:5.5,fill:'#6aa84f'},l.g);return}
+  mk('path',{d:'M0,0 L38,0',stroke:'#2a6427','stroke-width':2},l.g);
+  leaflet(36,0,0,1.15,l.g);leaflet(20,0,-55,.95,l.g);leaflet(20,0,55,.95,l.g);leaflet(8,0,-60,.7,l.g);leaflet(8,0,60,.7,l.g);
+});
+const thornF=[.27,.41,.55,.69,.82].map((f,i)=>({f,side:i%2?1:-1,el:mk('path',{d:'M0,-3 L7,-1 L0,3Z'},$('thorns'))}));
+
+/* flower */
+const RINGS=[{n:5,l:74,w:46},{n:5,l:62,w:40},{n:5,l:50,w:34},{n:4,l:38,w:28},{n:3,l:26,w:20}];
+const petals=[];
+RINGS.forEach((r,i)=>{for(let k=0;k<r.n;k++)petals.push({ring:i,ang:k*360/r.n+i*23,el:mk('path',{fill:i>2?'url(#petIn)':'url(#pet)',stroke:'#6e0a20','stroke-width':.8,'stroke-opacity':.5},$('petals'))})});
+const sepals=[0,72,144,216,288].map(a=>({a:a+36,el:mk('path',{d:'M0,0 C-7,-12 -4,-30 0,-42 C4,-30 7,-12 0,0Z'},$('sepals'))}));
+const petalD=(l,w)=>`M0,0 C${-w*.55},${-l*.25} ${-w*.62},${-l*.95} 0,${-l} C${w*.62},${-l*.95} ${w*.55},${-l*.25} 0,0Z`;
+
+const stem=$('stem'), seed=$('seed');
+let t=0, last=null, clock=0;
+
+function draw(){
+  const grow=ease(ramp(t,.12,.6)), sway=Math.sin(clock/900)*4*ramp(t,.3,.6);
+  /* seed */
+  const sw=1+.22*ramp(t,0,.06), cr=ramp(t,.07,.13);
+  $('seedL').setAttribute('transform',`translate(${200-cr*5},470) rotate(${-cr*18}) scale(${sw})`);
+  $('seedR').setAttribute('transform',`translate(${200+cr*5},470) rotate(${cr*18}) scale(${sw})`);
+  seed.style.opacity=1-.6*ramp(t,.5,.7);
+  /* roots */
+  roots.forEach(r=>{r.p.style.strokeDashoffset=r.L*(1-ease(ramp(t,r.a,r.a+.22)))});
+  /* stem */
+  const tx=200+sway, ty=160;
+  stem.setAttribute('d',`M200,468 C196,420 186,350 196,290 C204,240 ${208+sway*.5},200 ${tx},${ty}`);
+  const L=stem.getTotalLength();
+  stem.style.strokeDasharray=L;stem.style.strokeDashoffset=L*(1-grow);
+  stem.style.opacity=grow>0?1:0;
+  const at=f=>stem.getPointAtLength(L*f);
+  const tangent=f=>{const a=at(Math.max(0,f-.01)),b=at(Math.min(1,f+.01));return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
+  leafSpots.forEach(l=>{
+    const p=at(l.f), k=ease(ramp(grow,l.f+.02,l.f+.16)), base=tangent(l.f);
+    const rot=l.side<0?base-90-35:base+90+35-180;
+    const wob=Math.sin(clock/700+l.f*9)*3*ramp(t,.3,.6);
+    l.g.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${(l.side<0?rot+180:rot)+wob}) scale(${k*(l.cot?1:1.05)})`);
+    l.g.style.opacity=k>0?1:0;
+  });
+  thornF.forEach(th=>{const p=at(th.f), k=ramp(grow,th.f+.03,th.f+.1), r=tangent(th.f)+(th.side<0?-90:90);
+    th.el.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${r}) translate(2,0) scale(${k})`)});
+  /* bud and flower */
+  const tip=at(grow), bud=ease(ramp(t,.56,.7)), open=ease(ramp(t,.7,.96));
+  $('bud').setAttribute('transform',`translate(${tip.x},${tip.y}) rotate(${tangent(.99)+90}) scale(${bud*(1+open*.3)})`);
+  $('bud').style.opacity=bud>0?1-ramp(open,0,.25):0;
+  const fl=$('flower');
+  fl.setAttribute('transform',`translate(${tip.x},${tip.y-10*open}) scale(${.5+.5*open}) rotate(${sway*1.5})`);
+  fl.style.opacity=ramp(open,0,.12);
+  sepals.forEach(sp=>sp.el.setAttribute('transform',`rotate(${sp.a}) scale(${.4+.9*ramp(open,0,.4)})`));
+  petals.forEach(p=>{
+    const r=RINGS[p.ring], pi=ease(ramp(open,p.ring*.1,.45+p.ring*.11));
+    p.el.setAttribute('d',petalD(r.l*(.3+.7*pi),r.w*(.45+.55*pi)));
+    p.el.setAttribute('transform',`rotate(${p.ang+pi*12})`);
+  });
+  $('swirl').setAttribute('transform',`scale(${.6+.6*open}) rotate(${open*40})`);
+}
+
+const HOLD=3500/DUR;let u=0;
+function frame(now){
+  if(last!==null){const dt=now-last;clock+=dt;u+=dt/DUR;if(u>1+HOLD)u=0;t=Math.min(1,u)}
+  last=now;draw();requestAnimationFrame(frame);
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){t=1;draw()}else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
