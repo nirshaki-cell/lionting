@@ -291,6 +291,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #assyrian .frame::before,#assyrian .frame::after{display:none!important}
 #assyrian .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #assyrian .pic img{object-fit:contain!important}
+#bonsai{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#bonsai > *:not(.dreambg){position:relative;z-index:1}
+#bonsai .frame{height:min(95svh,calc(97vw*800/1200))!important;width:auto!important;aspect-ratio:1200/800;max-width:97vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#bonsai .frame::before,#bonsai .frame::after{display:none!important}
+#bonsai .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#bonsai .pic img{object-fit:contain!important}
 #tiamat{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #tiamat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #tiamatbox{position:absolute;left:27%;right:27%;top:12%;bottom:12%;overflow:auto;padding:.4em .3em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#24402a}
@@ -1081,6 +1087,7 @@ body.on-way #logo{display:none}
     <div class="pic">
       <img src="herroom.jpg" alt="A bright dining room papered with a large Art Nouveau mural of peach flowers and olive whiplash stems, two tall arched windows, a wooden table with four chairs and a woven pendant lamp" width="1250" height="1000">
       <button class="door" id="lamp" type="button" aria-label="The lamp: back to the dog" style="border-radius:50%"></button>
+      <button class="door" id="hrpot" type="button" aria-label="The pot of flowers on the table" style="border-radius:35%"></button>
       <div id="places"></div>
     </div>
   </div>
@@ -1618,6 +1625,14 @@ body.on-way #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="martini.jpg" draggable="false" alt="An espresso martini in a stemmed glass, its pale coffee foam topped with three coffee beans" width="468" height="654">
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="bonsai" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="bonsai.jpg" draggable="false" alt="A small tree covered in bright magenta flowers, growing in a blue glazed bonsai pot on a wooden table, beside a window, a candle and a shelf of books" width="1200" height="800">
     </div>
   </div>
 </main>
@@ -2369,7 +2384,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2431,6 +2446,7 @@ body.on-way #logo{display:none}
     document.getElementById('assyrian').hidden = v !== '#assyrian';
     document.getElementById('tiamat').hidden = v !== '#tiamat';
     document.getElementById('farmroad').hidden = v !== '#farmroad';
+    document.getElementById('bonsai').hidden = v !== '#bonsai';
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
@@ -3204,11 +3220,17 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   // In her room, the hanging lamp leads back to the dog
   const lamp = document.getElementById('lamp'), rpic = lamp.parentElement;
   lamp.addEventListener('click', () => { location.hash = 'dog'; });
+  // The pot of flowers on the table leads to the flowering bonsai, which leads back to the room
+  const hrpot = document.getElementById('hrpot');
+  hrpot.addEventListener('click', e => { e.stopPropagation(); location.hash = 'bonsai'; });
+  document.getElementById('bonsai').addEventListener('click', () => { location.hash = 'herroom'; });
   const placeLamp = () => {
     const W = rpic.clientWidth, H = rpic.clientHeight, k = Math.max(W / 1250, H / 1000);
     const ox = (W - 1250 * k) * .5, oy = (H - 1000 * k) * .55;
     lamp.style.left = (ox + 548 * k) + 'px'; lamp.style.top = (oy + 295 * k) + 'px';
     lamp.style.width = (152 * k) + 'px'; lamp.style.height = (83 * k) + 'px';
+    hrpot.style.left = (ox + 580 * k) + 'px'; hrpot.style.top = (oy + 572 * k) + 'px';
+    hrpot.style.width = (112 * k) + 'px'; hrpot.style.height = (98 * k) + 'px';
   };
   const lampObs = new ResizeObserver(placeLamp);
   lampObs.observe(rpic);
@@ -3893,7 +3915,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
