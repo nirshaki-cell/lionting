@@ -297,6 +297,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #bonsai .frame::before,#bonsai .frame::after{display:none!important}
 #bonsai .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #bonsai .pic img{object-fit:contain!important}
+#wisteria{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#wisteria > *:not(.dreambg){position:relative;z-index:1}
+#wisteria .frame{height:min(60svh,calc(90vw*225/225))!important;width:auto!important;aspect-ratio:225/225;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#wisteria .frame::before,#wisteria .frame::after{display:none!important}
+#wisteria .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#wisteria .pic img{object-fit:contain!important}
 #tiamat{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #tiamat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #tiamatbox{position:absolute;left:27%;right:27%;top:12%;bottom:12%;overflow:auto;padding:.4em .3em;text-align:center;font:clamp(15px,1.65vmin + 5px,22px)/1.45 "Cormorant",Georgia,serif;color:#24402a}
@@ -1629,6 +1635,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="wisteria" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="wisteria.jpg" draggable="false" alt="A wisteria bonsai with a twisting trunk and trailing sprays of lilac flowers, in a pale green glazed pot on little feet" width="225" height="225">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="bonsai" hidden>
   <div class="frame">
     <div class="pic">
@@ -2384,7 +2398,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2447,6 +2461,7 @@ body.on-way #logo{display:none}
     document.getElementById('tiamat').hidden = v !== '#tiamat';
     document.getElementById('farmroad').hidden = v !== '#farmroad';
     document.getElementById('bonsai').hidden = v !== '#bonsai';
+    document.getElementById('wisteria').hidden = v !== '#wisteria';
     document.getElementById('evening').hidden = v !== '#evening';
     document.getElementById('astral').hidden = v !== '#astral';
     document.getElementById('creation').hidden = v !== '#creation';
@@ -3223,7 +3238,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   // The pot of flowers on the table leads to the flowering bonsai, which leads back to the room
   const hrpot = document.getElementById('hrpot');
   hrpot.addEventListener('click', e => { e.stopPropagation(); location.hash = 'bonsai'; });
-  document.getElementById('bonsai').addEventListener('click', () => { location.hash = 'herroom'; });
+  // The bonsai itself leads on to the wisteria bonsai; the space around it goes back to the room. The wisteria leads back to the bonsai
+  document.getElementById('bonsai').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'wisteria' : 'herroom'; });
+  document.getElementById('wisteria').addEventListener('click', () => { location.hash = 'bonsai'; });
   const placeLamp = () => {
     const W = rpic.clientWidth, H = rpic.clientHeight, k = Math.max(W / 1250, H / 1000);
     const ox = (W - 1250 * k) * .5, oy = (H - 1000 * k) * .55;
@@ -3915,7 +3932,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
