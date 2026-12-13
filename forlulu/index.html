@@ -2243,20 +2243,11 @@ body.on-way #logo{display:none}
     win2.style.left = (ox + 490 * k) + 'px'; win2.style.top = (oy + 313 * k) + 'px';
     win2.style.width = (25 * k) + 'px'; win2.style.height = (30 * k) + 'px';
   };
-  // The red flowers on the right-hand side of the wallpaper lead to Fitzjohn's Primary School in the snow; anywhere else goes back to the cottage.
-  // The wallpaper tile (1378 x 1086) fills the height and is centred, so each press is turned back into a place on the tile.
-  const patSec = document.getElementById('pattern');
-  const onPatFlower = e => {
-    const r = patSec.getBoundingClientRect(), H = r.height, T = H * 1378 / 1086, x = e.clientX - r.left, y = e.clientY - r.top;
-    if (x < r.width / 2) return false;
-    const tx = ((((x - (r.width / 2 - T / 2)) / T) % 1) + 1) % 1, ty = y / H;
-    return [[0.096, 0.16], [0.597, 0.16], [0.349, 0.66], [0.848, 0.66]].some(([cx, cy]) =>
-      [-1, 0, 1].some(k => { const dx = (tx - cx - k) / 0.11, dy = (ty - cy) / 0.13; return dx * dx + dy * dy <= 1; }));
-  };
-  patSec.addEventListener('click', e => { location.hash = onPatFlower(e) ? 'school' : 'cottage'; });
-  patSec.addEventListener('mousemove', e => { patSec.style.cursor = onPatFlower(e) ? 'pointer' : ''; });
-  // The school photo opens Sandy Brownjohn's obituary in The Guardian; the space around it goes back to the flowers
-  document.getElementById('school').addEventListener('click', e => { if (e.target.closest('.piclink')) return; location.hash = 'pattern'; });
+  // Pressing anywhere on the red flower wallpaper leads to Fitzjohn's Primary School in the snow
+  document.getElementById('pattern').addEventListener('click', () => { location.hash = 'school'; });
+  // The school photo opens Sandy Brownjohn's obituary in The Guardian; the note and the space around it go back to the woman in the window
+  // (not to the flowers, which would only lead straight back here)
+  document.getElementById('school').addEventListener('click', e => { if (e.target.closest('.piclink')) return; location.hash = 'lady'; });
   // Mucha's Ivy: press her to go on to the flowers, press around her to go back out
   document.getElementById('ladybtn').addEventListener('click', () => { location.hash = 'pattern'; });
   // keep the round portrait's pressable area on the circle as the crop changes
