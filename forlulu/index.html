@@ -29,12 +29,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 38%,#24402f 0%,var(--bg)
 /* inside the house: the green beetle wallpaper */
 #reading{cursor:pointer}
 #inside,#irish,#soup,#music,#herroom,#reading{background:#b8bba8 url(vn_beetles.jpg) center / 150px auto repeat!important}
-#insects{background:#e9efe6!important;overflow:hidden;cursor:pointer}
-#insects > *:not(.dreambg){position:relative;z-index:1}
-#insects .frame{height:min(88svh,calc(90vw*670/458))!important;width:auto!important;aspect-ratio:458/670;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
-#insects .frame::before,#insects .frame::after{display:none!important}
-#insects .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#insects .pic img{object-fit:contain!important}
 #inside .deskbg{display:none}
 /* art and letters: cream paper inside the iris frame */
 #clouds,#etching,#couple{background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat!important}
@@ -1931,14 +1925,6 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
-<main class="stage" id="insects" hidden>
-  <div class="frame">
-    <div class="pic">
-      <img src="insects.jpg" draggable="false" alt="An Art Nouveau design plate, Papillons et Insectes by Henri Gillet: panels of stylised bees, beetles, dragonflies, scorpions and butterfly wings in soft greens, pinks and gold" width="458" height="670">
-    </div>
-  </div>
-</main>
-
 <main class="stage" id="music" hidden>
   <div class="ttwrap">
     <img src="turntable.jpg" alt="A walnut record player with a black record and red label" width="800" height="320">
@@ -2507,9 +2493,8 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
-    document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -4114,7 +4099,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
@@ -4369,14 +4354,11 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 </script>
 <script>
 {
-  // The green beetle wallpaper: pressing it on any page leads to the plate of Art Nouveau insects,
-  // and the insects lead back to the page she came from. The whole page of cream beetles does the same.
-  let from = 'hall', here = location.hash;
-  window.addEventListener('hashchange', () => { if (location.hash !== '#insects' && here !== '#insects') from = here.replace('#', '') || 'cottage'; else if (location.hash === '#insects' && here !== '#insects') from = here.replace('#', '') || 'cottage'; here = location.hash; });
-  const toInsects = e => { e.stopPropagation(); e.preventDefault(); if (location.hash !== '#insects') { from = location.hash.replace('#', '') || 'cottage'; } location.hash = 'insects'; };
-  ['inside', 'irish', 'soup', 'music', 'herroom', 'reading', 'hall'].forEach(id => {
+  // The green beetle wallpaper: pressing it in a room goes on to the next page along from that room
+  const NEXT = { inside: 'hall', irish: 'soup', soup: 'cake', music: 'hall', herroom: 'bonsai', reading: 'hall', hall: 'lampshade' };
+  Object.entries(NEXT).forEach(([id, to]) => {
     const sec = document.getElementById(id); if (!sec) return;
-    sec.addEventListener('click', e => { if (e.target === sec || (id === 'hall' && e.target.classList.contains('vnrow'))) toInsects(e); }, true);
+    sec.addEventListener('click', e => { if (e.target === sec || (id === 'hall' && e.target.classList.contains('vnrow'))) { e.stopPropagation(); e.preventDefault(); location.hash = to; } }, true);
   });
   // The whole page of cream beetles now leads to the photograph by the brick wall,
   // and the photograph goes back to the page she was on before the beetles
@@ -4385,8 +4367,6 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const bt = document.getElementById('beetles');
   if (bt) bt.addEventListener('click', e => { if (!e.target.closest('.place')) { e.stopPropagation(); e.preventDefault(); location.hash = 'brickwall'; } }, true);
   document.getElementById('brickwall').addEventListener('click', () => { location.hash = beforeBeetles; });
-  // The cream beetles are wall-to-wall, so from there the insects go on to the cottage instead of back into the beetles
-  document.getElementById('insects').addEventListener('click', () => { location.hash = from === 'beetles' ? 'cottage' : from; });
 }
 </script>
 <script>
