@@ -448,6 +448,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #farmroad .frame::before,#farmroad .frame::after{display:none!important}
 #farmroad .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #farmroad .pic img{object-fit:contain!important}
+#tornado{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#tornado > *:not(.dreambg){position:relative;z-index:1}
+#tornado .frame{height:min(97svh,calc(98vw*329/500))!important;width:auto!important;aspect-ratio:500/329;max-width:98vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#tornado .frame::before,#tornado .frame::after{display:none!important}
+#tornado .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#tornado .pic img{object-fit:contain!important}
 #lionflag{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #lionflag > *:not(.dreambg){position:relative;z-index:1}
 #lionflag .frame{height:min(80svh,calc(92vw*350/525))!important;width:auto!important;aspect-ratio:525/350;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1740,6 +1746,14 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="tornado" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="tornado.jpg" draggable="false" alt="A black and white film still of a tornado twisting down from a dark sky towards a farmhouse, a barn and a lone tree on the flat prairie, behind a wire fence" width="500" height="329">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="farmroad" hidden>
   <div class="frame">
     <div class="pic">
@@ -2189,7 +2203,9 @@ body.on-way #logo{display:none}
   document.getElementById('righttrees').addEventListener('click', () => { location.hash = 'finch'; });
   // The stone path in front of the cottage leads to the long country road; pressing that comes back to the cottage
   document.getElementById('cpath').addEventListener('click', e => { e.stopPropagation(); location.hash = 'farmroad'; });
-  document.getElementById('farmroad').addEventListener('click', () => { location.hash = 'cottage'; });
+  // The country road itself leads on to the tornado; the space around it goes back to the cottage. The tornado leads back to the road
+  document.getElementById('farmroad').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'tornado' : 'cottage'; });
+  document.getElementById('tornado').addEventListener('click', () => { location.hash = 'farmroad'; });
   // The open sky in the top right goes back to the very front page
   document.getElementById('cottsky').addEventListener('click', () => { location.hash = ''; });
   // Every patch of grass (cottage lawn, the meadow below the hills, the garden) leads to the beetles;
@@ -2491,7 +2507,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('insects').hidden = v !== '#insects';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
@@ -2553,6 +2569,7 @@ body.on-way #logo{display:none}
     document.getElementById('assyrian').hidden = v !== '#assyrian';
     document.getElementById('tiamat').hidden = v !== '#tiamat';
     document.getElementById('farmroad').hidden = v !== '#farmroad';
+    document.getElementById('tornado').hidden = v !== '#tornado';
     document.getElementById('bonsai').hidden = v !== '#bonsai';
     document.getElementById('school').hidden = v !== '#school';
     document.getElementById('vanity').hidden = v !== '#vanity';
@@ -4097,7 +4114,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#insects', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
