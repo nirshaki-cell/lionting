@@ -868,11 +868,13 @@ body.on-way #logo{display:none}
 #bddoors:focus{outline:none}#bddoors:focus-visible{stroke:#fff8;stroke-width:3}
 #moonlady{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #moonlady > *:not(.dreambg){position:relative;z-index:1}
-#moonlady .frame{height:95svh!important;width:auto!important;aspect-ratio:1172/1758;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#moonlady .mlpair{display:flex;align-items:center;justify-content:center;gap:2vw}
+#moonlady .frame{height:min(92svh,calc(91vw / 1.3))!important;width:auto!important;aspect-ratio:1172/1758;max-width:none;background:transparent!important;padding:0!important;box-shadow:none!important}
+#moonlady .frame.mlradnoti{aspect-ratio:440/696}
+@media (max-aspect-ratio:3/4){#moonlady .mlpair{flex-direction:column;gap:2svh}#moonlady .frame{height:min(45svh,calc(92vw * 1.5))!important}}
 #moonlady .frame::before,#moonlady .frame::after{display:none!important}
 #moonlady .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #moonlady .pic img{object-fit:contain!important}
-@media (max-aspect-ratio:1172/1758){#moonlady .frame{width:95vw!important;height:auto!important}}
 @media (max-aspect-ratio:1/1){#bedroom .frame{width:calc(min(86svh,calc(86vw * 3 / 4)) * 4 / 3)!important;height:min(86svh,calc(86vw * 3 / 4))!important}}
 #evening,#astral,#creation,#pablo{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #evening > *:not(.dreambg),#astral > *:not(.dreambg),#creation > *:not(.dreambg),#pablo > *:not(.dreambg){position:relative;z-index:1}
@@ -1226,10 +1228,17 @@ body.on-way #logo{display:none}
 </main>
 
 <main class="stage" id="moonlady" hidden>
+  <div class="mlpair">
   <div class="frame">
     <div class="pic">
       <img src="moonlady.jpg" draggable="false" alt="An Art Nouveau poster of a red-haired woman in a flowing red dress sitting in a tree before a full moon, a small bird perched on her hand, framed by a circle of mosaic medallions and pale honesty plants" width="1172" height="1758">
     </div>
+  </div>
+  <div class="frame mlradnoti">
+    <div class="pic">
+      <img src="radnoti.jpg" draggable="false" alt="A black and white portrait photograph of the poet Miklós Radnóti as a young man, in a dark jacket, striped shirt and dark tie, looking to one side" width="440" height="696">
+    </div>
+  </div>
   </div>
 </main>
 
