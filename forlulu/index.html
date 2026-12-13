@@ -293,7 +293,10 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #assyrian .pic img{object-fit:contain!important}
 #school{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #school > *:not(.dreambg){position:relative;z-index:1}
-#school .frame{height:min(80svh,calc(90vw*400/400))!important;width:auto!important;aspect-ratio:400/400;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#school .schoolpair{display:flex;align-items:center;justify-content:center;gap:4vw}
+#school .schoolmsg{margin:0;max-width:min(30vw,420px);text-align:left;font:clamp(18px,1.6vw + 6px,34px)/1.5 "Cormorant",Georgia,serif;color:#24402a;cursor:pointer;background:rgba(238,246,238,.9);padding:.9em 1.1em;border-radius:10px;box-shadow:0 0 24px 4px rgba(255,255,255,.35)}
+@media (max-aspect-ratio:1/1){#school .schoolpair{flex-direction:column;gap:3svh}#school .schoolmsg{max-width:88vw;text-align:center}#school .schoolpair .frame{height:min(55svh,88vw)!important}}
+#school .frame{height:min(80svh,calc(60vw*400/400))!important;width:auto!important;aspect-ratio:400/400;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
 #school .frame::before,#school .frame::after{display:none!important}
 #school .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #school .pic img{object-fit:contain!important}
@@ -1703,11 +1706,14 @@ body.on-way #logo{display:none}
 </main>
 
 <main class="stage" id="school" hidden>
+  <div class="schoolpair">
   <div class="frame">
     <div class="pic">
       <img src="school.jpg" draggable="false" alt="Fitzjohn's Primary School in the snow: a Victorian stone building with tall Gothic windows and a little red-roofed turret, a bare birch tree in front and snow on the roofs and ground" width="400" height="400">
       <a class="piclink" href="https://www.theguardian.com/books/article/2024/jul/07/sandy-brownjohn-obituary" target="_blank" rel="noopener" aria-label="The school: opens Sandy Brownjohn's obituary in The Guardian in a new tab"></a>
     </div>
+  </div>
+  <p class="schoolmsg">I went to this school as a child, it is called Fitzjohn's primary school, and I had some good teachers there.</p>
   </div>
 </main>
 
