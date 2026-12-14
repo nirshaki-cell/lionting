@@ -338,7 +338,8 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #vnoteedit:focus-visible{outline:2px solid #24402a;outline-offset:2px}
 #vnotest{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#5d7d61;min-height:1.2em}
 @media (max-aspect-ratio:3/4){#vnotebox{left:14%;right:14%;top:10%;bottom:10%}#vnoteedit{right:12%;bottom:9%}}
-#hall .vncol{cursor:pointer}
+#hall .vnleaf{position:absolute;width:13%;height:3.6%;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;z-index:2}
+#hall .vnleaf:focus-visible{outline:2px solid #fff8;outline-offset:1px}
 #dnote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #dnote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #dnotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
@@ -4636,8 +4637,16 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       setRich(rd, v);
     }, () => {});
   };
-  // Pressing the leaves in the border either side of the hallway (not the birds) opens it
-  document.querySelectorAll('#hall .vncol').forEach(c => c.addEventListener('click', e => { if (e.target === c) location.hash = 'vnote'; }));
+  // About one leaf in three in the border either side of the hallway opens it. Positions are % of the border picture (vn_birds.jpg);
+  // the right-hand border is the same picture mirrored, so its leaves follow automatically
+  const LEAVES = [[12.5,2.6],[58.3,3.8],[15.3,9.4],[45.8,15.8],[82.5,10.7],[75.0,20.3],[55.6,25.6],[51.4,34.6],[54.7,42.7],[88.9,44.4],[41.7,46.1],[85.3,51.5],[13.9,52.9],[54.2,62.1],[23.6,62.7],[41.7,67.4],[47.2,73.0],[13.9,81.9],[50.0,83.2],[41.7,89.2],[16.7,93.0],[84.7,95.1]];
+  document.querySelectorAll('#hall .vncol').forEach(c => LEAVES.forEach(([x, y], i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'vnleaf'; btn.style.left = x + '%'; btn.style.top = y + '%';
+    btn.setAttribute('aria-label', 'A leaf: a message'); if (i) btn.tabIndex = -1;
+    btn.addEventListener('click', e => { e.stopPropagation(); location.hash = 'vnote'; });
+    c.append(btn);
+  }));
   const check = () => { if (location.hash === '#vnote') start(); };
   window.addEventListener('hashchange', check); check();
 }
