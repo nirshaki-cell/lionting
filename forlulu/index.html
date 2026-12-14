@@ -1085,6 +1085,7 @@ body.on-people #logo{display:none}
 #moonlady .mlpair{display:flex;align-items:center;justify-content:center;gap:2vw}
 #moonlady .frame{height:min(92svh,calc(91vw / 1.3))!important;width:auto!important;aspect-ratio:1172/1758;max-width:none;background:transparent!important;padding:0!important;box-shadow:none!important}
 #moonlady .frame.mlradnoti{aspect-ratio:440/696}
+#radnotilink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 @media (max-aspect-ratio:3/4){#moonlady .mlpair{flex-direction:column;gap:2svh}#moonlady .frame{height:min(45svh,calc(92vw * 1.5))!important}}
 #moonlady .frame::before,#moonlady .frame::after{display:none!important}
 #moonlady .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
@@ -1451,7 +1452,7 @@ body.on-people #logo{display:none}
   </div>
   <div class="frame mlradnoti">
     <div class="pic">
-      <img src="radnoti.jpg" draggable="false" alt="A black and white portrait photograph of the poet Miklós Radnóti as a young man, in a dark jacket, striped shirt and dark tie, looking to one side" width="440" height="696">
+      <a id="radnotilink" href="https://www.poetryfoundation.org/poets/miklos-radnoti" target="_blank" rel="noopener" aria-label="Miklós Radnóti: opens his page at the Poetry Foundation in a new tab" style="display:block;width:100%;height:100%"><img src="radnoti.jpg" draggable="false" alt="A black and white portrait photograph of the poet Miklós Radnóti as a young man, in a dark jacket, striped shirt and dark tie, looking to one side" width="440" height="696"></a>
     </div>
   </div>
   </div>
@@ -2976,7 +2977,8 @@ body.on-people #logo{display:none}
   document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('#venusword') ? 'kiss' : 'bedroom'; });
   document.getElementById('kiss').addEventListener('click', e => { if (!e.target.closest('#kisseye')) location.hash = 'venus'; });
   document.getElementById('bddoors').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'moonlady'; } });
-  document.getElementById('moonlady').addEventListener('click', () => { location.hash = 'bedroom'; });
+  // Radnóti's photograph opens his page at the Poetry Foundation; anywhere else goes back to the bedroom
+  document.getElementById('moonlady').addEventListener('click', e => { if (e.target.closest('#radnotilink')) return; location.hash = 'bedroom'; });
   // keep the doors pressable wherever the bedroom picture is trimmed (it is cropped from 58% down)
   const bdImg = document.querySelector('#bedroom .pic img'), bdSvg = document.getElementById('bdsvg');
   const fitDoors = () => {
