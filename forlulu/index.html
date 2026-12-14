@@ -1063,6 +1063,7 @@ body.on-people #logo{display:none}
 #vanity .frame::before,#vanity .frame::after{display:none!important}
 #vanity .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #vanity .pic img{object-fit:contain!important}
+#vanitylink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 #bdbed:focus{outline:none}#bdbed:focus-visible{stroke:#fff8;stroke-width:3}
 #venus{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #venus > *:not(.dreambg){position:relative;z-index:1}
@@ -2014,7 +2015,7 @@ body.on-people #logo{display:none}
 <main class="stage" id="vanity" hidden>
   <div class="frame">
     <div class="pic">
-      <img src="vanity.jpg" draggable="false" alt="A painting of a young woman in a pink satin gown leaning to kiss her own reflection in a tall gilded mirror, in a room with blue damask walls and a vase of flowers on a gilt table" width="980" height="1400">
+      <a id="vanitylink" href="https://www.artsundivided.com/post/coming-to-terms-with-reality-jens-peter-jacobsen-and-his-debut-story-mogens" target="_blank" rel="noopener" aria-label="The girl kissing her reflection: opens an essay on Jens Peter Jacobsen and his story Mogens at Arts Undivided in a new tab" style="display:block;width:100%;height:100%"><img src="vanity.jpg" draggable="false" alt="A painting of a young woman in a pink satin gown leaning to kiss her own reflection in a tall gilded mirror, in a room with blue damask walls and a vase of flowers on a gilt table" width="980" height="1400"></a>
     </div>
   </div>
 </main>
@@ -2971,7 +2972,8 @@ body.on-people #logo{display:none}
   document.getElementById('bedroom').addEventListener('click', e => { location.hash = e.target.closest('#bddoors') ? 'moonlady' : e.target.closest('#bdbed') ? 'venus' : e.target.closest('#bdmirror') ? 'vanity' : 'hall'; });
   // The mirror on the dressing table leads to the woman kissing her reflection, which leads back to the bedroom
   document.getElementById('bdmirror').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'vanity'; } });
-  document.getElementById('vanity').addEventListener('click', () => { location.hash = 'bedroom'; });
+  // The girl kissing her reflection opens the essay on Jens Peter Jacobsen; the space around the painting goes back to the bedroom
+  document.getElementById('vanity').addEventListener('click', e => { if (e.target.closest('#vanitylink')) return; location.hash = 'bedroom'; });
   document.getElementById('bdbed').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'venus'; } });
   // Venus: the word Venus leads to The Kiss, everywhere else back to the bedroom; The Kiss leads back to Venus
   document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('#venusword') ? 'kiss' : 'bedroom'; });
