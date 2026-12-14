@@ -610,6 +610,30 @@ body.on-way #logo{display:none}
 .waylink{color:#3d6b4c!important}
 @media (max-aspect-ratio:1/1){#waycol{left:14%;right:14%;top:9%;bottom:9%}#waycol h2{font-size:clamp(19px,5.4vw,26px)}#waycol{justify-content:flex-start}.waycards{grid-template-columns:1fr}.waycard{flex-direction:row;padding:6px;gap:10px}.waycard img{width:38%}}
 @media (prefers-reduced-motion:reduce){.waycard{transition:none}}
+/* the little tab on the places page, and the poets and artists page it opens */
+#waytab{position:absolute;top:0;right:max(26%,calc(24% + 8px));z-index:2;min-height:44px;padding:10px 14px 8px;border:1px solid #b9c9b0;border-top:0;border-radius:0 0 10px 10px;background:#eef4ee;color:#24412d;font:italic 600 clamp(14px,.8vmin + 10px,18px)/1.1 "Cormorant",Georgia,serif;cursor:pointer;box-shadow:0 4px 10px rgba(40,60,40,.15)}
+#waytab:hover,#waytab:focus-visible{background:#dfeadf;outline:none;border-color:#7d9c84}
+#people{position:fixed;inset:0;padding:0;overflow:hidden;cursor:pointer;background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat}
+#people[hidden]{display:none}
+body.on-people #logo{display:none}
+#peoplecol{position:absolute;left:24%;right:24%;top:11%;bottom:11%;display:flex;flex-direction:column;align-items:center;gap:1.4svh;cursor:auto;overflow:auto}
+#peoplecol h2{margin:0;text-align:center;font:400 clamp(22px,2.4vmin + 11px,38px)/1.2 "Smythe",Georgia,serif;color:#2c4a35}
+.ptabs{display:flex;flex-direction:column;gap:6px;width:100%}
+.pgroup{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
+.pgroup b{width:100%;text-align:center;font:600 clamp(12px,.6vmin + 9px,15px)/1.2 "Cormorant",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#5d7a64}
+.ptab{min-height:40px;padding:6px 12px;border:1px solid #b9c9b0;border-radius:10px 10px 4px 4px;background:rgba(255,253,246,.85);color:#24412d;font:500 clamp(14px,.8vmin + 10px,18px)/1.15 "Cormorant",Georgia,serif;cursor:pointer}
+.ptab:hover,.ptab:focus-visible{border-color:#7d9c84;outline:none;background:#fff}
+.ptab[aria-selected="true"]{background:#3d6b4c;border-color:#3d6b4c;color:#fffdf6}
+#ppanel{width:100%;box-sizing:border-box;padding:12px 14px 14px;border:1px solid #b9c9b0;border-radius:14px;background:rgba(255,253,246,.9);text-align:center}
+#ppanel h3{margin:0;font:400 clamp(20px,1.8vmin + 10px,30px)/1.2 "Smythe",Georgia,serif;color:#2c4a35}
+#ppanel .pkind{margin:.15em 0 .6em;font:italic clamp(15px,.9vmin + 10px,19px)/1.3 "Cormorant",Georgia,serif;color:#4f6b56}
+.pworks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,190px));gap:10px;justify-content:center}
+.pwork{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 6px 8px;border:1px solid #c9d6c8;border-radius:10px;background:#fffdf7;cursor:pointer;transition:transform .2s ease}
+.pwork:hover,.pwork:focus-visible{transform:translateY(-2px);border-color:#7d9c84;outline:none}
+.pwork img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.pwork span{font:italic 500 clamp(14px,.8vmin + 10px,18px)/1.25 "Cormorant",Georgia,serif;color:#24412d}
+@media (max-aspect-ratio:1/1){#peoplecol{left:12%;right:12%;top:8%;bottom:8%}#waytab{right:16%}.pworks{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.pwork{transition:none}}
 #info{position:fixed;inset:0;padding:0;overflow:auto;background:#fbf8f0;display:block;cursor:pointer}
 #info[hidden]{display:none}
 #infocol{position:relative;max-width:640px;margin:0 auto;padding:5svh 22px 8svh;display:grid;justify-items:center;gap:18px;cursor:auto}
@@ -1181,7 +1205,7 @@ body.on-way #logo{display:none}
     <ellipse cx="450" cy="430" rx="250" ry="330" fill="url(#rdlight)"/>
     <path d="M178 782 V 176 A 272 136 0 0 1 722 176 V 782" fill="none" stroke="#c8a55a" stroke-width="6"/>
     <path d="M192 782 V 178 A 258 124 0 0 1 708 178 V 782" fill="none" stroke="#7d8c3a" stroke-width="1.3"/>
-    <g filter="url(#rdshadow)" id="rdbookbtn" role="button" tabindex="0" aria-label="Back to the hall" style="cursor:pointer">
+    <g filter="url(#rdshadow)" id="rdbookbtn" role="button" tabindex="0" aria-label="The book in the alcove: plays Judi Dench reciting Miklós Radnóti on YouTube in a new tab" style="cursor:pointer">
       <image id="readcover" href="book.jpg" x="229" y="86" width="442" height="690" preserveAspectRatio="none"/>
       <rect x="229" y="86" width="442" height="690" fill="url(#rdspine)"/>
       <rect x="229.5" y="86.5" width="441" height="689" fill="none" stroke="#000" stroke-opacity=".18"/>
@@ -1487,7 +1511,7 @@ body.on-way #logo{display:none}
 <main class="stage" id="creation" hidden>
   <div class="frame">
     <div class="pic">
-      <a id="creationplay" href="https://www.youtube.com/watch?v=7oThRONRAa8&amp;list=PLpetjSwneoEG6OJSYVgZoZQhxiZUooc5M" target="lulumusic" rel="noopener" aria-label="Creation by Lennie Hibbert: play it on YouTube" style="display:block;width:100%;height:100%"><img src="creation.jpg" draggable="false" alt="The record sleeve of Creation by Lennie Hibbert: a smiling man at a vibraphone among tropical leaves by the sea, rays of light fanning up into a cloudy golden sky" width="449" height="445"></a>
+      <a id="creationplay" href="https://www.youtube.com/watch?v=7oThRONRAa8&amp;list=PLpetjSwneoEG6OJSYVgZoZQhxiZUooc5M" target="lulumusic" rel="noopener" aria-label="Creation by Lennie Hibbert: play it on YouTube (opens in the music tab)" style="display:block;width:100%;height:100%"><img src="creation.jpg" draggable="false" alt="The record sleeve of Creation by Lennie Hibbert: a smiling man at a vibraphone among tropical leaves by the sea, rays of light fanning up into a cloudy golden sky" width="449" height="445"></a>
     </div>
   </div>
 </main>
@@ -2043,6 +2067,7 @@ body.on-way #logo{display:none}
 </main>
 
 <main class="stage" id="wayfind" hidden>
+  <button id="waytab" type="button" aria-label="Poets and artists: a page about the poets and artists in the cottage">Poets &amp; artists</button>
   <div id="waycol">
     <h2>Where would you like to go?</h2>
     <div class="waycards">
@@ -2057,6 +2082,15 @@ body.on-way #logo{display:none}
       <button class="waycard" type="button" data-go="mucha"><img src="mucha2.jpg" alt="" width="500" height="640"><span>The Art Nouveau women</span></button>
     </div>
     <button class="photolink waylink" type="button" id="wayguide">or read the welcome guide</button>
+  </div>
+</main>
+
+<main class="stage" id="people" hidden>
+  <div id="peoplecol">
+    <h2>Poets and artists</h2>
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Poets and artists"></div>
+    <div id="ppanel" role="tabpanel" aria-live="polite"></div>
+    <button class="photolink waylink" type="button" id="peopleback">back to the places</button>
   </div>
 </main>
 
@@ -2681,7 +2715,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -2788,6 +2822,8 @@ body.on-way #logo{display:none}
     document.getElementById('welcome').hidden = v !== '';
     document.getElementById('info').hidden = v !== '#info';
     document.getElementById('wayfind').hidden = v !== '#wayfind';
+    document.getElementById('people').hidden = v !== '#people';
+    document.body.classList.toggle('on-people', v === '#people');
     document.body.classList.toggle('on-way', v === '#wayfind');
     document.body.classList.toggle('on-info', v === '#info');
     document.body.classList.toggle('on-page', v === '#page');
@@ -3000,7 +3036,7 @@ body.on-way #logo{display:none}
     try { localStorage.setItem('coverTurn', String(coverTurn)); } catch (e) {}
     const img = document.getElementById('readcover'); if (img) img.setAttribute('href', c[0]);
     const pan = document.querySelector('#reading .readpanel'); if (pan) pan.setAttribute('aria-label', 'An Art Nouveau panel with an arched alcove holding the book I am reading: ' + c[1]);
-    const bb = document.getElementById('rdbookbtn'); if (bb) bb.setAttribute('aria-label', c[0] === 'osip.jpg' ? 'Stone, by Osip Mandelstam: opens a page about him at the Poetry Foundation in a new tab' : 'Back to the hall');
+    const bb = document.getElementById('rdbookbtn'); if (bb) bb.setAttribute('aria-label', (c[0] === 'osip.jpg' ? 'Stone, by Osip Mandelstam' : 'Introduction to Philosophy, by Martin Heidegger') + ': plays Judi Dench reciting Miklós Radnóti on YouTube in a new tab');
     location.hash = 'reading';
   });
   const placeBooks = () => {
@@ -3861,11 +3897,12 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 {
   // Reading page: slender lily stems in the side margins either side of the book
   const bookBtn = document.getElementById('rdbookbtn');
-  // Mandelstam's Stone opens a page about him at the Poetry Foundation in a new tab; Heidegger's book goes back to the hall.
+  // Either book (Heidegger or Mandelstam's Stone) opens Judi Dench reciting Radnóti on YouTube in a new tab.
   // Pressing anywhere off the book always goes back to the hall.
+  const VIDEO = 'https://www.youtube.com/watch?v=-au00cItu3o&autoplay=1';
   const pressBook = () => {
-    if (document.getElementById('readcover').getAttribute('href') === 'osip.jpg') { window.open('https://www.poetryfoundation.org/poets/osip-mandelstam', '_blank', 'noopener'); return; }
-    location.hash = 'hall';
+    const w = window.open(VIDEO, '_blank', 'noopener');
+    if (!w) location.href = VIDEO;
   };
   bookBtn.addEventListener('click', e => { e.stopPropagation(); pressBook(); });
   bookBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pressBook(); } });
@@ -4115,6 +4152,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   window.addEventListener('hashchange', check); check();
 }
 </script>
+
 <script>
 {
   // The introduction: only the owner can type; it saves as they write. Pressing the frame goes back to the front page.
@@ -4302,14 +4340,76 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const BAKED_INFO = "For Lulu\n\nAlmost everything here can be pressed. Wander, press whatever catches your eye, and see where it leads. To go back, press the space around a picture, or something near its edge. The open sky above the cottage takes you back to the very first page, and this little L always brings you here.\n\nFinding my letters\nThere is a letter waiting for you, to find it you have to go into the house and find a handsome writing desk. Look around and you should find it.\n\nWriting to me\nWhen you'd like to write back, write your letter on paper, then take a photograph of each page. On the writing desk there is a little blue inkwell. Press it, and a folder will open where you can add your photographs. I'll find them there. They will upload to the site every evening.\n\nLeaving things in the world\nHere and there you'll see tiny glowing lights: in the secret dining room, in the garden behind the cottage, and among the stars. Press one to leave me a note, a picture or drawing, or a link to something you love. I'll leave things for you there too.\nThese little lights only work when you visit the world through Claude.\n\nWith love";
   let infoFrom = '';
   window.addEventListener('hashchange', e => { if (location.hash === '#info') { const h = new URL(e.oldURL).hash; if (h !== '#info') infoFrom = h; } });
-  // The little L opens a page of ways home: the cottage, the tree house, the view from the bench, the hallway, the writing desk and the garden (the welcome guide is one press further)
+  // The little L opens a page of ways home: the cottage, the tree house, the view from the bench, the hallway, the writing desk, the garden, space, the sea kraken and the Art Nouveau women (the welcome guide is one press further)
   let wayFrom = '';
-  window.addEventListener('hashchange', e => { if (location.hash === '#wayfind') { const h = new URL(e.oldURL).hash; if (h !== '#wayfind' && h !== '#info') wayFrom = h; } });
-  document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#wayfind' && location.hash !== '#info') { wayFrom = location.hash; location.hash = 'wayfind'; } });
+  window.addEventListener('hashchange', e => { if (location.hash === '#wayfind') { const h = new URL(e.oldURL).hash; if (h !== '#wayfind' && h !== '#info' && h !== '#people') wayFrom = h; } });
+  document.getElementById('logo').addEventListener('click', () => { if (location.hash !== '#wayfind' && location.hash !== '#info' && location.hash !== '#people') { wayFrom = location.hash; location.hash = 'wayfind'; } });
   const waySec = document.getElementById('wayfind');
   waySec.querySelectorAll('.waycard').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); location.hash = b.dataset.go; }));
   document.getElementById('wayguide').addEventListener('click', e => { e.stopPropagation(); infoFrom = '#wayfind'; location.hash = 'info'; });
   waySec.addEventListener('click', e => { if (!e.target.closest('.waycard, #wayguide, #waycol h2')) location.hash = wayFrom.replace(/^#/, ''); });
+  // The little tab on the places page opens the poets and artists page: one tab for each person, each showing where they are in the cottage
+  {
+    const PEOPLE = [
+      ['Poets', [
+        ['Paul Celan', 'Poet', [['kiss', 'kiss.jpg', 'The kiss woodcut: press the eye on the right for his poem Corona'], ['couple', 'couple.jpg', 'The photograph of the couple: press the man for his poem Psalm']]],
+        ['Marina Tsvetaeva', 'Poet', [['balcony', 'balcony.jpg', 'The lovers on the balcony: press them for her poem Where Does Such Tenderness Come From?']]],
+        ['Li Bai', 'Poet', [['sakuracanal', 'sakuracanal.jpg', 'The canal under cherry blossom: press it for his poem The Solitude of Night']]],
+        ['Osip Mandelstam', 'Poet', [['reading', 'osip.jpg', 'The reading alcove: his book Stone is there on some visits']]],
+        ['Miklós Radnóti', 'Poet', [['reading', 'book.jpg', 'The reading alcove: press the book to hear Judi Dench read his poem']]],
+        ['Martin Heidegger', 'Philosopher', [['reading', 'book.jpg', 'The reading alcove: his Introduction to Philosophy, Thinking and Poetizing is there on some visits']]]
+      ]],
+      ['Artists', [
+        ['Alphonse Mucha', 'Artist', [['lady', 'lady.jpg', 'Ivy'], ['mucha', 'mucha2.jpg', 'The two women']]],
+        ['Gisèle', 'Artist', [['couple', 'couple.jpg', 'The photograph of the couple: press her for her page at the Harvard Art Museums']]]
+      ]],
+      ['Music', [
+        ['Augustus Pablo', 'Musician', [['pablo', 'pablo.jpg', 'This Is Augustus Pablo']]],
+        ['Lennie Hibbert', 'Musician', [['creation', 'creation.jpg', 'Creation']]],
+        ['Van Morrison', 'Musician', [['astral', 'astral.jpg', 'Astral Weeks']]],
+        ['Jackie Mittoo and the Soul Vendors', 'Musicians', [['evening', 'eveningtime.jpg', 'Evening Time']]]
+      ]]
+    ];
+    const tabs = document.getElementById('ptabs'), panel = document.getElementById('ppanel'), sec = document.getElementById('people');
+    const all = [];
+    const pick = (i, focus) => {
+      all.forEach((t, j) => { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; });
+      if (focus) all[i].focus();
+      const [name, kind, works] = all[i]._p;
+      panel.innerHTML = '';
+      panel.setAttribute('aria-label', name);
+      const h = document.createElement('h3'); h.textContent = name;
+      const k = document.createElement('p'); k.className = 'pkind'; k.textContent = kind + ' \u00b7 find them in the cottage';
+      const g = document.createElement('div'); g.className = 'pworks';
+      works.forEach(([go, img, label]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pwork';
+        if (img) { const im = document.createElement('img'); im.src = img; im.alt = ''; im.loading = 'lazy'; b.append(im); }
+        const sp = document.createElement('span'); sp.textContent = label; b.append(sp);
+        b.addEventListener('click', e => { e.stopPropagation(); location.hash = go; });
+        g.append(b);
+      });
+      panel.append(h, k, g);
+    };
+    PEOPLE.forEach(([group, list]) => {
+      const row = document.createElement('div'); row.className = 'pgroup'; row.setAttribute('role', 'presentation');
+      const lab = document.createElement('b'); lab.textContent = group; lab.setAttribute('aria-hidden', 'true'); row.append(lab);
+      list.forEach(pp => {
+        const t = document.createElement('button'); t.type = 'button'; t.className = 'ptab'; t.setAttribute('role', 'tab'); t.textContent = pp[0]; t._p = pp;
+        const i = all.length; all.push(t);
+        t.addEventListener('click', e => { e.stopPropagation(); pick(i); });
+        t.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick((i + 1) % all.length, true); }
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick((i - 1 + all.length) % all.length, true); }
+        });
+        row.append(t);
+      });
+      tabs.append(row);
+    });
+    pick(0);
+    document.getElementById('waytab').addEventListener('click', e => { e.stopPropagation(); location.hash = 'people'; });
+    document.getElementById('peopleback').addEventListener('click', e => { e.stopPropagation(); location.hash = 'wayfind'; });
+    sec.addEventListener('click', e => { if (!e.target.closest('#ptabs, #ppanel, #peopleback, #peoplecol h2')) location.hash = 'wayfind'; });
+  }
   // On the cottage the little L sits inside the picture, down in the grass at the bottom right
   const logo = document.getElementById('logo'), cott = document.querySelector('.stage');
   const placeLogo = () => {
@@ -4337,7 +4437,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     });
   };
   // For the owner the guide itself is the page to write on: click anywhere in it to get a cursor
-  const readText = () => [...rd.childNodes].map(n => n.nodeName === 'BR' ? '' : n.textContent).join('\n').replace(/\u00a0/g, ' ');
+  const readText = () => [...rd.childNodes].map(n => n.nodeName === 'BR' ? '' : n.textContent).join('\n').replace(/ /g, ' ');
   rd.addEventListener('input', () => { ta.value = readText(); st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, 1200); });
   rd.addEventListener('blur', () => { if (!owner) return; clearTimeout(timer); ta.value = readText(); save(); showInfo(ta.value); });
   const save = async () => {
@@ -4532,11 +4632,12 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const play = () => {
     const it = items[cur]; if (!it) { render(); return; }
     if (au.dataset.id !== it.id) { au.src = src(it.id); au.dataset.id = it.id; }
-    au.play().then(() => { sec.classList.add('playing'); st.textContent = 'Playing: ' + (it.title || 'a recording') + '. Press the recorder to pause.'; })
+    au.play().then(() => { sec.classList.add('playing'); st.textContent = 'Playing: ' + (it.title || 'a recording') + '. Press its name again to hear it from the start.'; })
       .catch(() => { st.textContent = 'That recording couldn’t play just now.'; });
   };
-  au.addEventListener('ended', () => { sec.classList.remove('playing'); if (cur < items.length - 1) { cur++; render(); st.textContent = 'Press the recorder to play the next one.'; } else st.textContent = ''; });
+  au.addEventListener('ended', () => { sec.classList.remove('playing'); if (cur < items.length - 1) { cur++; render(); st.textContent = 'Press the next name to play it.'; } else st.textContent = ''; });
   const toggle = () => { if (sec.classList.contains('playing')) { stop(); st.textContent = 'Paused.'; } else play(); };
+  // Pressing the recorder itself plays or pauses the recording; the names underneath choose which one
   svg.addEventListener('click', e => { e.stopPropagation(); toggle(); });
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   sec.addEventListener('click', e => { if (!e.target.closest('#reclist,#recctl,#recst')) { stop(); location.hash = 'treeinside'; } });
@@ -4663,7 +4764,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 L12 4 L21 11.5 M5.5 9.6 V20 H18.5 V9.6 M10 20 V14.5 H14 V20" fill="none" stroke="#3d6b4c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lost? Back to the cottage</span>';
   document.body.append(btn);
   // Pages where lingering is natural, or where home is already in reach
-  const CALM = ['', '#welcome', '#rose', '#intro', '#cottage', '#info', '#front', '#letter', '#page', '#fromlulu', '#recorder', '#inside'];
+  const CALM = ['', '#welcome', '#rose', '#intro', '#cottage', '#info', '#people', '#wayfind', '#front', '#letter', '#page', '#fromlulu', '#recorder', '#inside'];
   const LINGER = 45000, MISSES = 3;
   let timer = 0, misses = 0;
   const hide = () => { btn.classList.remove('on'); btn.tabIndex = -1; };
