@@ -641,6 +641,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #finchhit{position:absolute!important;z-index:2;pointer-events:none;overflow:hidden}
 #finchbird{fill:transparent;pointer-events:all;cursor:pointer}
 #finchbird:focus{outline:none}#finchbird:focus-visible{stroke:#fff8;stroke-width:8}
+#threemen{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#threemen > *:not(.dreambg){position:relative;z-index:1}
+#threemen .frame{height:min(92svh,calc(92vw*674/512))!important;width:auto!important;aspect-ratio:512/674;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#threemen .frame::before,#threemen .frame::after{display:none!important}
+#threemen .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#threemen .pic img{object-fit:contain!important}
 #flying{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #flying > *:not(.dreambg){position:relative;z-index:1}
 #flying .frame{height:min(86svh,calc(92vw * 934 / 1314))!important;width:auto!important;aspect-ratio:1314/934;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1558,6 +1564,14 @@ body.on-people #logo{display:none}
     <div class="pic">
       <img src="sakuracanal.jpg" draggable="false" alt="A narrow canal running under a long tunnel of white cherry blossom, ivy trailing down its stone walls and red and yellow paper lanterns strung along the railings" width="1600" height="1067">
       <a class="piclink" href="https://www.poetryfoundation.org/poems/52535/the-solitude-of-night" target="_blank" rel="noopener" aria-label="The canal under cherry blossom: opens the poem The Solitude of Night at the Poetry Foundation in a new tab"></a>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="threemen" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="threemen.jpg" draggable="false" alt="An old sepia studio photograph of three bearded men standing side by side in long robes, sashes and turbans or a fez" width="512" height="674">
     </div>
   </div>
 </main>
@@ -2658,7 +2672,9 @@ body.on-people #logo{display:none}
   // The book page plays its song in the music tab; the space around it goes back to the robin
   document.getElementById('poohpage').addEventListener('click', e => { if (!e.target.closest('.piclink')) location.hash = 'robin'; });
   rbelly.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'flying'; } });
-  document.getElementById('flying').addEventListener('click', () => { location.hash = 'robin'; });
+  // The three panels of birds lead to the old photograph of three men in robes; the space around the panels goes back to the robin. The photograph leads back to the panels
+  document.getElementById('flying').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'threemen' : 'robin'; });
+  document.getElementById('threemen').addEventListener('click', () => { location.hash = 'flying'; });
   const rbranch = document.getElementById('robinbranch');
   rbranch.addEventListener('click', () => { location.hash = 'cottage'; });
   rbranch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
@@ -2939,7 +2955,7 @@ body.on-people #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -3041,6 +3057,7 @@ body.on-people #logo{display:none}
     document.getElementById('river').hidden = v !== '#river';
     document.getElementById('poohpage').hidden = v !== '#poohpage';
     document.getElementById('flying').hidden = v !== '#flying';
+    document.getElementById('threemen').hidden = v !== '#threemen';
     document.getElementById('swallows').hidden = v !== '#swallows';
     document.getElementById('blossomhill').hidden = v !== '#blossomhill';
     document.getElementById('sakuracanal').hidden = v !== '#sakuracanal';
@@ -5104,7 +5121,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#alexpalace', '#ghosttube', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#threemen', '#alexpalace', '#ghosttube', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
