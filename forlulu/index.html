@@ -352,6 +352,18 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 @media (max-aspect-ratio:3/4){#vnotebox{left:14%;right:14%;top:10%;bottom:10%}#vnoteedit{right:12%;bottom:9%}}
 #hall .vnleaf{position:absolute;width:9%;height:2.8%;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;z-index:2}
 #hall .vnleaf:focus-visible{outline:2px solid #fff8;outline-offset:1px}
+#cnote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
+#cnote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#cnotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
+#cnotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;overflow:auto}
+#cnotetext::placeholder{color:#7f9a86;font-style:italic}
+#cnoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;white-space:pre-wrap;cursor:pointer}
+#cnoteedit{position:absolute;right:20%;bottom:11%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #628764;background:#eef6ee;color:#24402a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
+#cnoteedit:hover{opacity:1}
+#cnoteedit[hidden]{display:none}
+#cnoteedit:focus-visible{outline:2px solid #24402a;outline-offset:2px}
+#cnotest{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#5d7d61;min-height:1.2em}
+@media (max-aspect-ratio:3/4){#cnotebox{left:14%;right:14%;top:10%;bottom:10%}#cnoteedit{right:12%;bottom:9%}}
 #dnote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #dnote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #dnotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
@@ -1950,6 +1962,16 @@ body.on-people #logo{display:none}
   <button id="vnoteedit" type="button" aria-label="Write the message" title="Write the message" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button>
 </main>
 
+<main class="stage" id="cnote" hidden>
+  <img src="nouveauframe.jpg" draggable="false" alt="">
+  <div id="cnotebox">
+    <textarea id="cnotetext" readonly aria-label="A poem by the candle" hidden></textarea>
+    <div id="cnoteread"></div>
+    <p id="cnotest" role="status" aria-live="polite"></p>
+  </div>
+  <button id="cnoteedit" type="button" aria-label="Write the poem" title="Write the poem" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button>
+</main>
+
 <main class="stage" id="dnote" hidden>
   <img src="nouveauframe.jpg" draggable="false" alt="">
   <div id="dnotebox">
@@ -2697,7 +2719,8 @@ body.on-people #logo{display:none}
   new ResizeObserver(placeTiLabel).observe(tipic);
   document.getElementById('tibox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'recorder'; } });
   document.getElementById('tilamp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'candle'; } });
-  document.getElementById('candle').addEventListener('click', () => { location.hash = 'treeinside'; });
+  // The girl holding the candle leads to a poem page; the space around her goes back to the tree house
+  document.getElementById('candle').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'cnote' : 'treeinside'; });
   document.getElementById('iris').addEventListener('click', () => { location.hash = 'bluebells'; });
   document.getElementById('mouse').addEventListener('click', () => { location.hash = 'cottage'; });
   // The lock or the key on the mouse's door leads through to the cat; pressing the cat goes back to the mouse
@@ -2881,7 +2904,7 @@ body.on-people #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -2968,6 +2991,7 @@ body.on-people #logo{display:none}
     document.getElementById('lnote').hidden = v !== '#lnote';
     document.getElementById('snote').hidden = v !== '#snote';
     document.getElementById('dnote').hidden = v !== '#dnote';
+    document.getElementById('cnote').hidden = v !== '#cnote';
     document.getElementById('vnote').hidden = v !== '#vnote';
     document.getElementById('vnote2').hidden = v !== '#vnote2';
     document.getElementById('evening').hidden = v !== '#evening';
@@ -4624,6 +4648,63 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     }, () => {});
   };
   const check = () => { if (location.hash === '#dnote') start(); };
+  window.addEventListener('hashchange', check); check();
+}
+</script>
+<script>
+{
+  // The poem page after the girl with the candle: only the owner can write in it (it saves as they type); everyone else reads it.
+  // On GitHub there is no storage, so the message is written into the page here.
+  const BAKED_CNOTE = "";
+  const sec = document.getElementById('cnote'), ta = document.getElementById('cnotetext'), st = document.getElementById('cnotest');
+  const rd = document.getElementById('cnoteread'), pen = document.getElementById('cnoteedit');
+  const setRich = (el, str) => {
+    el.textContent = '';
+    String(str || '').split(/(\*[^*\n]+\*)/).forEach(part => {
+      if (/^\*[^*\n]+\*$/.test(part)) { const em = document.createElement('em'); em.textContent = part.slice(1, -1); el.append(em); }
+      else if (part) el.append(document.createTextNode(part));
+    });
+  };
+  // Pressing the page (but not while writing) goes back to the girl with the candle
+  sec.addEventListener('click', e => { if (e.target.closest('#cnoteedit') || (!ta.hidden && e.target === ta)) return; location.hash = 'candle'; });
+  let started = false, doc = null, owner = false, timer = null, last = null;
+  const save = async () => {
+    if (!owner || !doc || ta.value === last) return;
+    const v = ta.value;
+    try { await doc.set({ text: v, updatedAt: new Date().toISOString() }); last = v; st.textContent = 'Saved.'; }
+    catch (e) { st.textContent = 'Couldn’t save just now. Keep typing and it will try again.'; }
+  };
+  ta.addEventListener('input', () => { if (!owner) return; st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, 1200); });
+  ta.addEventListener('blur', () => { if (owner) { clearTimeout(timer); save(); } });
+  const start = async () => {
+    if (started) return; started = true;
+    const use = n => { try { return window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
+    const db = await use('db');
+    const user = await use('user');
+    owner = user ? ((await user.isOwner()) ?? false) : false;
+    if (!db) { setRich(rd, BAKED_CNOTE); return; }
+    doc = db.doc('myletter/candlenote');
+    if (owner) {
+      ta.readOnly = false; ta.placeholder = 'Write your poem here…';
+      pen.hidden = false;
+      const setEdit = on => {
+        ta.hidden = !on; rd.hidden = on;
+        pen.setAttribute('aria-label', on ? 'Finish writing' : 'Write the poem'); pen.title = pen.getAttribute('aria-label');
+        st.textContent = on ? 'Only you can type here. It saves as you write. Press the pen again when you’re done.' : '';
+        if (on) ta.focus(); else { clearTimeout(timer); save(); setRich(rd, ta.value); }
+      };
+      pen.addEventListener('click', e => { e.stopPropagation(); setEdit(ta.hidden); });
+      window.addEventListener('hashchange', () => { if (location.hash !== '#cnote' && !ta.hidden) setEdit(false); });
+    }
+    doc.onSnapshot(snap => {
+      const d = snap.exists ? (snap.data() || {}) : {};
+      const v = typeof d.text === 'string' ? d.text : '';
+      last = v;
+      if (document.activeElement !== ta) ta.value = v;
+      setRich(rd, v);
+    }, () => {});
+  };
+  const check = () => { if (location.hash === '#cnote') start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
