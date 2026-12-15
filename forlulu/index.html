@@ -647,6 +647,7 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #expulsion .frame::before,#expulsion .frame::after{display:none!important}
 #expulsion .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #expulsion .pic img{object-fit:contain!important}
+#expulsionlink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 #threemen{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #threemen > *:not(.dreambg){position:relative;z-index:1}
 #threemen .frame{height:min(92svh,calc(92vw*674/512))!important;width:auto!important;aspect-ratio:512/674;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1577,7 +1578,7 @@ body.on-people #logo{display:none}
 <main class="stage" id="expulsion" hidden>
   <div class="frame">
     <div class="pic">
-      <img src="expulsion.jpg" draggable="false" alt="A map of Europe, the expulsion of Jews from 1100 to 1600: the lands they were driven from, each with its dates, and arrows showing where they resettled, in the Netherlands, Poland, the Ottoman empire, the Maghreb and Egypt" width="960" height="715">
+      <a id="expulsionlink" href="https://www.britannica.com/topic/Ladino-language" target="_blank" rel="noopener" aria-label="The map of the expulsions: opens the Britannica article on the Ladino language in a new tab" style="display:block;width:100%;height:100%"><img src="expulsion.jpg" draggable="false" alt="A map of Europe, the expulsion of Jews from 1100 to 1600: the lands they were driven from, each with its dates, and arrows showing where they resettled, in the Netherlands, Poland, the Ottoman empire, the Maghreb and Egypt" width="960" height="715"></a>
     </div>
   </div>
 </main>
@@ -2690,7 +2691,8 @@ body.on-people #logo{display:none}
   document.getElementById('flying').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'threemen' : 'robin'; });
   // The three men lead on to the map of the expulsions of the Jews of Europe, 1100 to 1600; the space around them goes back to the bird panels. The map leads back to the three men
   document.getElementById('threemen').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'expulsion' : 'flying'; });
-  document.getElementById('expulsion').addEventListener('click', () => { location.hash = 'threemen'; });
+  // The map itself opens the Britannica article on Ladino; the space around it goes back to the three men
+  document.getElementById('expulsion').addEventListener('click', e => { if (e.target.closest('#expulsionlink')) return; location.hash = 'threemen'; });
   const rbranch = document.getElementById('robinbranch');
   rbranch.addEventListener('click', () => { location.hash = 'cottage'; });
   rbranch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
