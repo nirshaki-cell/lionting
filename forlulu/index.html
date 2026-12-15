@@ -647,6 +647,8 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #expulsion .frame::before,#expulsion .frame::after{display:none!important}
 #expulsion .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #expulsion .pic img{object-fit:contain!important}
+#expulsion .pic{position:relative;container-type:inline-size}
+#expnote{position:absolute;left:1%;top:28%;width:13.6%;margin:0;pointer-events:none;text-align:center;font:italic 600 1.75cqw/1.3 "Cormorant",Georgia,serif;color:#1d2b4f;text-shadow:0 0 .35em #cfe3f7,0 0 .15em #cfe3f7}
 #expulsionlink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 #threemen{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #threemen > *:not(.dreambg){position:relative;z-index:1}
@@ -1579,6 +1581,7 @@ body.on-people #logo{display:none}
   <div class="frame">
     <div class="pic">
       <a id="expulsionlink" href="https://www.britannica.com/topic/Ladino-language" target="_blank" rel="noopener" aria-label="The map of the expulsions: opens the Britannica article on the Ladino language in a new tab" style="display:block;width:100%;height:100%"><img src="expulsion.jpg" draggable="false" alt="A map of Europe, the expulsion of Jews from 1100 to 1600: the lands they were driven from, each with its dates, and arrows showing where they resettled, in the Netherlands, Poland, the Ottoman empire, the Maghreb and Egypt" width="960" height="715"></a>
+      <p id="expnote">My father's family originated in Spain and my father spoke ancient Spanish</p>
     </div>
   </div>
 </main>
