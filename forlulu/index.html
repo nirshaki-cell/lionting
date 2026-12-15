@@ -842,6 +842,15 @@ body.on-people #logo{display:none}
 #brickwall > *:not(.dreambg){position:relative;z-index:1}
 #brickwall .frame{height:min(62svh,calc(90vw*366/545))!important;width:auto!important;aspect-ratio:545/366;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
 #brickwall .frame::before,#brickwall .frame::after{display:none!important}
+#brickwall .pic,#drakecolour .pic{position:relative}
+.drkman{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer}
+.drkman:focus-visible{outline:2px solid #fff8;outline-offset:2px}
+#ghosttube{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#ghosttube > *:not(.dreambg){position:relative;z-index:1}
+#ghosttube .frame{height:min(85svh,calc(92vw*377/530))!important;width:auto!important;aspect-ratio:530/377;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#ghosttube .frame::before,#ghosttube .frame::after{display:none!important}
+#ghosttube .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#ghosttube .pic img{object-fit:contain!important}
 #brickwall .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #brickwall .pic img{object-fit:contain!important}
 .luluslot{position:absolute;z-index:3;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 2px 2px #0004)}
@@ -1879,10 +1888,19 @@ body.on-people #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="ghosttube" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="ghosttube.jpg" draggable="false" alt="A poster of the abandoned ghost stations on the London Underground's Northern line: King William Street, North End, City Road and South Kentish Town, each shown on a small map beside its neighbouring stations" width="530" height="377">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="drakecolour" hidden>
   <div class="frame">
     <div class="pic">
       <img src="drakecolour.jpg" draggable="false" alt="The same photograph in colour: the young man in a dark jacket and blue jeans leaning against the brick wall, while the man in a bowler hat strides past" width="895" height="639">
+      <button class="drkman" type="button" aria-label="The man in the bowler hat walking past: a map of the ghost stations of the Northern line" style="left:25%;top:15%;width:24%;height:74%"></button>
     </div>
   </div>
 </main>
@@ -1891,6 +1909,7 @@ body.on-people #logo{display:none}
   <div class="frame">
     <div class="pic">
       <img src="brickwall.jpg" draggable="false" alt="A black and white photograph of a young man in a dark jacket leaning against a brick wall, while another man runs past him in a blur" width="545" height="366">
+      <button class="drkman" type="button" aria-label="The man running past: a map of the ghost stations of the Northern line" style="left:10%;top:10%;width:45%;height:80%"></button>
     </div>
   </div>
 </main>
@@ -2906,7 +2925,7 @@ body.on-people #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -2952,6 +2971,7 @@ body.on-people #logo{display:none}
     document.getElementById('shaolin').hidden = v !== '#shaolin';
     document.getElementById('brickwall').hidden = v !== '#brickwall';
     document.getElementById('drakecolour').hidden = v !== '#drakecolour';
+    document.getElementById('ghosttube').hidden = v !== '#ghosttube';
     document.getElementById('bryter').hidden = v !== '#bryter';
     document.getElementById('lake').hidden = v !== '#lake';
     document.getElementById('fishes').hidden = v !== '#fishes';
@@ -5069,7 +5089,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#ghosttube', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
@@ -5338,9 +5358,12 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const bt = document.getElementById('beetles');
   if (bt) bt.addEventListener('click', e => { if (!e.target.closest('.place')) { e.stopPropagation(); e.preventDefault(); location.hash = 'brickwall'; } }, true);
   // The photograph by the brick wall leads to the same moment in colour; the space around it goes back to the page before the beetles. The colour one leads back
-  document.getElementById('brickwall').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'drakecolour' : beforeBeetles; });
+  // The man walking past Nick Drake (in either photograph) opens the map of the Northern line's ghost stations; the map leads back to that photograph
+  let ghostFrom = 'brickwall';
+  document.getElementById('brickwall').addEventListener('click', e => { if (e.target.closest('.drkman')) { ghostFrom = 'brickwall'; location.hash = 'ghosttube'; return; } location.hash = e.target.closest('.pic') ? 'drakecolour' : beforeBeetles; });
   // The colour photograph leads on to Bryter Layter; the space around it goes back to the black and white one. Bryter Layter leads back to the colour photograph
-  document.getElementById('drakecolour').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'bryter' : 'brickwall'; });
+  document.getElementById('drakecolour').addEventListener('click', e => { if (e.target.closest('.drkman')) { ghostFrom = 'drakecolour'; location.hash = 'ghosttube'; return; } location.hash = e.target.closest('.pic') ? 'bryter' : 'brickwall'; });
+  document.getElementById('ghosttube').addEventListener('click', () => { location.hash = ghostFrom; });
   document.getElementById('bryter').addEventListener('click', () => { location.hash = 'drakecolour'; });
 }
 </script>
