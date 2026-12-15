@@ -356,6 +356,7 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #cnote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #cnotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
 #cnotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;overflow:auto}
+#cnoteread .pl{min-height:var(--plh,1.35em);line-height:var(--plh,1.35em);white-space:pre-wrap}
 #cnotetext::placeholder{color:#7f9a86;font-style:italic}
 #cnoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;white-space:pre-wrap;cursor:pointer}
 #cnoteedit{position:absolute;right:20%;bottom:11%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #628764;background:#eef6ee;color:#24402a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
@@ -4658,14 +4659,23 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const BAKED_CNOTE = "";
   const sec = document.getElementById('cnote'), ta = document.getElementById('cnotetext'), st = document.getElementById('cnotest');
   const rd = document.getElementById('cnoteread'), pen = document.getElementById('cnoteedit');
-  // Spaces left at the ends of lines are dropped, so every line of the poem sits truly centred
+  // Each line of the poem is its own row, all exactly the same whole number of pixels tall, so the spacing is even in every browser.
+  // Spaces left at the ends of lines are dropped, so every line sits truly centred
+  const rowHeight = el => { const fs = parseFloat(getComputedStyle(el).fontSize) || 18; el.style.setProperty('--plh', Math.round(fs * 1.35) + 'px'); };
   const setRich = (el, str) => {
     el.textContent = '';
-    String(str || '').replace(/[ \t]+$/gm, '').split(/(\*[^*\n]+\*)/).forEach(part => {
-      if (/^\*[^*\n]+\*$/.test(part)) { const em = document.createElement('em'); em.textContent = part.slice(1, -1); el.append(em); }
-      else if (part) el.append(document.createTextNode(part));
+    rowHeight(el);
+    String(str || '').replace(/[ \t]+$/gm, '').replace(/\n+$/, '').split('\n').forEach(line => {
+      const row = document.createElement('div'); row.className = 'pl';
+      line.split(/(\*[^*\n]+\*)/).forEach(part => {
+        if (/^\*[^*\n]+\*$/.test(part)) { const em = document.createElement('em'); em.textContent = part.slice(1, -1); row.append(em); }
+        else if (part) row.append(document.createTextNode(part));
+      });
+      if (!line) row.textContent = '\u00a0';
+      el.append(row);
     });
   };
+  window.addEventListener('resize', () => rowHeight(document.getElementById('cnoteread')));
   // Pressing the page (but not while writing) goes back to the girl with the candle
   sec.addEventListener('click', e => { if (e.target.closest('#cnoteedit') || (!ta.hidden && e.target === ta)) return; location.hash = 'candle'; });
   let started = false, doc = null, owner = false, timer = null, last = null;
