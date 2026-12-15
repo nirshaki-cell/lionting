@@ -845,6 +845,12 @@ body.on-people #logo{display:none}
 #brickwall .pic,#drakecolour .pic{position:relative}
 .drkman{position:absolute;z-index:2;padding:0;border:0;background:transparent;cursor:pointer}
 .drkman:focus-visible{outline:2px solid #fff8;outline-offset:2px}
+#alexpalace{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#alexpalace > *:not(.dreambg){position:relative;z-index:1}
+#alexpalace .frame{height:min(92svh,calc(95vw*1010/1571))!important;width:auto!important;aspect-ratio:1571/1010;max-width:95vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#alexpalace .frame::before,#alexpalace .frame::after{display:none!important}
+#alexpalace .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#alexpalace .pic img{object-fit:contain!important}
 #ghosttube{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #ghosttube > *:not(.dreambg){position:relative;z-index:1}
 #ghosttube .frame{height:min(85svh,calc(92vw*377/530))!important;width:auto!important;aspect-ratio:530/377;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1888,6 +1894,14 @@ body.on-people #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="alexpalace" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="alexpalace.jpg" draggable="false" alt="An old black and white postcard, Steam at Alexandra Palace 1932: a steam engine numbered 4587 waits at the station platform beneath the great stone walls of the palace, with gas lamps and a bench on the platform" width="1571" height="1010">
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="ghosttube" hidden>
   <div class="frame">
     <div class="pic">
@@ -2925,7 +2939,7 @@ body.on-people #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -2972,6 +2986,7 @@ body.on-people #logo{display:none}
     document.getElementById('brickwall').hidden = v !== '#brickwall';
     document.getElementById('drakecolour').hidden = v !== '#drakecolour';
     document.getElementById('ghosttube').hidden = v !== '#ghosttube';
+    document.getElementById('alexpalace').hidden = v !== '#alexpalace';
     document.getElementById('bryter').hidden = v !== '#bryter';
     document.getElementById('lake').hidden = v !== '#lake';
     document.getElementById('fishes').hidden = v !== '#fishes';
@@ -5089,7 +5104,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#ghosttube', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#alexpalace', '#ghosttube', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
@@ -5363,7 +5378,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   document.getElementById('brickwall').addEventListener('click', e => { if (e.target.closest('.drkman')) { ghostFrom = 'brickwall'; location.hash = 'ghosttube'; return; } location.hash = e.target.closest('.pic') ? 'drakecolour' : beforeBeetles; });
   // The colour photograph leads on to Bryter Layter; the space around it goes back to the black and white one. Bryter Layter leads back to the colour photograph
   document.getElementById('drakecolour').addEventListener('click', e => { if (e.target.closest('.drkman')) { ghostFrom = 'drakecolour'; location.hash = 'ghosttube'; return; } location.hash = e.target.closest('.pic') ? 'bryter' : 'brickwall'; });
-  document.getElementById('ghosttube').addEventListener('click', () => { location.hash = ghostFrom; });
+  // The map leads on to steam at Alexandra Palace; the space around the map goes back to the photograph she came from. Alexandra Palace leads back to the map
+  document.getElementById('ghosttube').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'alexpalace' : ghostFrom; });
+  document.getElementById('alexpalace').addEventListener('click', () => { location.hash = 'ghosttube'; });
   document.getElementById('bryter').addEventListener('click', () => { location.hash = 'drakecolour'; });
 }
 </script>
