@@ -643,13 +643,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #finchbird:focus{outline:none}#finchbird:focus-visible{stroke:#fff8;stroke-width:8}
 #expulsion{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #expulsion > *:not(.dreambg){position:relative;z-index:1}
-#expulsion .frame{height:min(76svh,calc(96vw*715/960))!important;width:auto!important;aspect-ratio:960/715;max-width:96vw;background:transparent!important;padding:0!important;box-shadow:none!important}
-#expulsion .frame::before,#expulsion .frame::after{display:none!important}
-#expulsion .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#expulsion .pic img{object-fit:contain!important}
+#sepharadmap{color-scheme:light;display:block;width:min(96vw,1400px);height:calc(100svh - clamp(150px,22vmin,220px));border:0;border-radius:10px;background:transparent;margin:0 auto}
 #expulsion{align-content:center}
 #expnote{margin:clamp(10px,2vmin,22px) auto 0;max-width:min(92vw,34em);padding:0 1em;text-align:center;text-wrap:balance;font:600 clamp(17px,2.4vmin + 7px,30px)/1.35 "Cormorant",Georgia,serif;color:#1d2b4f;cursor:auto}
-#expulsionlink:focus-visible{outline:3px solid #fff8;outline-offset:-3px}
 #threemen{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #threemen > *:not(.dreambg){position:relative;z-index:1}
 #threemen .frame{height:min(92svh,calc(92vw*674/512))!important;width:auto!important;aspect-ratio:512/674;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1578,11 +1574,7 @@ body.on-people #logo{display:none}
 </main>
 
 <main class="stage" id="expulsion" hidden>
-  <div class="frame">
-    <div class="pic">
-      <a id="expulsionlink" href="https://www.britannica.com/topic/Ladino-language" target="_blank" rel="noopener" aria-label="The map of the expulsions: opens the Britannica article on the Ladino language in a new tab" style="display:block;width:100%;height:100%"><img src="expulsion.jpg" draggable="false" alt="A map of Europe, the expulsion of Jews from 1100 to 1600: the lands they were driven from, each with its dates, and arrows showing where they resettled, in the Netherlands, Poland, the Ottoman empire, the Maghreb and Egypt" width="960" height="715"></a>
-    </div>
-  </div>
+  <iframe id="sepharadmap" title="An animated map: the expulsion of the Jews from Spain in 1492, and where they went across Europe, the Mediterranean and the Americas" data-src="sepharad.html"></iframe>
   <p id="expnote">My father's family originated in Spain and my father spoke ancient Spanish<br>I feel guilty that I did not learn to speak it.</p>
 </main>
 
@@ -2696,7 +2688,11 @@ body.on-people #logo{display:none}
   // The three men lead on to the map of the expulsions of the Jews of Europe, 1100 to 1600; the space around them goes back to the bird panels. The map leads back to the three men
   document.getElementById('threemen').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'expulsion' : 'flying'; });
   // The map itself opens the Britannica article on Ladino; the space around it goes back to the three men
-  document.getElementById('expulsion').addEventListener('click', e => { if (e.target.closest('#expulsionlink, #expnote')) return; location.hash = 'threemen'; });
+  // The animated map of the Sephardic dispersal starts afresh each time she arrives, and stops when she leaves; the space around it goes back to the three men
+  document.getElementById('expulsion').addEventListener('click', e => { if (e.target.closest('#sepharadmap, #expnote')) return; location.hash = 'threemen'; });
+  const sephMap = document.getElementById('sepharadmap');
+  const sephCheck = () => { if (location.hash === '#expulsion') { if (!sephMap.getAttribute('src')) sephMap.src = sephMap.dataset.src; } else if (sephMap.getAttribute('src')) sephMap.removeAttribute('src'); };
+  window.addEventListener('hashchange', sephCheck); sephCheck();
   const rbranch = document.getElementById('robinbranch');
   rbranch.addEventListener('click', () => { location.hash = 'cottage'; });
   rbranch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'cottage'; } });
