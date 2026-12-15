@@ -356,7 +356,7 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #cnote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #cnotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
 #cnotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:left;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;overflow:auto}
-#cnoteread .pl{min-height:var(--plh,1.35em);line-height:var(--plh,1.35em);white-space:pre-wrap}
+#cnoteread .pl{min-height:var(--plh,1.35em);line-height:var(--plh,1.35em);white-space:pre-wrap;width:fit-content;max-width:100%}
 #cnoteread .pl.gap{min-height:0;height:var(--pgh,.8em);line-height:var(--pgh,.8em);overflow:hidden}
 #cnotetext::placeholder{color:#7f9a86;font-style:italic}
 #cnoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:left;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;white-space:pre-wrap;cursor:pointer}
@@ -2034,6 +2034,7 @@ body.on-people #logo{display:none}
   <div id="cnotebox">
     <textarea id="cnotetext" readonly aria-label="A poem by the candle" hidden></textarea>
     <div id="cnoteread"></div>
+    <a id="cnotelink" href="https://www.youtube.com/watch?v=HyHBGJsUjpA" target="lulumusic" rel="noopener" hidden aria-hidden="true" tabindex="-1"></a>
     <p id="cnotest" role="status" aria-live="polite"></p>
   </div>
   <button id="cnoteedit" type="button" aria-label="Write the poem" title="Write the poem" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button>
@@ -4761,7 +4762,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   window.addEventListener('resize', () => rowHeight(document.getElementById('cnoteread')));
   window.addEventListener('hashchange', () => { if (location.hash === '#cnote') requestAnimationFrame(() => rowHeight(document.getElementById('cnoteread'))); });
   // Pressing the page (but not while writing) goes back to the girl with the candle
-  sec.addEventListener('click', e => { if (e.target.closest('#cnoteedit') || (!ta.hidden && e.target === ta)) return; location.hash = 'candle'; });
+  // Pressing the words of the poem plays it on YouTube (in the music tab); pressing anywhere else on the page goes back to the girl with the candle
+  sec.addEventListener('click', e => { if (e.target.closest('#cnoteedit, #cnotelink') || (!ta.hidden && e.target === ta)) return; if (e.target.closest('#cnoteread .pl:not(.gap)')) { document.getElementById('cnotelink').click(); return; } location.hash = 'candle'; });
   let started = false, doc = null, owner = false, timer = null, last = null;
   const save = async () => {
     if (!owner || !doc || ta.value === last) return;
