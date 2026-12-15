@@ -355,11 +355,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #cnote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #cnote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #cnotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
-#cnotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;overflow:auto}
+#cnotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:left;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;overflow:auto}
 #cnoteread .pl{min-height:var(--plh,1.35em);line-height:var(--plh,1.35em);white-space:pre-wrap}
 #cnoteread .pl.gap{min-height:0;height:var(--pgh,.8em);line-height:var(--pgh,.8em);overflow:hidden}
 #cnotetext::placeholder{color:#7f9a86;font-style:italic}
-#cnoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;white-space:pre-wrap;cursor:pointer}
+#cnoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:left;font:clamp(14px,min(2vmin + 5px,1.5vw + 3px),26px)/1.35 "Cormorant",Georgia,serif;line-height:1.35;line-height:round(nearest,1.35em,1px);color:#24402a;white-space:pre-wrap;cursor:pointer}
 #cnoteedit{position:absolute;right:20%;bottom:11%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #628764;background:#eef6ee;color:#24402a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
 #cnoteedit:hover{opacity:1}
 #cnoteedit[hidden]{display:none}
@@ -381,9 +381,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #snote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #snote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #snotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
-#snotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:center;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;overflow:auto}
+#snotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:left;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;overflow:auto}
 #snotetext::placeholder{color:#7f9a86;font-style:italic}
-#snoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:center;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;white-space:pre-wrap;cursor:pointer}
+#snoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:left;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;white-space:pre-wrap;cursor:pointer}
 #snoteedit{position:absolute;right:20%;bottom:11%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #628764;background:#eef6ee;color:#24402a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
 #snoteedit:hover{opacity:1}
 #snoteedit[hidden]{display:none}
@@ -4543,7 +4543,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 {
   // The message page among the stars: only the owner can write in it (it saves as they type); everyone else reads it.
   // On GitHub there is no storage, so the message is written into the page here.
-  const BAKED_SNOTE = "Stars\n\nThe pressure inside a star is so vast that in it all the elements are cooked that go to make up life, and at the end of the life of the star, through the explosion of a supernova the elements are thrown out into siderial space. The laws of physics are suspended deep inside the stars, even if only of a moment, and what is impossible in physics becomes possible. Through it God has created life and handed it over to us to live. \n\n";
+  const BAKED_SNOTE = "Stars\n\nDear Lulu, do you know that the pressure inside a star is so vast that in it all the elements are cooked that go to make up life, and at the end of the life of the star, and through the explosion of a supernova the elements are thrown out into siderial space.  Deep inside the stars, the laws of physics are suspended even if only of a moment, and what is impossible in physics becomes possible. Through it God has created life and handed it over to us to live. \n\n";
   const sec = document.getElementById('snote'), ta = document.getElementById('snotetext'), st = document.getElementById('snotest');
   const rd = document.getElementById('snoteread'), pen = document.getElementById('snoteedit');
   const setRich = (el, str) => {
