@@ -2939,7 +2939,7 @@ body.on-people #logo{display:none}
   document.getElementById('finch').addEventListener('click', e => { location.hash = e.target.closest('#finchbird') ? 'swallows' : 'cottage'; });
   document.getElementById('finchbird').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'swallows'; } });
   // The swallows frieze: any of the three swallows leads to the Japanese print of cherry blossom; anywhere else back to the goldfinch
-  document.getElementById('swallows').addEventListener('click', e => { location.hash = e.target.closest('.swbird') ? 'blossomhill' : 'finch'; });
+  document.getElementById('swallows').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'blossomhill' : 'finch'; });
   document.querySelectorAll('#swallows .swbird').forEach(b => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'blossomhill'; } }));
   // The Japanese print: its picture leads on to the canal under cherry blossom, the space around it back to the swallows
   document.getElementById('blossomhill').addEventListener('click', e => { location.hash = e.target.closest('#bhship') ? 'harbour' : e.target.closest('.pic') ? 'sakuracanal' : 'swallows'; });
