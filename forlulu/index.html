@@ -375,9 +375,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #tornote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #tornote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #tornotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
-#tornotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:left;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;overflow:auto}
+#tornotetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:left;font:clamp(20px,min(3.4vmin + 7px,2.6vw + 4px),42px)/1.45 "Cormorant",Georgia,serif;color:#24402a;overflow:auto}
 #tornotetext::placeholder{color:#7f9a86;font-style:italic}
-#tornoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:left;font:clamp(17px,min(2.8vmin + 6px,2.1vw + 3px),36px)/1.45 "Cormorant",Georgia,serif;color:#24402a;white-space:pre-wrap;cursor:pointer}
+#tornoteread{flex:1;overflow:auto;padding:.4em .2em;text-align:left;font:clamp(20px,min(3.4vmin + 7px,2.6vw + 4px),42px)/1.45 "Cormorant",Georgia,serif;color:#24402a;white-space:pre-wrap;cursor:pointer}
 #tornoteedit{position:absolute;right:20%;bottom:11%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #628764;background:#eef6ee;color:#24402a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
 #tornoteedit:hover{opacity:1}
 #tornoteedit[hidden]{display:none}
@@ -4799,7 +4799,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 {
   // The message page after the tornado in Kansas: only the owner can write in it (it saves as they type); everyone else reads it.
   // On GitHub there is no storage, so the message is written into the page here.
-  const BAKED_TORNOTE = "";
+  const BAKED_TORNOTE = "\n\n\n\n\nThrown here and there amid the dust of various bookshops, \nUntouched then, now, by any readers thumb,\nFor my poems, stored deep like wines of precious vintage,\nI know a time will come.\n\nMarina Tsvetayeva";
   const sec = document.getElementById('tornote'), ta = document.getElementById('tornotetext'), st = document.getElementById('tornotest');
   const rd = document.getElementById('tornoteread'), pen = document.getElementById('tornoteedit');
   const setRich = (el, str) => {
