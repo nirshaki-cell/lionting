@@ -966,6 +966,12 @@ body.on-people #logo{display:none}
 .treehit{position:absolute;inset:0;width:100%;height:100%;z-index:3}
 #tree,#woods,#sky,#hills,#vgrass,#farhill,#vgrassmid,#vlake{cursor:pointer;pointer-events:all}
 #rhill{cursor:pointer;pointer-events:all}
+#valleytown{background:#e9efe6!important;overflow:hidden;cursor:pointer}
+#valleytown > *:not(.dreambg){position:relative;z-index:1}
+#valleytown .frame{height:min(90svh,calc(94vw*500/750))!important;width:auto!important;aspect-ratio:750/500;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
+#valleytown .frame::before,#valleytown .frame::after{display:none!important}
+#valleytown .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
+#valleytown .pic img{object-fit:contain!important}
 #valley{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #valley > *:not(.dreambg){position:relative;z-index:1}
 #valley .frame{height:min(94svh,calc(96vw*1651/2200))!important;width:auto!important;aspect-ratio:2200/1651;max-width:96vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -1272,6 +1278,14 @@ body.on-people #logo{display:none}
         <polygon id="vlake" points="870,1098 930,1072 1060,1066 1150,1074 1190,1095 1185,1128 1000,1132 875,1124" fill="transparent" role="button" tabindex="0" aria-label="The lake in the forest"/>
         <polygon id="tree" points="0,0 2000,0 2000,210 1600,230 1100,250 900,330 700,380 660,540 560,560 420,480 200,380 0,320" fill="transparent" role="button" tabindex="0" aria-label="Back to the bench"/>
       </svg>
+    </div>
+  </div>
+</main>
+
+<main class="stage" id="valleytown" hidden>
+  <div class="frame">
+    <div class="pic">
+      <img src="valleytown.jpg" draggable="false" alt="A cobbled street of brightly painted old houses, green, yellow and blue, with shuttered windows and a church, beneath steep green mountains" width="750" height="500">
     </div>
   </div>
 </main>
@@ -2892,7 +2906,9 @@ body.on-people #logo{display:none}
   const rhill = document.getElementById('rhill');
   rhill.addEventListener('click', e => { e.stopPropagation(); location.hash = 'valley'; });
   rhill.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'valley'; } });
-  document.getElementById('valley').addEventListener('click', () => { location.hash = 'view'; });
+  // The valley leads on to the cobbled street of painted houses; the space around it goes back to the view. The street leads back to the valley
+  document.getElementById('valley').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'valleytown' : 'view'; });
+  document.getElementById('valleytown').addEventListener('click', () => { location.hash = 'valley'; });
   const hills = document.getElementById('hills');
   hills.addEventListener('click', () => { location.hash = 'clouds'; });
   hills.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'clouds'; } });
@@ -2994,7 +3010,7 @@ body.on-people #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -3082,6 +3098,7 @@ body.on-people #logo{display:none}
     document.getElementById('gnote').hidden = v !== '#gnote';
     document.getElementById('lnote').hidden = v !== '#lnote';
     document.getElementById('valley').hidden = v !== '#valley';
+    document.getElementById('valleytown').hidden = v !== '#valleytown';
     document.getElementById('snote').hidden = v !== '#snote';
     document.getElementById('dnote').hidden = v !== '#dnote';
     document.getElementById('cnote').hidden = v !== '#cnote';
@@ -5163,7 +5180,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // the dreamy surround: each page gets a soft, blurred copy of its own picture behind it
-  const pages = ['main.stage:not([id])', '#woodpath', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
+  const pages = ['main.stage:not([id])', '#woodpath', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#loftroom', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#assyrian', '#lionflag', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#galaxy', '#mouse', '#view', '#meadow', '#bluebells', '#robin', '#finch', '#dog', '#hero', '#herroom', '#lady', '#inside', '#music', '#bird', '#irish', '#soup', '#clouds', '#etching', '#couple', '#bagpuss'];
   pages.forEach(sel => {
     const m = document.querySelector(sel); if (!m) return;
     const im = m.querySelector('img'); if (!im) return;
