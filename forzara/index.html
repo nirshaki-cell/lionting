@@ -332,7 +332,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 .hwbig[hidden]{display:none}
 .hwbig img{max-width:96vw;max-height:96svh;object-fit:contain;box-shadow:0 20px 60px #000}
 @media (max-width:900px){.letterpair{grid-template-columns:auto;justify-items:center}.handwritten{width:min(95vw,640px)}}
-@media (min-width:901px){#page:not(.big) .paperwrap{height:auto;width:min(46vw,820px)}.handwritten{width:min(46vw,820px)}.hwfig img{max-height:none}}
+/* the letter twice the size: the photos and the typed pages one above the other, each nearly the full width */
+.letterpair,.letterpair.solo{grid-template-columns:auto;justify-items:center}
+#page .paperwrap,#page:not(.big) .paperwrap{height:calc(min(95vw,1100px) * 2210 / 1554);width:auto}
+.handwritten{width:min(95vw,1100px)}
+.hwfig img{max-height:none}
 .sheetdel{position:absolute;right:3%;bottom:1.2%;z-index:3;background:none;border:0;cursor:pointer;font:italic 14px "Cormorant",Georgia,serif;color:#9c3b2e;text-decoration:underline;padding:4px}
 #page.big{align-content:start;padding-top:2.5svh;padding-bottom:6svh}
 #page.big .paperwrap{height:auto;width:min(95vw,1100px)}
