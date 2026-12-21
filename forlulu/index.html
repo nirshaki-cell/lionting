@@ -715,6 +715,12 @@ body.on-way #logo{display:none}
 .desklabel{font:400 clamp(10px,1.05vmin + 5px,16px)/1 "Smythe",Georgia,serif;color:#4a2c18;letter-spacing:.03em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fbf1df,0 0 6px #fbf1dfcc}
 #drawer .desklabel{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%)}
 #inklabel{position:absolute;transform:translate(-50%,-50%);z-index:3}
+#choose{position:fixed;inset:0;padding:0;overflow:hidden;cursor:pointer;background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat}
+#choose[hidden]{display:none}
+#choosecol{position:absolute;left:24%;right:24%;top:12%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.8svh;cursor:auto;overflow:auto}
+#choosecol h2{margin:0;text-align:center;font:400 clamp(24px,2.6vmin + 12px,42px)/1.2 "Smythe",Georgia,serif;color:#2c4a35}
+#choosecol .waycards{grid-template-columns:repeat(3,minmax(0,min(240px,calc(45svh - 100px))))}
+@media (max-aspect-ratio:1/1){#choosecol{left:14%;right:14%;top:9%;bottom:9%;justify-content:flex-start}#choosecol h2{font-size:clamp(19px,5.4vw,26px)}#choosecol .waycards{grid-template-columns:1fr}}
 #wayfind{position:fixed;inset:0;padding:0;overflow:hidden;cursor:pointer;background:#fefefe url(welcome.jpg) center / 100% 100% no-repeat}
 #wayfind[hidden]{display:none}
 #waycol{position:absolute;left:24%;right:24%;top:12%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.8svh;cursor:auto;overflow:auto}
@@ -2420,6 +2426,17 @@ body.on-people #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="choose" hidden>
+  <div id="choosecol">
+    <h2>Where would you like to go?</h2>
+    <div class="waycards">
+      <button class="waycard" type="button" data-go="letter"><img src="card_envelope.jpg" alt="" width="600" height="400"><span>The envelope</span></button>
+      <button class="waycard" type="button" data-go="recorder"><img src="card_recorder.jpg" alt="" width="600" height="400"><span>The tape recorder</span></button>
+      <button class="waycard" type="button" data-go="cottage"><img src="cottage.jpg" alt="" width="728" height="546"><span>The cottage</span></button>
+    </div>
+  </div>
+</main>
+
 <main class="stage" id="wayfind" hidden>
   <button id="waytab" type="button" aria-label="Poets and artists: a page about the poets and artists in the cottage">Poets &amp; artists</button>
   <div id="waycol">
@@ -3104,7 +3121,7 @@ body.on-people #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#tornote', '#lknote', '#stormloch', '#dragontrees', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#chessgame', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#choose', '#tornote', '#lknote', '#stormloch', '#dragontrees', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#chessgame', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -3231,6 +3248,7 @@ body.on-people #logo{display:none}
     document.getElementById('welcome').hidden = v !== '';
     document.getElementById('info').hidden = v !== '#info';
     document.getElementById('wayfind').hidden = v !== '#wayfind';
+    document.getElementById('choose').hidden = v !== '#choose';
     document.getElementById('people').hidden = v !== '#people';
     document.body.classList.toggle('on-people', v === '#people');
     document.body.classList.toggle('on-way', v === '#wayfind');
@@ -4591,7 +4609,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     el.addEventListener('click', e => { e.stopPropagation(); location.hash = h; });
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = h; } });
   };
-  go(dear, ''); go(body, 'cottage');
+  go(dear, ''); go(body, 'choose');
   sec.addEventListener('click', e => { if (!document.getElementById('introbox').contains(e.target)) location.hash = ''; });
   let started = false, db = null, doc = null, owner = false, timer = null, last = null;
   const save = async () => {
@@ -5509,6 +5527,16 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 </script>
 <script>
 {
+  // After the introduction: three ways in, straight to the envelope, the tape recorder or the cottage
+  const sec = document.getElementById('choose');
+  window.recFromChoose = false;
+  sec.querySelectorAll('.waycard').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); window.recFromChoose = b.dataset.go === 'recorder'; location.hash = b.dataset.go; }));
+  // Pressing the space around the cards goes back to the introduction
+  sec.addEventListener('click', e => { if (!e.target.closest('#choosecol')) location.hash = 'intro'; });
+}
+</script>
+<script>
+{
   // The tape recorder in the tree house: the owner adds recordings of his voice; she presses the recorder to hear them.
   const sec = document.getElementById('recorder'), svg = document.getElementById('recsvg'), list = document.getElementById('reclist');
   const st = document.getElementById('recst'), ctl = document.getElementById('recctl'), file = document.getElementById('recfile'), au = document.getElementById('recaudio');
@@ -5552,7 +5580,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   // Pressing the recorder itself plays or pauses the recording; the names underneath choose which one
   svg.addEventListener('click', e => { e.stopPropagation(); toggle(); });
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-  sec.addEventListener('click', e => { if (!e.target.closest('#reclist,#recctl,#recst')) { stop(); location.hash = 'treeinside'; } });
+  // Back to the tree house, or to the page of three ways in if she came from there
+  sec.addEventListener('click', e => { if (!e.target.closest('#reclist,#recctl,#recst')) { stop(); location.hash = window.recFromChoose ? 'choose' : 'treeinside'; } });
+  window.addEventListener('hashchange', e => { if (location.hash === '#recorder' && !/#choose$/.test(e.oldURL)) window.recFromChoose = false; });
   window.addEventListener('hashchange', () => { if (location.hash !== '#recorder') stop(); });
   const save = async () => {
     if (!owner || !doc) return;
@@ -5685,7 +5715,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 L12 4 L21 11.5 M5.5 9.6 V20 H18.5 V9.6 M10 20 V14.5 H14 V20" fill="none" stroke="#3d6b4c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lost? Back to the cottage</span>';
   document.body.append(btn);
   // Pages where lingering is natural, or where home is already in reach
-  const CALM = ['', '#welcome', '#rose', '#intro', '#cottage', '#info', '#people', '#wayfind', '#front', '#letter', '#page', '#fromlulu', '#recorder', '#inside'];
+  const CALM = ['', '#welcome', '#rose', '#intro', '#choose', '#cottage', '#info', '#people', '#wayfind', '#front', '#letter', '#page', '#fromlulu', '#recorder', '#inside'];
   const LINGER = 45000, MISSES = 3;
   let timer = 0, misses = 0;
   const hide = () => { btn.classList.remove('on'); btn.tabIndex = -1; };
