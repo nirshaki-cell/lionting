@@ -797,6 +797,10 @@ body.on-people #logo{display:none}
 #inforead.ownedit{cursor:text;outline:none;border-radius:6px;caret-color:#3d6b4c}
 #inforead.ownedit:focus{background:rgba(255,253,240,.55);box-shadow:0 0 0 2px #c9d6c8}
 #infost{margin:0;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
+.penword{display:inline-block;white-space:nowrap}
+.pench{display:inline-block;opacity:0;filter:blur(2px);transform:translateY(.06em);animation:penwrite .5s ease-out forwards}
+@keyframes penwrite{to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.pench{animation:none;opacity:1;filter:none;transform:none}}
 #welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4;z-index:5}
 #welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #intro{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4;z-index:5}
@@ -2430,6 +2434,38 @@ body.on-people #logo{display:none}
   <img src="nouveauframe.jpg" draggable="false" alt="An Art Nouveau frame of looping sage-green stems, pale green leaves and small buds on light mint" width="1920" height="1080">
   <h1 id="forlulu" role="link" tabindex="0">For Lulu</h1>
 </main>
+<script>
+// Writes the words already in an element out letter by letter, as if by a pen, from t0 ms, one letter every step ms.
+// Returns the time the last letter is written, so the next piece can follow on.
+window.penify = (el, t0, step) => {
+  const walk = n => {
+    for (const c of [...n.childNodes]) {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { f.append(part); t0 += part.includes('\n') ? step * 8 : step; return; }
+          const w = document.createElement('span'); w.className = 'penword';
+          for (const ch of part) {
+            const sp = document.createElement('span'); sp.className = 'pench'; sp.textContent = ch; sp.style.animationDelay = t0 + 'ms'; w.append(sp);
+            t0 += /[,.;:!?]/.test(ch) ? step * 3 : step;
+          }
+          f.append(w);
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1) walk(c);
+    }
+  };
+  walk(el); return t0;
+};
+{
+  // "For Lulu" on the front page is written out by hand each time the page opens, then stays
+  const h = document.getElementById('forlulu'), txt = h.textContent;
+  const write = () => { h.textContent = txt; window.penify(h, 400, 150); };
+  write();
+  window.addEventListener('hashchange', () => { if (!location.hash || location.hash === '#' || location.hash === '#welcome') write(); });
+}
+</script>
 
 <main class="stage" id="intro" hidden>
   <img src="nouveauframe.jpg" draggable="false" alt="" width="1920" height="1080">
@@ -4649,11 +4685,17 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       else if (part) el.append(document.createTextNode(part));
     });
   };
+  // Each time the page opens, the introduction is written out by hand, the greeting first, then the rest; it then stays
+  let shown = null;
   const showRead = text => {
+    shown = text;
     const t = String(text || '').replace(/^\s+/, ''), i = t.indexOf('\n');
     dear.textContent = i < 0 ? t : t.slice(0, i).trim();
     setRich(body, i < 0 ? '' : t.slice(i + 1).replace(/^\s*\n/, ''));
+    const t1 = window.penify ? window.penify(dear, 300, 70) : 0;
+    if (window.penify) window.penify(body, t1 + 500, 18);
   };
+  window.addEventListener('hashchange', () => { if (location.hash === '#intro' && shown !== null && !rd.hidden) showRead(shown); });
   const go = (el, h) => {
     el.addEventListener('click', e => { e.stopPropagation(); location.hash = h; });
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = h; } });
