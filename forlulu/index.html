@@ -392,8 +392,7 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #poemnoteread{display:grid;align-content:center;justify-content:start}
 #poemnoteread .hand{white-space:pre-wrap;font:400 clamp(22px,min(4vmin + 8px,3vw + 6px),50px)/1.55 "Pinyon Script","Cormorant",Georgia,cursive;color:#24402a}
 #poemnoteread .hand .word{display:inline-block;white-space:nowrap}
-#poemnoteread .hand .word span{opacity:0;display:inline-block;filter:blur(2px);transform:translateY(.06em);animation:penwrite .5s ease-out forwards}
-@keyframes penwrite{to{opacity:1;filter:none;transform:none}}
+#poemnoteread .hand .word span{opacity:0;display:inline-block;transform:translateY(.06em);animation:penwrite .45s ease-out forwards}
 @media (prefers-reduced-motion:reduce){#poemnoteread .hand .word span{animation:none;opacity:1;filter:none;transform:none}}
 @media (max-aspect-ratio:3/4){#poemnotebox{left:14%;right:14%;top:10%;bottom:10%}#poemnoteedit{right:12%;bottom:9%}}
 #tornote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
@@ -798,8 +797,9 @@ body.on-people #logo{display:none}
 #inforead.ownedit:focus{background:rgba(255,253,240,.55);box-shadow:0 0 0 2px #c9d6c8}
 #infost{margin:0;font:italic 13px "Cormorant",Georgia,serif;color:#6b7f70;min-height:1.2em}
 .penword{display:inline-block;white-space:nowrap}
-.pench{display:inline-block;opacity:0;filter:blur(2px);transform:translateY(.06em);animation:penwrite .5s ease-out forwards}
-@keyframes penwrite{to{opacity:1;filter:none;transform:none}}
+.pench{display:inline-block;opacity:0;transform:translateY(.06em);animation:penwrite .45s ease-out forwards}
+.pendone .pench,.pendone .word span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+@keyframes penwrite{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pench{animation:none;opacity:1;filter:none;transform:none}}
 #welcome{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4;z-index:5}
 #welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
@@ -2456,7 +2456,12 @@ window.penify = (el, t0, step) => {
       } else if (c.nodeType === 1) walk(c);
     }
   };
-  walk(el); return t0;
+  // Once the last letter is written, every letter is set firmly in place, so none can stay faint or blurred
+  const run = el._penRun = (el._penRun || 0) + 1;
+  el.classList.remove('pendone');
+  walk(el);
+  setTimeout(() => { if (el._penRun === run) el.classList.add('pendone'); }, t0 + 600);
+  return t0;
 };
 {
   // "For Lulu" on the front page is written out by hand each time the page opens, then stays
@@ -4942,6 +4947,8 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       });
     });
     el.append(box);
+    // Once the last letter is written, every letter is set firmly in place, so none can stay faint or blurred
+    setTimeout(() => box.classList.add('pendone'), t + 600);
   };
   window.addEventListener('hashchange', () => { if (location.hash === '#poemnote' && rd.hidden === false) handwrite(rd, poem); });
   const setRich = (el, str) => {
