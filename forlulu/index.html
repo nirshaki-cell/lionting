@@ -1213,7 +1213,7 @@ body.on-people #logo{display:none}
 #venus .frame{height:min(85svh,calc(90vw*800/658))!important;width:auto!important;aspect-ratio:658/800;max-width:90vw;background:transparent!important;padding:0!important;box-shadow:none!important}
 #venus .frame::before,#venus .frame::after{display:none!important}
 #venus .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
-#venus .pic img{object-fit:contain!important}
+#venus .pic img{object-fit:contain!important;cursor:pointer}
 #kiss{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #kiss > *:not(.dreambg){position:relative;z-index:1}
 #kiss .frame{height:min(90svh,calc(92vw*1270/1013))!important;width:auto!important;aspect-ratio:1013/1270;max-width:92vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -3311,8 +3311,9 @@ body.on-people #logo{display:none}
   document.getElementById('vanity').addEventListener('click', e => { if (e.target.closest('#vanitylink')) return; location.hash = 'bedroom'; });
   document.getElementById('bdbed').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'venus'; } });
   // Venus: the word Venus leads to The Kiss, everywhere else back to the bedroom; The Kiss leads back to Venus
-  document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('#venusword') ? 'kiss' : 'bedroom'; });
-  // Pressing the kiss woodcut opens the flower garden animation; the space around it goes back to the girl at the mirror
+  // Pressing the Venus drawing (or its word) opens the kiss woodcut; the space around it goes back to the bedroom
+  document.getElementById('venus').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'kiss' : 'bedroom'; });
+  // Pressing the kiss woodcut opens the flower garden animation; the space around it goes back to the Venus drawing
   document.getElementById('kiss').addEventListener('click', e => { if (e.target.closest('#kisseye')) return; location.hash = e.target.closest('.pic') ? 'garden' : 'venus'; });
   document.getElementById('gardenback').addEventListener('click', () => { location.hash = 'kiss'; });
   document.getElementById('bddoors').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'moonlady'; } });
