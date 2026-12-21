@@ -389,6 +389,12 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #poemnoteedit[hidden]{display:none}
 #poemnoteedit:focus-visible{outline:2px solid #24402a;outline-offset:2px}
 #poemnotest{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#5d7d61;min-height:1.2em}
+#poemnoteread{display:grid;align-content:center;justify-content:start}
+#poemnoteread .hand{white-space:pre-wrap;font:400 clamp(22px,min(4vmin + 8px,3vw + 6px),50px)/1.55 "Pinyon Script","Cormorant",Georgia,cursive;color:#24402a}
+#poemnoteread .hand .word{display:inline-block;white-space:nowrap}
+#poemnoteread .hand .word span{opacity:0;display:inline-block;filter:blur(2px);transform:translateY(.06em);animation:penwrite .5s ease-out forwards}
+@keyframes penwrite{to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){#poemnoteread .hand .word span{animation:none;opacity:1;filter:none;transform:none}}
 @media (max-aspect-ratio:3/4){#poemnotebox{left:14%;right:14%;top:10%;bottom:10%}#poemnoteedit{right:12%;bottom:9%}}
 #tornote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #tornote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
@@ -4869,10 +4875,33 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
 <script>
 {
   // The poem page, from the page of ways in: only the owner can write in it (it saves as they type); everyone else reads it.
-  // On GitHub there is no storage, so the message is written into the page here.
-  const BAKED_POEMNOTE = "";
+  // Each time the page opens, the poem is written out letter by letter, as if by hand, and then stays.
+  // On GitHub there is no storage, so the poem is written into the page here.
+  const BAKED_POEMNOTE = "You are my song my dark blue dream,\nof doves of winter's drowsy drone,\nof sleighs that slowly go\nthrough grey blue shadows on the snow";
   const sec = document.getElementById('poemnote'), ta = document.getElementById('poemnotetext'), st = document.getElementById('poemnotest');
   const rd = document.getElementById('poemnoteread'), pen = document.getElementById('poemnoteedit');
+  let poem = '';
+  const handwrite = (el, str) => {
+    poem = String(str || '');
+    el.textContent = '';
+    const box = document.createElement('div'); box.className = 'hand';
+    let t = 300;
+    // Letters are kept together in their words, so a line only ever breaks between words
+    poem.replace(/^\s+|\s+$/g, '').split('\n').forEach((line, li) => {
+      if (li) { box.append('\n'); t += 350; }
+      line.split(' ').forEach((word, wi) => {
+        if (wi) { box.append(' '); t += 60; }
+        const w = document.createElement('span'); w.className = 'word';
+        for (const ch of word) {
+          const sp = document.createElement('span'); sp.textContent = ch; sp.style.animationDelay = t + 'ms'; w.append(sp);
+          t += /[,.]/.test(ch) ? 260 : 85;
+        }
+        box.append(w);
+      });
+    });
+    el.append(box);
+  };
+  window.addEventListener('hashchange', () => { if (location.hash === '#poemnote' && rd.hidden === false) handwrite(rd, poem); });
   const setRich = (el, str) => {
     el.textContent = '';
     String(str || '').split(/(\*[^*\n]+\*)/).forEach(part => {
@@ -4897,7 +4926,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     const db = await use('db');
     const user = await use('user');
     owner = user ? ((await user.isOwner()) ?? false) : false;
-    if (!db) { setRich(rd, BAKED_POEMNOTE); return; }
+    if (!db) { handwrite(rd, BAKED_POEMNOTE); return; }
     doc = db.doc('myletter/poemnote');
     if (owner) {
       ta.readOnly = false; ta.placeholder = 'Write your poem here…';
@@ -4906,7 +4935,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
         ta.hidden = !on; rd.hidden = on;
         pen.setAttribute('aria-label', on ? 'Finish writing' : 'Write the poem'); pen.title = pen.getAttribute('aria-label');
         st.textContent = on ? 'Only you can type here. It saves as you write. Press the pen again when you’re done.' : '';
-        if (on) ta.focus(); else { clearTimeout(timer); save(); setRich(rd, ta.value); }
+        if (on) ta.focus(); else { clearTimeout(timer); save(); handwrite(rd, ta.value); }
       };
       pen.addEventListener('click', e => { e.stopPropagation(); setEdit(ta.hidden); });
       window.addEventListener('hashchange', () => { if (location.hash !== '#poemnote' && !ta.hidden) setEdit(false); });
@@ -4916,7 +4945,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       const v = typeof d.text === 'string' ? d.text : '';
       last = v;
       if (document.activeElement !== ta) ta.value = v;
-      setRich(rd, v);
+      if (v !== poem) handwrite(rd, v);
     }, () => {});
   };
   const check = () => { if (location.hash === '#poemnote') start(); };
