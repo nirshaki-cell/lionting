@@ -930,6 +930,7 @@ body.on-people #logo{display:none}
 #fllist{display:grid;gap:6svh}
 .flletter h3{margin:0 0 14px;text-align:center;font:italic 500 clamp(16px,1.2vmin + 10px,22px) "Cormorant",Georgia,serif;color:#d6e4d2}
 .flpages{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.fltext{white-space:pre-wrap;margin:0 auto;max-width:760px;padding:clamp(20px,4vmin,44px);background:#f7f1e3;color:#2a2418;border-radius:4px;box-shadow:0 0 30px 6px rgba(255,255,255,.18),0 20px 50px -20px #000;font:clamp(19px,1.6vmin + 12px,26px)/1.6 "Cormorant",Georgia,serif;cursor:auto}
 .flpages img{height:min(70svh,640px);max-width:92vw;width:auto;object-fit:contain;background:#f4efe4;box-shadow:0 0 30px 6px rgba(255,255,255,.18),0 20px 50px -20px #000;cursor:zoom-in}
 #flempty{text-align:center;font:italic clamp(16px,1.2vmin + 10px,21px)/1.6 "Cormorant",Georgia,serif;color:#d6e4d2}
 #flbig{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0b1410ee;cursor:zoom-out}
@@ -2569,7 +2570,7 @@ body.on-people #logo{display:none}
     <h2>Letters from Lulu</h2>
     <p class="flnav"><button class="photolink" type="button" id="flarchive">all our letters, old and new</button></p>
     <div id="fllist"></div>
-    <p id="flempty" hidden>No letters here yet. When a letter comes through the inkwell, it will appear here.</p>
+    <p id="flempty" hidden>No letters here yet. When she writes to you through the inkwell, her letter will appear here.</p>
   </div>
   <div id="flbig" hidden><img alt=""></div>
 </main>
@@ -2585,7 +2586,7 @@ body.on-people #logo{display:none}
       <button class="luluslot" id="luluslot" type="button" hidden aria-label="A letter from Lulu, lying on the desk" title="Letters from Lulu">
         <svg viewBox="0 0 120 50" aria-hidden="true"><path d="M16 4 L104 4 L117 46 L3 46 Z" fill="#fbf4e6" stroke="#8a7a66" stroke-width="1"/><path d="M16 4 L60 28 L104 4" fill="none" stroke="#8a7a66" stroke-width="1"/><path d="M3 46 L48 24 M117 46 L72 24" fill="none" stroke="#b9ab96" stroke-width=".8"/><ellipse cx="60" cy="28" rx="5.5" ry="3.6" fill="#b5524a"/></svg>
       </button>
-      <a class="inkwell" id="inkwell" href="https://drive.google.com/drive/folders/1RHD_D87E2NtAbl-2UhYJLDJ9T8h74aW_" target="_blank" rel="noopener noreferrer" aria-label="The inkwell: send me photos of your letters (opens a shared folder)" title="Send me your letters">
+      <a class="inkwell" id="inkwell" href="mailto:nirshaki@googlemail.com?subject=A%20letter%20for%20Nir" target="_blank" rel="noopener noreferrer" aria-label="The inkwell: write me a letter (opens a new email to me; attach photos of your handwritten pages or simply type)" title="Write me a letter">
         <svg viewBox="0 0 80 100" aria-hidden="true">
           <path d="M58 6 C 50 18, 44 34, 41 56" fill="none" stroke="#5b4a3a" stroke-width="1.6"/>
           <path d="M58 6 C 70 12, 66 30, 52 40 C 50 30, 52 18, 58 6 Z" fill="#f4ede0" stroke="#8a7a66" stroke-width="1"/>
@@ -3492,7 +3493,7 @@ body.on-people #logo{display:none}
     drawer.style.left = (ox + 538 * k) + 'px'; drawer.style.top = (oy + 336 * k) + 'px';
     drawer.style.width = (194 * k) + 'px'; drawer.style.height = (62 * k) + 'px';
   };
-  // The little inkwell on the writing flap opens the shared folder where she can send photos of her letters
+  // The little inkwell on the writing flap opens a new email to me, for photos of her letters or a typed message
   const inkwell = document.getElementById('inkwell');
   inkwell.addEventListener('click', e => e.stopPropagation());
   const placeInk = () => {
@@ -5414,7 +5415,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
   const src = id => /^[A-Za-z0-9_-]{8,64}$/.test(id) ? '/_blob/' + id : '';
   const render = docs => {
     list.textContent = '';
-    const letters = docs.map(d => d.data() || {}).filter(x => Array.isArray(x.photos) && x.photos.length)
+    const letters = docs.map(d => d.data() || {}).map(x => ({ ...x, photos: Array.isArray(x.photos) ? x.photos : [], text: typeof x.text === 'string' ? x.text.trim() : '' })).filter(x => x.photos.length || x.text)
       .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     empty.hidden = letters.length > 0;
     letters.forEach(l => {
@@ -5428,7 +5429,9 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
         im.addEventListener('click', e => { e.stopPropagation(); big.querySelector('img').src = u; big.hidden = false; });
         pg.append(im);
       });
-      box.append(pg); list.append(box);
+      if (l.text) { const t = document.createElement('div'); t.className = 'fltext'; t.textContent = l.text; t.addEventListener('click', e => e.stopPropagation()); box.append(t); }
+      if (pg.childElementCount) box.append(pg);
+      list.append(box);
     });
   };
   (async () => {
@@ -5496,7 +5499,7 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
       render();
     }, () => {});
     db.collection('fromlulu').onSnapshot(snap => {
-      hers = snap.docs.map(d => d.data() || {}).filter(x => Array.isArray(x.photos) && x.photos.length).map(x => ({ who: 'lulu', date: x.date || '', photos: x.photos, pages: [] }));
+      hers = snap.docs.map(d => d.data() || {}).map(x => ({ who: 'lulu', date: x.date || '', photos: Array.isArray(x.photos) ? x.photos : [], pages: typeof x.text === 'string' && x.text.trim() ? [x.text.trim()] : [] })).filter(x => x.photos.length || x.pages.length);
       render();
     }, () => {});
   };
