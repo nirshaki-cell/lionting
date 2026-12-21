@@ -310,7 +310,9 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #northern{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;background:#06101c!important;overflow:hidden}
 #northern[hidden]{display:none!important}
 #northern iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-#northernback{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;z-index:2}
+#northernback{position:absolute;left:0;right:0;bottom:0;top:auto;width:100%;height:45%;background:transparent;border:0;cursor:pointer;z-index:2}
+#northernsky{position:absolute;left:0;right:0;top:0;width:100%;height:55%;background:transparent;border:0;cursor:pointer;z-index:2}
+#northernsky:focus-visible{outline:3px solid #9fe8c0;outline-offset:-6px}
 #northernback:focus-visible{outline:3px solid #9fe8c0;outline-offset:-6px}
 #garden{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;background:#dfeadb!important;overflow:hidden}
 #garden[hidden]{display:none!important}
@@ -401,6 +403,23 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #poemnoteread .hand .word span{opacity:0;display:inline-block;transform:translateY(.06em);animation:penwrite .45s ease-out forwards}
 @media (prefers-reduced-motion:reduce){#poemnoteread .hand .word span{animation:none;opacity:1;filter:none;transform:none}}
 @media (max-aspect-ratio:3/4){#poemnotebox{left:14%;right:14%;top:10%;bottom:10%}#poemnoteedit{right:12%;bottom:9%}}
+#poem2note{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
+#poem2note>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#poem2notebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
+#poem2notetext{flex:1;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:.4em .2em;text-align:left;font:clamp(20px,min(3.4vmin + 7px,2.6vw + 4px),42px)/1.45 "Cormorant",Georgia,serif;color:#24402a;overflow:auto}
+#poem2notetext::placeholder{color:#7f9a86;font-style:italic}
+#poem2noteread{flex:1;overflow:auto;padding:.4em .2em;text-align:left;font:clamp(20px,min(3.4vmin + 7px,2.6vw + 4px),42px)/1.45 "Cormorant",Georgia,serif;color:#24402a;white-space:pre-wrap;cursor:pointer}
+#poem2noteedit{position:absolute;right:20%;bottom:11%;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #628764;background:#eef6ee;color:#24402a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.75}
+#poem2noteedit:hover{opacity:1}
+#poem2noteedit[hidden]{display:none}
+#poem2noteedit:focus-visible{outline:2px solid #24402a;outline-offset:2px}
+#poem2notest{margin:0;text-align:center;font:italic 13px "Cormorant",Georgia,serif;color:#5d7d61;min-height:1.2em}
+#poem2noteread{display:grid;align-content:center;justify-content:start}
+#poem2noteread .hand{white-space:pre-wrap;font:400 clamp(22px,min(4vmin + 8px,3vw + 6px),50px)/1.55 "Pinyon Script","Cormorant",Georgia,cursive;color:#24402a}
+#poem2noteread .hand .word{display:inline-block;white-space:nowrap}
+#poem2noteread .hand .word span{opacity:0;display:inline-block;transform:translateY(.06em);animation:penwrite .45s ease-out forwards}
+@media (prefers-reduced-motion:reduce){#poem2noteread .hand .word span{animation:none;opacity:1;filter:none;transform:none}}
+@media (max-aspect-ratio:3/4){#poem2notebox{left:14%;right:14%;top:10%;bottom:10%}#poem2noteedit{right:12%;bottom:9%}}
 #tornote{position:fixed;inset:0;padding:0;cursor:pointer;background:#e2f2e4!important;z-index:5}
 #tornote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #tornotebox{position:absolute;left:22%;right:22%;top:12%;bottom:12%;display:flex;flex-direction:column;cursor:auto}
@@ -1531,6 +1550,7 @@ body.on-people #logo{display:none}
 
 <main class="stage" id="northern" hidden>
   <iframe data-src="northern.html" title="The northern lights rippling and shimmering over a snowy fjord at night, mirrored in the water" tabindex="-1"></iframe>
+  <button id="northernsky" type="button" aria-label="The northern lights: to a poem"></button>
   <button id="northernback" type="button" aria-label="Back to the meadow by the river"></button>
 </main>
 
@@ -2186,6 +2206,16 @@ body.on-people #logo{display:none}
     <p id="poemnotest" role="status" aria-live="polite"></p>
   </div>
   <button id="poemnoteedit" type="button" aria-label="Write the message" title="Write the message" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button>
+</main>
+
+<main class="stage" id="poem2note" hidden>
+  <img src="nouveauframe.jpg" draggable="false" alt="">
+  <div id="poem2notebox">
+    <textarea id="poem2notetext" readonly aria-label="A poem under the northern lights" hidden></textarea>
+    <div id="poem2noteread"></div>
+    <p id="poem2notest" role="status" aria-live="polite"></p>
+  </div>
+  <button id="poem2noteedit" type="button" aria-label="Write the message" title="Write the message" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button>
 </main>
 
 <main class="stage" id="tornote" hidden>
@@ -3045,7 +3075,8 @@ window.penify = (el, t0, step) => {
   // The grey sky above the meadow opens the northern lights; the river and the field keep their own ways on
   document.getElementById('meadow').addEventListener('click', e => { location.hash = e.target.closest('#msky') ? 'northern' : e.target.closest('#mriver') ? 'river' : e.target.closest('#mleft') ? 'fieldtrees' : 'cottage'; });
   document.getElementById('msky').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'northern'; } });
-  // The northern lights play only while their page is open; pressing anywhere goes back to the meadow
+  // The northern lights play only while their page is open; pressing the lights opens a poem, pressing the land and water below goes back to the meadow
+  document.getElementById('northernsky').addEventListener('click', () => { location.hash = 'poem2note'; });
   document.getElementById('northernback').addEventListener('click', () => { location.hash = 'meadow'; });
   const nlFrame = document.querySelector('#northern iframe');
   const nlCheck = () => { if (location.hash === '#northern') { if (!nlFrame.getAttribute('src')) nlFrame.src = nlFrame.dataset.src; } else if (nlFrame.getAttribute('src')) nlFrame.removeAttribute('src'); };
@@ -3224,7 +3255,7 @@ window.penify = (el, t0, step) => {
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#choose', '#northern', '#poemnote', '#tornote', '#lknote', '#stormloch', '#dragontrees', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#garden', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#chessgame', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#choose', '#northern', '#poem2note', '#poemnote', '#tornote', '#lknote', '#stormloch', '#dragontrees', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#garden', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#chessgame', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -3241,6 +3272,7 @@ window.penify = (el, t0, step) => {
     document.getElementById('kiss').hidden = v !== '#kiss';
     document.getElementById('garden').hidden = v !== '#garden';
     document.getElementById('northern').hidden = v !== '#northern';
+    document.getElementById('poem2note').hidden = v !== '#poem2note';
     document.getElementById('castle').hidden = v !== '#castle';
     document.getElementById('stormloch').hidden = v !== '#stormloch';
     document.getElementById('mistvalley').hidden = v !== '#mistvalley';
@@ -5017,6 +5049,88 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     }, () => {});
   };
   const check = () => { if (location.hash === '#poemnote') start(); };
+  window.addEventListener('hashchange', check); check();
+}
+</script>
+<script>
+{
+  // The poem under the northern lights: only the owner can write in it (it saves as they type); everyone else reads it.
+  // Each time the page opens, the poem is written out letter by letter, as if by hand, and then stays.
+  // On GitHub there is no storage, so the poem is written into the page here.
+  const BAKED_POEM2NOTE = "";
+  const sec = document.getElementById('poem2note'), ta = document.getElementById('poem2notetext'), st = document.getElementById('poem2notest');
+  const rd = document.getElementById('poem2noteread'), pen = document.getElementById('poem2noteedit');
+  let poem = '';
+  const handwrite = (el, str) => {
+    poem = String(str || '');
+    el.textContent = '';
+    const box = document.createElement('div'); box.className = 'hand';
+    let t = 300;
+    // Letters are kept together in their words, so a line only ever breaks between words
+    poem.replace(/^\s+|\s+$/g, '').split('\n').forEach((line, li) => {
+      if (li) { box.append('\n'); t += 350; }
+      line.split(' ').forEach((word, wi) => {
+        if (wi) { box.append(' '); t += 60; }
+        const w = document.createElement('span'); w.className = 'word';
+        for (const ch of word) {
+          const sp = document.createElement('span'); sp.textContent = ch; sp.style.animationDelay = t + 'ms'; w.append(sp);
+          t += /[,.]/.test(ch) ? 260 : 85;
+        }
+        box.append(w);
+      });
+    });
+    el.append(box);
+    // Once the last letter is written, every letter is set firmly in place, so none can stay faint or blurred
+    setTimeout(() => box.classList.add('pendone'), t + 600);
+  };
+  window.addEventListener('hashchange', () => { if (location.hash === '#poem2note' && rd.hidden === false) handwrite(rd, poem); });
+  const setRich = (el, str) => {
+    el.textContent = '';
+    String(str || '').split(/(\*[^*\n]+\*)/).forEach(part => {
+      if (/^\*[^*\n]+\*$/.test(part)) { const em = document.createElement('em'); em.textContent = part.slice(1, -1); el.append(em); }
+      else if (part) el.append(document.createTextNode(part));
+    });
+  };
+  // Pressing the page (but not while writing) goes back to the northern lights
+  sec.addEventListener('click', e => { if (e.target.closest('#poem2noteedit') || (!ta.hidden && e.target === ta)) return; location.hash = 'northern'; });
+  let started = false, doc = null, owner = false, timer = null, last = null;
+  const save = async () => {
+    if (!owner || !doc || ta.value === last) return;
+    const v = ta.value;
+    try { await doc.set({ text: v, updatedAt: new Date().toISOString() }); last = v; st.textContent = 'Saved.'; }
+    catch (e) { st.textContent = 'Couldn’t save just now. Keep typing and it will try again.'; }
+  };
+  ta.addEventListener('input', () => { if (!owner) return; st.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(save, 1200); });
+  ta.addEventListener('blur', () => { if (owner) { clearTimeout(timer); save(); } });
+  const start = async () => {
+    if (started) return; started = true;
+    const use = n => { try { return window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
+    const db = await use('db');
+    const user = await use('user');
+    owner = user ? ((await user.isOwner()) ?? false) : false;
+    if (!db) { handwrite(rd, BAKED_POEM2NOTE); return; }
+    doc = db.doc('myletter/poem2note');
+    if (owner) {
+      ta.readOnly = false; ta.placeholder = 'Write your poem here…';
+      pen.hidden = false;
+      const setEdit = on => {
+        ta.hidden = !on; rd.hidden = on;
+        pen.setAttribute('aria-label', on ? 'Finish writing' : 'Write the poem'); pen.title = pen.getAttribute('aria-label');
+        st.textContent = on ? 'Only you can type here. It saves as you write. Press the pen again when you’re done.' : '';
+        if (on) ta.focus(); else { clearTimeout(timer); save(); handwrite(rd, ta.value); }
+      };
+      pen.addEventListener('click', e => { e.stopPropagation(); setEdit(ta.hidden); });
+      window.addEventListener('hashchange', () => { if (location.hash !== '#poem2note' && !ta.hidden) setEdit(false); });
+    }
+    doc.onSnapshot(snap => {
+      const d = snap.exists ? (snap.data() || {}) : {};
+      const v = typeof d.text === 'string' ? d.text : '';
+      last = v;
+      if (document.activeElement !== ta) ta.value = v;
+      if (v !== poem) handwrite(rd, v);
+    }, () => {});
+  };
+  const check = () => { if (location.hash === '#poem2note') start(); };
   window.addEventListener('hashchange', check); check();
 }
 </script>
