@@ -66,7 +66,8 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #meadow .meadowbox .mplaces{inset:0!important}
 #meadow .meadowbox .mgrass{left:0!important;right:0!important;bottom:0!important;height:47%!important}
 #meadow .mleftsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#mleft,#mriver{fill:transparent;pointer-events:all;cursor:pointer}
+#mleft,#mriver,#msky{fill:transparent;pointer-events:all;cursor:pointer}
+#msky:focus-visible{stroke:#fff8;stroke-width:3}
 #mriver:focus-visible{stroke:#fff8;stroke-width:3}
 #river{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #river > *:not(.dreambg){position:relative;z-index:1}
@@ -306,6 +307,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #rose{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;background:#fbe4e0!important;overflow:hidden}
 #rose[hidden]{display:none!important}
 #rose iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#northern{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;background:#06101c!important;overflow:hidden}
+#northern[hidden]{display:none!important}
+#northern iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#northernback{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;z-index:2}
+#northernback:focus-visible{outline:3px solid #9fe8c0;outline-offset:-6px}
 #garden{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;background:#dfeadb!important;overflow:hidden}
 #garden[hidden]{display:none!important}
 #garden iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
@@ -1523,6 +1529,11 @@ body.on-people #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="northern" hidden>
+  <iframe data-src="northern.html" title="The northern lights rippling and shimmering over a snowy fjord at night, mirrored in the water" tabindex="-1"></iframe>
+  <button id="northernback" type="button" aria-label="Back to the meadow by the river"></button>
+</main>
+
 <main class="stage" id="garden" hidden>
   <iframe src="garden.html" title="Flowers of many kinds and colours blooming and wilting at random" loading="lazy" tabindex="-1"></iframe>
   <button id="gardenback" type="button" aria-label="Back to the kiss woodcut"></button>
@@ -1633,7 +1644,7 @@ body.on-people #logo{display:none}
   <div class="meadowbox">
     <img class="fullpic" draggable="false" src="meadow.jpg" alt="A bright green meadow running down to a river lined with sunlit willows, under a dark stormy sky" width="640" height="480">
     <button class="mgrass" type="button" aria-label="The grass"></button>
-    <svg class="mleftsvg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice"><rect id="mleft" x="0" y="118" width="142" height="140" role="button" tabindex="0" aria-label="Left of the willow by the river: a field at sunset"/><polygon id="mriver" points="0,256 140,252 200,247 255,238 268,224 330,222 396,233 392,246 330,249 282,251 242,263 150,270 60,277 0,286" role="button" tabindex="0" aria-label="The river"/></svg>
+    <svg class="mleftsvg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice"><rect id="mleft" x="0" y="118" width="142" height="140" role="button" tabindex="0" aria-label="Left of the willow by the river: a field at sunset"/><polygon id="mriver" points="0,256 140,252 200,247 255,238 268,224 330,222 396,233 392,246 330,249 282,251 242,263 150,270 60,277 0,286" role="button" tabindex="0" aria-label="The river"/><polygon id="msky" points="0,0 640,0 640,150 600,158 560,150 530,112 495,116 470,150 440,140 400,150 360,156 340,140 300,128 292,108 276,108 262,128 200,124 150,130 100,148 60,138 30,134 0,140" role="button" tabindex="0" aria-label="The grey sky: to the northern lights"/></svg>
     <div class="mplaces" id="mplaces"></div>
   </div>
   <div class="mborder" id="mborder"></div>
@@ -3031,7 +3042,14 @@ window.penify = (el, t0, step) => {
   };
   new ResizeObserver(placeTrain).observe(bpimg);
   window.addEventListener('hashchange', () => { if (location.hash === '#bagpuss') requestAnimationFrame(placeTrain); });
-  document.getElementById('meadow').addEventListener('click', e => { location.hash = e.target.closest('#mriver') ? 'river' : e.target.closest('#mleft') ? 'fieldtrees' : 'cottage'; });
+  // The grey sky above the meadow opens the northern lights; the river and the field keep their own ways on
+  document.getElementById('meadow').addEventListener('click', e => { location.hash = e.target.closest('#msky') ? 'northern' : e.target.closest('#mriver') ? 'river' : e.target.closest('#mleft') ? 'fieldtrees' : 'cottage'; });
+  document.getElementById('msky').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'northern'; } });
+  // The northern lights play only while their page is open; pressing anywhere goes back to the meadow
+  document.getElementById('northernback').addEventListener('click', () => { location.hash = 'meadow'; });
+  const nlFrame = document.querySelector('#northern iframe');
+  const nlCheck = () => { if (location.hash === '#northern') { if (!nlFrame.getAttribute('src')) nlFrame.src = nlFrame.dataset.src; } else if (nlFrame.getAttribute('src')) nlFrame.removeAttribute('src'); };
+  window.addEventListener('hashchange', nlCheck); nlCheck();
   document.getElementById('mriver').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = 'river'; } });
   // The river page: the water leads to the castle on the loch, everywhere else back to the garden
   document.getElementById('river').addEventListener('click', e => { location.hash = e.target.closest('#rvwater') ? 'castle' : 'meadow'; });
@@ -3206,7 +3224,7 @@ window.penify = (el, t0, step) => {
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#choose', '#poemnote', '#tornote', '#lknote', '#stormloch', '#dragontrees', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#garden', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#chessgame', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#choose', '#northern', '#poemnote', '#tornote', '#lknote', '#stormloch', '#dragontrees', '#valleytown', '#valley', '#expulsion', '#threemen', '#alexpalace', '#ghosttube', '#cnote', '#loftroom', '#vnote2', '#vnote', '#dnote', '#snote', '#lnote', '#bryter', '#drakecolour', '#papua', '#dancers', '#wreck', '#shaolin', '#studioone', '#rose', '#hnote', '#hut', '#beingtime', '#benjamin', '#spaniel', '#doorway', '#tornado', '#vanity', '#school', '#gnote', '#grotto', '#seacave', '#wisteria', '#bonsai', '#farmroad', '#tiamat', '#assyrian', '#lionflag', '#people', '#woodpath', '#grille', '#poseidon', '#neptune', '#falconer', '#swans', '#fishes', '#lake', '#brickwall', '#martini', '#skeleton', '#espresso', '#cake', '#desert', '#balcony', '#sakuracanal', '#lampshade', '#sleeper', '#emily', '#blossomhill', '#puddy', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#garden', '#castle', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#chessgame', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('lampshade').hidden = v !== '#lampshade';
     document.getElementById('mouse').hidden = v !== '#mouse';
@@ -3222,6 +3240,7 @@ window.penify = (el, t0, step) => {
     document.getElementById('venus').hidden = v !== '#venus';
     document.getElementById('kiss').hidden = v !== '#kiss';
     document.getElementById('garden').hidden = v !== '#garden';
+    document.getElementById('northern').hidden = v !== '#northern';
     document.getElementById('castle').hidden = v !== '#castle';
     document.getElementById('stormloch').hidden = v !== '#stormloch';
     document.getElementById('mistvalley').hidden = v !== '#mistvalley';
