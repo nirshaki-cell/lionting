@@ -85,6 +85,11 @@ main.stage:not([id]) .pic,#view .pic,#meadow .pic,#bluebells .pic,#robin .pic,#f
 #towerroom .frame::before,#towerroom .frame::after{display:none!important}
 #towerroom .pic{border:0!important;background:transparent!important;box-shadow:0 0 30px 6px rgba(255,255,255,.35)!important}
 #towerroom .pic img{object-fit:contain!important}
+#herbarium{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;background:#f5efe2!important;overflow:hidden}
+#herbarium[hidden]{display:none!important}
+#herbarium iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#herbback{position:absolute;left:max(14px,2vw);bottom:max(14px,2vh);z-index:3;min-height:44px;padding:9px 18px 9px 14px;border:1px solid #b68f40;border-radius:22px;background:#213a31;color:#f5efe2;font:italic 600 clamp(16px,.9vmin + 11px,21px)/1.1 "Cormorant",Georgia,serif;cursor:pointer;box-shadow:0 6px 16px -6px #000a}
+#herbback:hover,#herbback:focus-visible{background:#2f5144;outline:none}
 #archgarden{background:#e9efe6!important;overflow:hidden;cursor:pointer}
 #archgarden > *:not(.dreambg){position:relative;z-index:1}
 #archgarden .frame{height:min(92svh,calc(94vw*1280/1600))!important;width:auto!important;aspect-ratio:1600/1280;max-width:94vw;background:transparent!important;padding:0!important;box-shadow:none!important}
@@ -926,6 +931,11 @@ body.on-way #logo{display:none}
   </div>
 </main>
 
+<main class="stage" id="herbarium" hidden>
+  <iframe data-src="herbarium.html" title="Herbarium Symbolica: European flowers, trees, plants and birds in poetry, literature and sacred lore"></iframe>
+  <button id="herbback" type="button">← Back to the garden</button>
+</main>
+
 <main class="stage" id="archgarden" hidden>
   <div class="frame">
     <div class="pic">
@@ -1669,7 +1679,13 @@ body.on-way #logo{display:none}
   document.getElementById('towerroom').addEventListener('click', () => { location.hash = 'cottage'; });
   // The grass behind the bench leads to the garden with the stone arch; that page leads back to the house
   document.getElementById('benchgrass').addEventListener('click', () => { location.hash = 'archgarden'; });
-  document.getElementById('archgarden').addEventListener('click', () => { location.hash = 'cottage'; });
+  // The garden with the archway opens the herbarium; the space around it goes back to the cottage
+  document.getElementById('archgarden').addEventListener('click', e => { location.hash = e.target.closest('.pic') ? 'herbarium' : 'cottage'; });
+  // The herbarium has its own scrolling and plates, so a tab leads back to the garden; it loads only while open
+  document.getElementById('herbback').addEventListener('click', () => { location.hash = 'archgarden'; });
+  const herbFrame = document.querySelector('#herbarium iframe');
+  const herbCheck = () => { if (location.hash === '#herbarium') { if (!herbFrame.getAttribute('src')) herbFrame.src = herbFrame.dataset.src; } else if (herbFrame.getAttribute('src')) herbFrame.removeAttribute('src'); };
+  window.addEventListener('hashchange', herbCheck); herbCheck();
   // Every patch of grass (cottage lawn, the meadow below the hills, the garden) leads to the beetles;
   // pressing the beetles goes back to wherever she came from
   let beetlesFrom = '#cottage';
@@ -1926,7 +1942,7 @@ body.on-way #logo{display:none}
   const letter = document.getElementById('letter'), page = document.getElementById('page');
   const show = () => {
     const v = location.hash;
-    outside.hidden = ['', '#wayfind', '#woodpath', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#towerroom', '#archgarden', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
+    outside.hidden = ['', '#wayfind', '#herbarium', '#woodpath', '#mistvalley', '#crone', '#witches', '#beechwood', '#donegal', '#rocket', '#remnant', '#firestar', '#bubble', '#kraken', '#mucha', '#venus', '#kiss', '#castle', '#towerroom', '#archgarden', '#evening', '#astral', '#creation', '#pablo', '#harbour', '#flying', '#swallows', '#moonlady', '#fieldtrees', '#flyart', '#river', '#poohpage', '#bedroom', '#treehouse', '#treeinside', '#candle', '#recorder', '#fromlulu', '#archive', '#galaxy', '#intro', '#info', '#soup', '#beetles', '#bagpuss', '#irish', '#couple', '#clouds', '#etching', '#stars', '#meadow', '#finch', '#mouse', '#iris', '#hero', '#robin', '#lady', '#herroom', '#reading', '#bluebells', '#bird', '#pattern', '#dog', '#notes', '#view', '#send', '#hall', '#music', '#inside', '#letter', '#page', '#front'].includes(v);
     document.getElementById('hall').hidden = v !== '#hall';
     document.getElementById('mouse').hidden = v !== '#mouse';
     document.getElementById('meadow').hidden = v !== '#meadow';
@@ -1944,6 +1960,7 @@ body.on-way #logo{display:none}
     document.getElementById('witches').hidden = v !== '#witches';
     document.getElementById('towerroom').hidden = v !== '#towerroom';
     document.getElementById('archgarden').hidden = v !== '#archgarden';
+    document.getElementById('herbarium').hidden = v !== '#herbarium';
     document.getElementById('herroom').hidden = v !== '#herroom';
     document.getElementById('reading').hidden = v !== '#reading';
     document.getElementById('bluebells').hidden = v !== '#bluebells';
